@@ -7,8 +7,7 @@ export default function PageHeader() {
         Fully Managed.
       </h1>
       <p className="text-white/70 text-lg">
-        I'm Jake and I build clean, fast one-page websites for small businesses,
-        freelancers and creators. Hosting, domain and updates. I’ll handle it all for you.
+        I'm Jake and I build clean, fast one-page websites for small businesses. Hosting, domain and updates. I’ll handle it all for you.
       </p>
     </header>
   );

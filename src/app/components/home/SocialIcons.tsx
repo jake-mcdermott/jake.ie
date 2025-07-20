@@ -4,7 +4,7 @@ import { FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa';
 
 const socials = [
   { href: 'mailto:mail@jake.ie', icon: <FaEnvelope className="w-5 h-5" />, label: 'Email' },
-  { href: 'https://linkedin.com/in/jakemcd', icon: <FaLinkedin className="w-5 h-5" />, label: 'LinkedIn' },
+  { href: 'https://www.linkedin.com/in/jake-mcdermott-65a221359/', icon: <FaLinkedin className="w-5 h-5" />, label: 'LinkedIn' },
   { href: 'https://github.com/jake-mcdermott', icon: <FaGithub className="w-5 h-5" />, label: 'GitHub' },
 ];
 

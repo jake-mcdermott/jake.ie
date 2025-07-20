@@ -3,10 +3,9 @@ import Link from 'next/link';
 import { FaFileAlt, FaGithub, FaHammer, FaInstagram, FaDumbbell } from 'react-icons/fa';
 
 const links = [
-  { label: "I'll build your website", href: '/services', icon: <FaHammer className="w-5 h-5 mr-3" /> },
+  //{ label: "I'll build your website", href: '/services', icon: <FaHammer className="w-5 h-5 mr-3" /> },
   { label: "See what I'm up to on Instagram", href: 'https://instagram.com/jake.mcdermo', icon: <FaInstagram className="w-5 h-5 mr-3" /> },
-  { label: 'CV in case you want to hire me', href: '/cv.pdf', icon: <FaFileAlt className="w-5 h-5 mr-3" /> },
-  { label: 'Check out my workout stuff', href: '/workout', icon: <FaDumbbell className="w-5 h-5 mr-3" /> },
+  { label: 'CV in case you want to hire me', href: '/cv', icon: <FaFileAlt className="w-5 h-5 mr-3" /> },
 ];
 
 export default function LinkButtons() {

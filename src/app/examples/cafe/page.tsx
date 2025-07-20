@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { FaArrowLeft, FaEnvelope, FaPhoneAlt, FaInstagram, FaMapMarkerAlt, FaCoffee } from 'react-icons/fa';
 import { useState } from 'react';
+import Script from 'next/script';
 
 export default function CafePage() {
   const [loaded, setLoaded] = useState(false);
@@ -26,12 +27,12 @@ export default function CafePage() {
     },
     {
       label: 'View Our Menu & Prices',
-      href: 'https://cosycup.ie/menu',
+      href: '/examples/cosy-cup-menu.pdf',
       icon: <FaCoffee className="w-5 h-5 mr-3" />
     }
   ];
 
-  const sectionTitle = 'text-3xl font-bold mb-6 text-yellow-900';
+  const sectionTitle = 'text-4xl font-bold mb-6 text-yellow-900 text-center';
 
   return (
     <main className="bg-orange-50 text-yellow-900 min-h-screen px-6 py-12 font-cartoon">
@@ -42,7 +43,7 @@ export default function CafePage() {
         </Link>
       </div>
 
-      <section className="w-full flex flex-col items-center mb-12">
+      <section className="w-full flex flex-col items-center mb-8">
         <div
           className={`w-[180px] h-[180px] sm:w-[250px] sm:h-[200px] relative rounded-full overflow-hidden border-4 border-yellow-400 shadow-[4px_4px_0_0_#000] transition-all duration-500 ease-out ${loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
         >
@@ -55,7 +56,7 @@ export default function CafePage() {
             onLoadingComplete={() => setLoaded(true)}
           />
         </div>
-        <h1 className="text-6xl font-bold mt-12 text-center text-white bg-yellow-600 px-4 py-2 rounded-lg border-4 border-black shadow-[4px_4px_0_0_#000]">
+        <h1 className="text-6xl font-bold mt-12 text-center text-white italic bg-yellow-600 px-4 py-2 rounded-lg border-4 border-black shadow-[4px_4px_0_0_#000]">
           Cosy Cup Cafe
         </h1>
         <p className="text-yellow-800 text-lg mt-4 text-center font-semibold italic">
@@ -63,13 +64,13 @@ export default function CafePage() {
         </p>
       </section>
 
-      <section className="max-w-md mx-auto mb-18 flex flex-col gap-4">
+      <section className="max-w-md mx-auto mb-16 flex flex-col gap-4">
         {links.map((link, idx) => (
           <Link
             key={idx}
             href={link.href}
-            target={link.href.startsWith('http') ? '_blank' : undefined}
-            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            target={link.href.endsWith('.pdf') || link.href.startsWith('http') ? '_blank' : undefined}
+            rel={(link.href.endsWith('.pdf') || link.href.startsWith('http')) ? 'noopener noreferrer' : undefined}
             className="py-3 px-6 rounded-full font-bold transition flex items-center justify-start text-white bg-yellow-600 hover:bg-yellow-500 border-2 border-black shadow-[2px_2px_0_0_#000]"
           >
             {link.icon}
@@ -78,10 +79,25 @@ export default function CafePage() {
         ))}
       </section>
 
-      <section className="max-w-xl mx-auto mb-12 border-t-4 border-yellow-400 pt-12">
+      <>
+      <section className="w-full mb-16 pt-16">
+          <div className="max-w-xl mx-auto border-t-4 border-yellow-400 pt-12 px-4">
+            <h2 className={sectionTitle}>Follow us on Instagram</h2>
+            <div className="elfsight-app-7f42161d-da72-49db-80de-36d1d99b40ee" data-elfsight-app-lazy></div>
+          </div>
+        </section>
+
+        <Script
+          src="https://static.elfsight.com/platform/platform.js"
+          strategy="lazyOnload"
+          async
+        />
+      </>
+
+      <section className="max-w-xl mx-auto mb-16 border-t-4 border-yellow-400 pt-12">
         <h2 className={sectionTitle}>Visit Us</h2>
         <p className="text-yellow-700 mb-4 font-medium">
-          Just off South William Street, Dublin 2 — come for the coffee, stay for the cool.
+          Just off South William Street, Dublin 2. Come for the coffee, stay for the cool.
         </p>
         <div className="aspect-video rounded overflow-hidden shadow-[4px_4px_0_0_#000] mb-4 border-4 border-yellow-400">
           <iframe
@@ -104,8 +120,8 @@ export default function CafePage() {
         </Link>
       </section>
 
-      <section className="max-w-xl mx-auto mb-12 border-t-4 border-yellow-400 pt-12">
-        <h2 className={sectionTitle}>What People Say</h2>
+      <section className="max-w-xl mx-auto mb-16 border-t-4 border-yellow-400 pt-12">
+        <h2 className={sectionTitle}>What people say</h2>
         <div className="space-y-6">
           <div className="bg-yellow-100 border-2 border-black rounded-lg p-4 shadow-[3px_3px_0_0_#000]">
             <p className="text-yellow-800 italic font-semibold">
@@ -115,7 +131,7 @@ export default function CafePage() {
           </div>
           <div className="bg-yellow-100 border-2 border-black rounded-lg p-4 shadow-[3px_3px_0_0_#000]">
             <p className="text-yellow-800 italic font-semibold">
-              “Cute decor, friendly staff, and brunch that slaps. 10/10.”
+              “Cute decor, friendly staff and brunch that slaps. 10/10.”
             </p>
             <p className="mt-2 text-sm text-yellow-700 font-bold text-right">- Samantha, Smithfield</p>
           </div>
@@ -134,7 +150,7 @@ export default function CafePage() {
       </section>
 
       <footer className="text-center text-yellow-600 text-sm mt-16">
-        <p className="drop-shadow-[1px_1px_0_#fff]">&copy; {new Date().getFullYear()} Cosy Cup Cafe</p>
+        <p className="drop-shadow-[1px_1px_0_#fff]">&copy; {new Date().getFullYear()} Cosy Cup Cafe. Made by Jake.ie</p>
       </footer>
     </main>
   );

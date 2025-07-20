@@ -23,7 +23,9 @@ export default function Hero() {
         />
       </div>
       <h1 className="text-2xl sm:text-3xl font-bold mt-4 sm:mt-6">Jake McDermott</h1>
-      <TypingText />
+      <div className="max-w-4xl mx-auto">
+        <TypingText />
+      </div>
     </section>
   );
 }

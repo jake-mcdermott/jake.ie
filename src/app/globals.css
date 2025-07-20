@@ -1,5 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comic+Neue:wght@700&family=Dela+Gothic+One&family=Rajdhani:wght@600&family=Share+Tech+Mono&family=Shadows+Into+Light&display=swap');
 @import "tailwindcss";
 
+.font-cartoon {
+  font-family: 'Comic Neue', cursive;
+}
+
+.font-yoga {
+  font-family: 'Shadows Into Light', cursive;
+}
+
+.font-japanese {
+  font-family: 'Dela Gothic One', sans-serif;
+}
+
+.font-plumber {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.font-mono {
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.font-extrabold {
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+/* ✅ Then everything else */
 :root {
   --background: #ffffff;
   --foreground: #171717;

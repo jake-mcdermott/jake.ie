@@ -5,12 +5,16 @@ const messages = [
   'Proud founder of this enormous megacorp.',
   'Only Next.js can make me look this good.',
   'HEY HEY!! KNOCK BEFORE YOU COME IN HERE.',
-  'ChatGPT put this here and I don\'t know how to remove it.',
+  'ChatGPT put this here.',
   'hahaha lol',
   'I don\'t like oil clubs.. 🛢️⚽',
-  'I\'m still holding out for jake.com to become available',
+  'I really want jake.com...',
   'We are checking..',
-  'No, this isn\'t Linktree I made this myself!',
+  'No, this isn\'t Linktree!',
+  '🦡🦡🦡🦡🦡🦡🦡🦡🦡 🍄🍄',
+  'listening to fred again and again and again...',
+  'married man',
+  'Powered by Protein'
 ];
 
 export default function TypingText() {

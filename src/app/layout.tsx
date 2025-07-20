@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Comic_Neue, Shadows_Into_Light, Dela_Gothic_One } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -10,6 +11,24 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const comic = Comic_Neue({
+  weight: "700", // or "400" if you want regular
+  subsets: ["latin"],
+  variable: "--font-cartoon",
+});
+
+const shadows = Shadows_Into_Light({
+  weight: "400", 
+  subsets: ["latin"],
+  variable: "--font-yoga",
+});
+
+const gothic = Dela_Gothic_One({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-japanese",
 });
 
 export const metadata: Metadata = {
@@ -33,7 +52,7 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${comic.variable} ${shadows.variable} ${gothic.variable} antialiased`}
       >
         {children}
       </body>

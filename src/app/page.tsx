@@ -5,7 +5,7 @@ import LinkButtons from './components/home/LinkButtons';
 import Footer from './components/common/Footer';
 
 export default function HomePage() {
-  const currentLocation = { city: 'Dublin', countryCode: 'IE' };
+  const currentLocation = { city: 'Athens', countryCode: 'GR' };
 
   return (
     <main className="bg-[#0f0f11] text-white min-h-screen flex flex-col items-center px-4 py-12 text-center">
