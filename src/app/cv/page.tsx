@@ -18,22 +18,30 @@ export default function JakeMcDermottCV() {
     <div className={clsx('min-h-screen font-sans tracking-tight', dark ? 'bg-black text-white' : 'bg-white text-black')}>
       <div className="max-w-4xl mx-auto px-6 py-12 sm:px-12 space-y-16">
 
-        {/* Toggle Button */}
         <div className="flex justify-between items-center">
-        <Link
-            href="/"
-            className="inline-flex items-center gap-1 text-xs px-2 py-[2px] leading-none hover:text-zinc-500 transition"
-            >
-            <FaArrowLeft className="w-3 h-3" />
-            Back to Home
-        </Link>
-          <button
-            onClick={() => setDark(!dark)}
-            className="flex items-center gap-1 text-xs px-2 py-[2px] leading-none
-                transition cursor-pointer hover:text-zinc-500">
-            {dark ? <FaSun /> : <FaMoon />}
-            {dark ? 'Light Mode' : 'Dark Mode'}
-          </button>
+            <Link
+                href="/"
+                className="inline-flex items-center gap-1 text-xs px-2 py-[2px] leading-none hover:text-zinc-500 transition"
+                >
+                <FaArrowLeft className="w-3 h-3" />
+                Back to Home
+            </Link>
+
+            <a
+                href="/cv.pdf"
+                download
+                className="text-xs px-2 py-[2px] leading-none hover:text-zinc-500 transition"
+                >
+                Download CV (PDF)
+            </a>
+
+            <button
+                onClick={() => setDark(!dark)}
+                className="flex items-center gap-1 text-xs px-2 py-[2px] leading-none
+                    transition cursor-pointer hover:text-zinc-500">
+                {dark ? <FaSun /> : <FaMoon />}
+                {dark ? 'Light Mode' : 'Dark Mode'}
+            </button>
         </div>
 
         {/* Header */}

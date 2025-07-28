@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comic+Neue:wght@700&family=Dela+Gothic+One&family=Rajdhani:wght@600&family=Share+Tech+Mono&family=Shadows+Into+Light&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comic+Neue:wght@700&family=Dela+Gothic+One&family=Fjalla+One&family=Rajdhani:wght@600&family=Share+Tech+Mono&family=Shadows+Into+Light&display=swap');
 @import "tailwindcss";
 
 .font-cartoon {
@@ -23,6 +23,10 @@
 
 .font-extrabold {
   font-family: 'Bebas Neue', sans-serif;
+}
+
+.font-fjalla {
+  font-family: 'Fjalla One', sans-serif;
 }
 
 /* ✅ Then everything else */

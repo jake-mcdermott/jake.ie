@@ -10,6 +10,7 @@ module.exports = {
                 cartoon: ['var(--font-cartoon)'],
                 yoga: ['var(--font-yoga)'],
                 japanese: ['var(--font-japanese)'],
+                fjalla: ['var(--font-fjalla)'],
             },
         },
       },

@@ -1,298 +1,115 @@
-'use client';
-
-import Link from 'next/link';
+import YogaStudioPage from './YogaStudio';
+import BackLink from '../../components/common/BackLink';
+import Pricing from '@/app/components/services/Pricing';
+import ContactForm from '@/app/components/services/ContactForm';
+import FAQ from '@/app/components/services/FAQ';
+import Footer from '@/app/components/common/Footer';
 import Image from 'next/image';
-import {
-  FaArrowLeft,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaInstagram,
-  FaWhatsapp,
-  FaMapMarkerAlt,
-  FaCheckCircle
-} from 'react-icons/fa';
-import { useState } from 'react';
 
-export default function YogaStudioPage() {
-  const [loaded, setLoaded] = useState(false);
+import yoga1 from "../../../../public/examples/yoga-1.jpg";
+import yoga2 from "../../../../public/examples/yoga-2.jpg";
+import yoga3 from "../../../../public/examples/yoga-3.jpg";
 
-  const Divider = () => (
-    <div className="w-full max-w-xs mx-auto h-px bg-gradient-to-r from-green-200 via-green-300 to-green-200 my-16 opacity-70"></div>
-  );  
+const features = [
+  {
+    title: "Set the Tone Before They Arrive",
+    text: "First impressions matter and your website is where the connection begins. A well-designed site reflects the atmosphere of your studio and welcomes new clients before they step in the door.",
+    image: yoga2,
+    bg: "bg-[#f1f5f0]", // light sage green / neutral calm
+    layout: "splitEven",
+  },
+  {
+    title: "Simple, Scrollable, Effortless",
+    text: "No complex menus or clutter. Just your class schedule, instructor bios, pricing and location - all in one soft-flowing layout that works perfectly on mobile.",
+    image: yoga1,
+    bg: "bg-[#e7dfd8]", // soft earthy beige
+    layout: "splitEven",
+  },
+  {
+    title: "Encourage Sign-Ups with Ease",
+    text: "Whether it's a free trial, WhatsApp inquiry or booking call - your site guides visitors toward becoming clients. Clean design, clear calls to action and calm confidence.",
+    image: yoga3,
+    bg: "bg-[#d9e4dc]", // soft pastel green
+    layout: "spli",
+  },
+];
 
-  const links = [
-    {
-      label: 'Book a Class Online',
-      href: '#',
-      icon: <FaCheckCircle className="w-5 h-5 mr-3" />
-    },
-    {
-      label: 'Message us on WhatsApp',
-      href: '#',
-      icon: <FaWhatsapp className="w-5 h-5 mr-3" />
-    },
-    {
-      label: 'Follow us on Instagram',
-      href: '#',
-      icon: <FaInstagram className="w-5 h-5 mr-3" />
-    },
-    {
-      label: 'Email us with any questions',
-      href: 'mailto:info@yogaflow.ie',
-      icon: <FaEnvelope className="w-5 h-5 mr-3" />
-    }
-  ];
+export const metadata = {
+  title: "Yoga Studio Website Example - Built by Jake.ie",
+  description:
+    "A peaceful, mobile-optimized one-page website designed for yoga studios and teachers. Showcase your space, class schedule and teachers in a layout built for calm conversions. Created by Jake.ie.",
+};
 
-  const sectionTitle =
-    'text-3xl tracking-wide uppercase text-center text-green-700 font-bold mb-4 pb-1 font-yoga';
-
+export default function Page() {
   return (
-    <main className="bg-gradient-to-b from-green-50 via-emerald-100 to-green-50 text-zinc-800 min-h-screen px-6 pt-12 font-sans">
-      <div className="max-w-xl mx-auto w-full mb-8">
-        <Link
-          href="/services"
-          className="inline-flex items-center text-green-700 hover:text-green-500 transition text-sm"
-        >
-          <FaArrowLeft className="mr-2 w-3 h-3" />
-          Back to Services
-        </Link>
+    <div className="bg-[#fafaf9] text-gray-800 min-h-screen px-6 pt-12 space-y-10 sm:space-y-20">
+      <BackLink href="/services" label="Back to Services" />
+
+      {/* Hero */}
+      <section className="max-w-2xl mx-auto pt-10">
+        <h1 className="text-5xl font-semibold mb-4 font-serif">Bring Balance Online</h1>
+        <p className="text-gray-600 text-lg">
+          Your studio is calming, clear and welcoming - your website should be too. Built for mobile, designed to reflect your space and made to grow your client base. View our example website below.
+        </p>
+      </section>
+
+      {/* Feature Blocks */}
+      {features.map((feature, i) => {
+        let imageWidth = 'md:w-1/2';
+        let textWidth = 'md:w-1/2';
+
+        if (feature.layout === 'imageLarge') {
+          imageWidth = 'md:w-2/3';
+          textWidth = 'md:w-1/3';
+        } else if (feature.layout === 'textLarge') {
+          imageWidth = 'md:w-1/3';
+          textWidth = 'md:w-2/3';
+        }
+
+        return (
+          <section key={i} className="-mx-6 sm:mx-auto px-0">
+            <div
+              className={`
+                ${feature.bg} rounded-none sm:rounded-2xl overflow-hidden shadow-xl 
+                max-w-screen-lg mx-auto 
+                flex flex-col md:flex-row ${i % 2 === 1 ? 'md:flex-row-reverse' : ''}
+              `}
+            >
+              {/* Image */}
+                <div className={`${imageWidth} h-48 md:h-[280px] relative`}>
+                  <Image
+                    src={feature.image}
+                    alt={feature.title}
+                    fill
+                    priority={i === 0}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    placeholder="blur"
+                    className="object-cover transition-opacity duration-700 ease-out"
+                  />
+                </div>
+
+              {/* Text */}
+              <div className={`p-4 md:p-8 flex flex-col justify-center ${textWidth}`}>
+                <h3 className="text-2xl md:text-3xl font-semibold mb-3 font-serif">{feature.title}</h3>
+                <p className="text-base md:text-lg text-gray-700 leading-relaxed">{feature.text}</p>
+              </div>
+            </div>
+          </section>
+        );
+      })}
+
+      {/* Embedded Example */}
+      <div className="-mx-6 w-screen sm:mx-auto sm:max-w-6xl sm:border sm:border-gray-300 rounded-2xl overflow-hidden shadow-lg">
+        <YogaStudioPage />
       </div>
 
-      <section className="w-full flex flex-col items-center mb-16">
-        <div
-          className={`w-[180px] h-[180px] sm:w-[220px] sm:h-[220px] relative overflow-hidden border-4 border-green-300 rounded-full shadow-xl transition-all duration-500 ease-out ${
-            loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-          }`}
-        >
-          <Image
-            src="/examples/yoga-studio.jpg"
-            alt="Yoga Studio Owner"
-            fill
-            className="object-cover filter contrast-110"
-            priority
-            onLoadingComplete={() => setLoaded(true)}
-          />
-        </div>
-        <h1 className="text-5xl font-yoga font-bold mt-8 text-center text-green-900">Yoga Flow Studio</h1>
-        <p className="text-green-800 text-lg mt-2 text-center italic">
-          Find stillness, strength, and serenity
-        </p>
-      </section>
-
-      <section className="max-w-md mx-auto mb-18 flex flex-col gap-4 mb-16">
-        {links.map((link, idx) => (
-          <Link
-            key={idx}
-            href={link.href}
-            target={link.href.startsWith('http') ? '_blank' : undefined}
-            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            className="py-3 px-5 bg-green-200 hover:bg-green-300 text-green-900 font-semibold rounded-full shadow-sm transition flex items-center"
-          >
-            {link.icon}
-            <span>{link.label}</span>
-          </Link>
-        ))}
-      </section>
-
-      <Divider />
-
-      <section className="max-w-xl mx-auto mb-16">
-        <h2 className={sectionTitle}>About Us</h2>
-        <p className="text-green-800 leading-relaxed">
-            At Yoga Flow Studio, our mission is to create a warm, inclusive space where beginners and
-            experienced yogis alike can practice and grow. Led by certified instructor Aoife Byrne,
-            our classes focus on mindfulness, breath, and movement.
-        </p>
-      </section>
-
-      <Divider />
-
-      <section className="max-w-3xl mx-auto mb-16">
-        <h2 className={sectionTitle}>The Yoga Flow Experience</h2>
-        <p className="text-green-800 leading-relaxed mb-8">
-            Yoga Flow is where you can find balance, harmony, and energy renewal amidst the
-            hectic bustle of everyday pressures and deadlines. Relax and enjoy a personalized yoga
-            experience in our heated studio.
-        </p>
-
-        <div className="grid gap-6 md:grid-cols-2 mb-16">
-            {[
-            {
-                title: 'Strength & Cardio Benefits',
-                body:
-                "Yoga isn't just about stillness. Flow through powerful sequences that build muscle and gently elevate heart rate—helping you move better every day."
-            },
-            {
-                title: 'Stress Relief and Recovery',
-                body:
-                'Use mindful breathing and movement to dissolve tension and find calm. Our serene space is your sanctuary for mental clarity and recovery.'
-            },
-            {
-                title: 'Flexibility',
-                body:
-                'Increase flexibility and fluid movement as you stretch, strengthen, and lengthen your muscles. Feel lighter and more at ease in your body.'
-            },
-            {
-                title: 'Fat Loss and Calorie Burn',
-                body:
-                'Our dynamic yoga classes support fat loss and metabolic boost while offering a sustainable and joyful path to physical wellness.'
-            },
-            {
-                title: 'Friendly, Welcoming Community',
-                body:
-                'Step into a supportive space filled with like-minded people. We value connection, kindness, and a shared journey toward well-being.'
-            },
-            {
-                title: 'Suitable for All Levels',
-                body:
-                'Whether you’re brand new or an experienced yogi, our classes offer modifications and guidance to help you feel confident and grow.'
-            }
-            ].map((benefit, i) => (
-            <div
-                key={i}
-                className="bg-white/60 rounded-lg border border-green-200 p-5 shadow-sm"
-            >
-                <h3 className="text-lg font-semibold text-green-900 mb-1">{benefit.title}</h3>
-                <p className="text-green-800 text-sm leading-relaxed">{benefit.body}</p>
-            </div>
-            ))}
-        </div>
-      </section>
-
-      <Divider />
-
-      <section className="max-w-5xl mx-auto mb-16 px-4">
-        <h2 className={sectionTitle}>Inside the Studio</h2>
-
-        {/* Image Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
-          {['yoga1.jpg', 'yoga2.jpg', 'yoga3.jpg', 'yoga4.jpg', 'yoga5.jpg', 'yoga6.jpg'].map((src, i) => (
-            <div key={i} className="overflow-hidden rounded-lg shadow">
-              <Image
-                src={`/examples/${src}`}
-                alt={`Yoga Studio Image ${i + 1}`}
-                width={400}
-                height={300}
-                className="object-cover w-full h-full hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Instagram CTA */}
-        <div className="bg-green-50 border border-green-100 rounded-xl px-6 py-6 text-center shadow-sm">
-          <p className="text-green-800 text-lg font-medium mb-2">Follow us on Instagram for daily vibes, behind-the-scenes, and studio updates</p>
-          <a
-            href="https://instagram.com/yourstudio" // replace with actual URL
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block mt-2 text-green-900 font-semibold hover:underline"
-          >
-            @yogaflowstudio
-          </a>
-        </div>
-      </section>
-
-      <Divider />
-
-      <section className="max-w-xl mx-auto mb-16 px-4">
-        <h2 className={sectionTitle}>Class Schedule</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 text-sm text-green-800 font-medium border-t border-b border-green-100 divide-y sm:divide-y-0 sm:divide-x">
-          <div className="py-4 px-4 text-center">
-            <div className="text-xl mb-1">🧘</div>
-            <div>Mon & Wed</div>
-            <div className="text-green-600 text-xs">7:00am – Sunrise Flow</div>
-          </div>
-          <div className="py-4 px-4 text-center">
-            <div className="text-xl mb-1">🌙</div>
-            <div>Tue & Thu</div>
-            <div className="text-green-600 text-xs">6:30pm – Yin Yoga</div>
-          </div>
-          <div className="py-4 px-4 text-center">
-            <div className="text-xl mb-1">🔥</div>
-            <div>Saturday</div>
-            <div className="text-green-600 text-xs">10:00am – Power Vinyasa</div>
-          </div>
-        </div>
-      </section>
-      
-      <Divider />
-
-      <section className="max-w-xl mx-auto mb-16">
-        <h2 className={sectionTitle}>Membership Options</h2>
-        <div className="space-y-6">
-            <div className="border border-green-300 rounded-xl p-5 shadow-sm bg-white/50">
-            <h3 className="text-xl font-semibold text-green-900 mb-1">Drop-in Class</h3>
-            <p className="text-green-700 text-sm mb-2 italic">Perfect for casual yogis or visitors</p>
-            <span className="text-2xl font-bold text-green-900">€15</span>
-            </div>
-
-            <div className="border border-emerald-400 rounded-xl p-6 shadow-md bg-green-100 relative">
-            <div className="absolute top-0 right-0 bg-emerald-500 text-white text-xs font-semibold px-3 py-1 rounded-bl-lg">
-                Most Popular
-            </div>
-            <h3 className="text-xl font-semibold text-green-900 mb-1">Monthly Unlimited</h3>
-            <p className="text-green-700 text-sm mb-2 italic">Unlimited access to all classes</p>
-            <span className="text-2xl font-bold text-green-900">€70</span>
-            </div>
-
-            <div className="border border-green-300 rounded-xl p-5 shadow-sm bg-white/50">
-            <h3 className="text-xl font-semibold text-green-900 mb-1">10-Class Pass</h3>
-            <p className="text-green-700 text-sm mb-2 italic">Use anytime within 3 months</p>
-            <span className="text-2xl font-bold text-green-900">€120</span>
-            </div>
-        </div>
-      </section>
-
-      <Divider />
-
-      <section className="max-w-5xl mx-auto mb-20 px-4">
-        <h2 className={sectionTitle}>Visit Us</h2>
-        <div className="grid md:grid-cols-2 gap-10 items-center">
-          {/* Location Info */}
-          <div className="bg-white/60 border border-green-200 rounded-xl p-6 shadow-sm">
-            <h3 className="text-xl font-semibold text-green-900 mb-2">Our Studio</h3>
-            <p className="text-green-800 mb-3">
-              YogaFlow Studio <br />
-              23 Camden Street, Dublin 2
-            </p>
-            <p className="text-green-700 text-sm italic">
-              Just a 5-minute walk from Harcourt Luas Stop
-            </p>
-
-            <div className="mt-6 space-y-2 text-green-900 text-sm">
-              <p className="flex items-center">
-                <FaMapMarkerAlt className="mr-2 w-4 h-4 text-green-600" />
-                Find us easily on Google Maps
-              </p>
-              <p className="flex items-center">
-                <FaPhoneAlt className="mr-2 w-4 h-4 text-green-600" />
-                <a href="tel:0851234567" className="hover:underline">085 123 4567</a>
-              </p>
-              <p className="flex items-center">
-                <FaEnvelope className="mr-2 w-4 h-4 text-green-600" />
-                <a href="mailto:info@yogaflow.ie" className="hover:underline">info@yogaflow.ie</a>
-              </p>
-            </div>
-          </div>
-
-          {/* Embedded Map */}
-          <div className="aspect-video rounded-xl overflow-hidden border border-green-200 shadow-sm">
-            <iframe
-              className="w-full h-full"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2380.288780763183!2d-6.795850684153349!3d53.5544926800266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48676dd4b9e1e131%3A0x260b98cc0663df63!2sTrim%2C%20Co.%20Meath!5e0!3m2!1sen!2sie!4v1720702158000!5m2!1sen!2sie"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Yoga Studio Location"
-            ></iframe>
-          </div>
-        </div>
-      </section>
-
-      <footer className="text-center text-green-800 text-sm border-t border-green-200 pt-6 pb-4">
-        <p>&copy; {new Date().getFullYear()} YogaFlow Studio — All rights reserved</p>
-      </footer>
-
-    </main>
+      {/* Dark Gradient Section */}
+      <div className="bg-gradient-to-t from-[#0f0f11] via-[#151515] to-[#1f1f1f] text-white space-y-20 pt-20 pb-4 -mx-6 px-6 rounded-t-3xl mt-20">
+        <Pricing />
+        <ContactForm />
+        <FAQ />
+        <Footer />
+      </div>
+    </div>
   );
 }

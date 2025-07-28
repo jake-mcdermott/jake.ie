@@ -14,7 +14,8 @@ const messages = [
   '🦡🦡🦡🦡🦡🦡🦡🦡🦡 🍄🍄',
   'listening to fred again and again and again...',
   'married man',
-  'Powered by Protein'
+  'Powered by Protein',
+  'git push origin master --force'
 ];
 
 export default function TypingText() {

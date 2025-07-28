@@ -15,17 +15,17 @@ export default function HowItWorks() {
     {
       title: 'I start building',
       description:
-        "Once you're ready, you'll pay a flat design fee and I’ll get to work. You’ll get a custom-built one-pager tailored to your brand.",
+        "Once you're ready, you'll pay a €50 deposit and I'll get to work. You'll get a custom-built one-pager tailored to your brand.",
     },
     {
       title: 'Review and refine',
       description:
-        "We’ll go back and forth with any edits you need until you're fully happy. You’ll get a live preview link to test everything out.",
+        "We'll go back and forth with any edits you need until you're fully happy. You'll get a live preview link to test everything out.",
     },
     {
       title: 'Go live',
       description:
-        "Once approved, we’ll move your site live under your domain. Hosting is handled by me for a small monthly fee - no hassle on your end.",
+        "Once approved, we'll move your site live under your domain. Hosting is handled by me for an annual fee - no hassle on your end.",
     },
   ];
   
