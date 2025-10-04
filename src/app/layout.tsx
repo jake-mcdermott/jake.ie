@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Comic_Neue, Shadows_Into_Light, Dela_Gothic_One } from "next/font/google";
+import { Comic_Neue, Shadows_Into_Light, Dela_Gothic_One, Fjalla_One } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -31,6 +31,12 @@ const gothic = Dela_Gothic_One({
   variable: "--font-japanese",
 });
 
+const fjalla = Fjalla_One({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-fjalla',
+});
+
 export const metadata: Metadata = {
   title: "Jake McDermott",
   description: "A growth fueled, rapidly expanding global megacorp",
@@ -52,8 +58,9 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${comic.variable} ${shadows.variable} ${gothic.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${comic.variable} ${shadows.variable} ${gothic.variable} ${fjalla.variable} antialiased`}
       >
+        <span className={`${fjalla.className} hidden`}>.</span>
         {children}
       </body>
     </html>

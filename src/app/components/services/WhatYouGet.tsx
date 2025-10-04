@@ -28,9 +28,9 @@ export default function WhatYouGet() {
           <div
             key={idx}
             className="group flex items-start gap-3 bg-white/5 border border-white/10 rounded p-4 sm:p-5 backdrop-blur-md 
-                       hover:shadow-[0_0_18px_rgba(167,139,250,0.25)] hover:border-purple-400/30 
-                       transition-all duration-300"
-          >
+              hover:shadow-[0_0_18px_rgba(167,139,250,0.25)] hover:border-purple-400/30 
+              active:scale-[0.98] active:bg-purple-300/5 active:border-purple-400/30 
+              transition-all duration-200 ease-out cursor-pointer">
             <div className="mt-1">{icon}</div>
             <span className="text-white/90 text-sm sm:text-base leading-snug font-medium">
               {text}

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 const templates = [
-  {
+  /*{
     label: 'Torque Garage',
     href: '/examples/mechanic',
     shape: 'rounded-sm',
@@ -14,7 +14,7 @@ const templates = [
     font: 'font-mono',
     description: 'Map, phone, booking & reviews.',
     descriptionColor: 'text-yellow-400',
-  },
+  },*/
   {
     label: 'Cosy Cup Cafe',
     href: '/examples/cafe',
@@ -91,9 +91,22 @@ const templates = [
     font: 'font-japanese', // Load a Japanese-style font via Tailwind or import
     description: 'Timetable, photos & info.',
     descriptionColor: 'text-white/90',
-    icon: '🥋', // You can swap this for a real SVG icon
+  },
+  {
+    label: "John's Driving School",
+    href: '/examples/driving-instructor',
+    shape: 'rounded-lg',
+    className: `
+      bg-gray-100 text-indigo-900
+      border border-indigo-200 font-fjalla
+      shadow-[0_4px_12px_rgba(0,0,0,0.05)]
+      hover:bg-white hover:shadow-[0_6px_16px_rgba(0,0,0,0.08)] hover:border-indigo-400
+    `,
+    font: 'font-fjalla font-semibold',
+    description: 'Contact, lessons, pick-up points & reviews.',
+    descriptionColor: 'text-indigo-700',
   }
-    ];
+      ];
 
 export default function ExampleTemplates() {
   return (
@@ -114,7 +127,7 @@ export default function ExampleTemplates() {
             <div className={`text-3xl mb-0.5 ${font}`}>
               {label}
             </div>
-            <div className={`text-xs sm:text-sm font-medium ${descriptionColor}`}>
+            <div className={`text-xs sm:text-sm ${descriptionColor}`}>
               {description}
             </div>
           </Link>

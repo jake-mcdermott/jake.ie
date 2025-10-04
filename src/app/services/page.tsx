@@ -1,29 +1,26 @@
-'use client';
+// app/services/page.tsx
 
-import Pricing from '../components/services/Pricing'
-import PageHeader from '../components/services/PageHeader'
-import BackLink from '../components/common/BackLink';
-import WhatYouGet from '../components/services/WhatYouGet';
-import HowItWorks from '../components/services/HowItWorks';
-import SalesPitch from '../components/services/SalesPitch';
-import ExampleTemplates from '../components/services/ExampleTemplates';
-import ContactForm from '../components/services/ContactForm';
-import FAQ from '../components/services/FAQ';
-import Footer from '../components/common/Footer';
+export const metadata = {
+  title: 'Jake.ie Web Services',
+  description: 'Simple, modern websites for Irish businesses. See pricing, features and examples.',
+  openGraph: {
+    title: 'Jake.ie Web Services',
+    description: 'Simple, modern websites for Irish businesses. See pricing, features and examples.',
+    images: ['/services/opengraph-image.png'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Jake.ie Web Services',
+    description: 'Simple, modern websites for Irish businesses.',
+    images: ['/services/opengraph-image.png'],
+  },
+  alternates: {
+    canonical: 'https://jake.ie/services',
+  },
+};
+
+import ServicesPageClient from '../components/services/ServicesPage';
 
 export default function ServicesPage() {
-  return (
-    <main className="bg-[#0f0f11] text-white min-h-screen px-6 py-12">
-      <BackLink /> 
-      <PageHeader />
-      <WhatYouGet />
-      <SalesPitch />
-      <HowItWorks />
-      <ExampleTemplates />
-      <Pricing />
-      <ContactForm />
-      <FAQ />
-      <Footer />
-    </main>
-  );
+  return <ServicesPageClient />;
 }

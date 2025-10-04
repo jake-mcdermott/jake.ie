@@ -1,157 +1,119 @@
-'use client';
-
-import Link from 'next/link';
+import CafePage from "./Cafe";
+import BackLink from '../../components/common/BackLink';
+import Pricing from "@/app/components/services/Pricing";
+import ContactForm from "@/app/components/services/ContactForm";
+import Footer from "@/app/components/common/Footer";
+import FAQ from "@/app/components/services/FAQ";
 import Image from 'next/image';
-import { FaArrowLeft, FaEnvelope, FaPhoneAlt, FaInstagram, FaMapMarkerAlt, FaCoffee } from 'react-icons/fa';
-import { useState } from 'react';
-import Script from 'next/script';
 
-export default function CafePage() {
-  const [loaded, setLoaded] = useState(false);
+import cafe1 from "../../../../public/examples/cafe-1.jpg";
+import cafe2 from "../../../../public/examples/cafe-2.jpg";
+import cafe3 from "../../../../public/examples/cafe-3.jpg";
 
-  const links = [
-    {
-      label: 'Call us to book a table',
-      href: 'tel:0857654321',
-      icon: <FaPhoneAlt className="w-5 h-5 mr-3" />
-    },
-    {
-      label: 'Email us for catering or queries',
-      href: 'mailto:hello@cosycup.ie',
-      icon: <FaEnvelope className="w-5 h-5 mr-3" />
-    },
-    {
-      label: 'Follow us on Instagram',
-      href: 'https://instagram.com/cosycupcafe',
-      icon: <FaInstagram className="w-5 h-5 mr-3" />
-    },
-    {
-      label: 'View Our Menu & Prices',
-      href: '/examples/cosy-cup-menu.pdf',
-      icon: <FaCoffee className="w-5 h-5 mr-3" />
-    }
-  ];
+export const metadata = {
+  title: "Cafe Website Example - Built by Jake.ie",
+  description: "A fast, mobile-friendly one-page website made for local cafes. Designed to show your vibe, share your menu, and get more people through the door — built by Jake.ie.",
+};
 
-  const sectionTitle = 'text-4xl font-bold mb-6 text-yellow-900 text-center';
+const features = [
+  {
+    title: "Look Professional at First Glance",
+    text: "First impressions matter. A polished site shows you care. Google reviews and live Instagram feeds builds trust with social proof.",
+    image: cafe2,
+    bg: "from-yellow-100 via-red-100 to-pink-200",
+    layout: "splitEven",
+  },
+  {
+    title: "Everything in One Place",
+    text: "Most people check your site on their phone. A one-page layout puts everything they need right in front of them. Just scroll and go. It's faster and gets more people through the door.",
+    image: cafe1,
+    bg: "from-emerald-50 via-emerald-100 to-lime-50",
+    layout: "splitEven",
+  },
+  {
+    title: "Turn Clicks into Customers",
+    text: "Getting found is step one, getting chosen is what matters. Your website highlights what makes you unique: your coffee, your space, your story. Designed to feel like you, and built to convert.",
+    image: cafe3,
+    bg: "from-orange-100 via-yellow-100 to-red-200",
+    layout: "splitEven",
+  },
+];
 
+export default function Page() {
   return (
-    <main className="bg-orange-50 text-yellow-900 min-h-screen px-6 py-12 font-cartoon">
-      <div className="max-w-xl mx-auto w-full mb-8">
-        <Link href="/services" className="inline-flex items-center hover:text-yellow-700 transition text-sm">
-          <FaArrowLeft className="mr-2 w-3 h-3" />
-          Back to Services
-        </Link>
-      </div>
+    <div className="bg-[#0f0f11] text-white min-h-screen px-6 pt-12 space-y-10 sm:space-y-20">
 
-      <section className="w-full flex flex-col items-center mb-8">
-        <div
-          className={`w-[180px] h-[180px] sm:w-[250px] sm:h-[200px] relative rounded-full overflow-hidden border-4 border-yellow-400 shadow-[4px_4px_0_0_#000] transition-all duration-500 ease-out ${loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
-        >
-          <Image
-            src="/examples/cafe.jpg"
-            alt="Cosy Cup Cafe"
-            fill
-            className="object-cover"
-            priority
-            onLoadingComplete={() => setLoaded(true)}
-          />
-        </div>
-        <h1 className="text-6xl font-bold mt-12 text-center text-white italic bg-yellow-600 px-4 py-2 rounded-lg border-4 border-black shadow-[4px_4px_0_0_#000]">
-          Cosy Cup Cafe
-        </h1>
-        <p className="text-yellow-800 text-lg mt-4 text-center font-semibold italic">
-          A funky café in Dublin 2. Specialty brews, rainbow croissants, and comic-book vibes.
+      <BackLink href="/services" label="Back to Services" />
+
+      {/* Hero */}
+      <section className="max-w-2xl mx-auto pt-10">
+        <h1 className="text-5xl font-semibold mb-4">Brewing up a professional website</h1>
+        <p className="text-gray-400 text-lg">
+          Your cafe's vibe matters and it should show up online. We build colourful, mobile-friendly one-page websites that help people find you, check your menu and pop in. View our example website below.
         </p>
       </section>
 
-      <section className="max-w-md mx-auto mb-16 flex flex-col gap-4">
-        {links.map((link, idx) => (
-          <Link
-            key={idx}
-            href={link.href}
-            target={link.href.endsWith('.pdf') || link.href.startsWith('http') ? '_blank' : undefined}
-            rel={(link.href.endsWith('.pdf') || link.href.startsWith('http')) ? 'noopener noreferrer' : undefined}
-            className="py-3 px-6 rounded-full font-bold transition flex items-center justify-start text-white bg-yellow-600 hover:bg-yellow-500 border-2 border-black shadow-[2px_2px_0_0_#000]"
+      {/* Feature Blocks with Layout Variation */}
+      {features.map((feature, i) => (
+        <section key={i} className="-mx-6 sm:mx-auto px-0">
+          <div
+            className={`
+              bg-gradient-to-br ${feature.bg} text-black rounded-none sm:rounded-2xl overflow-hidden shadow-xl 
+              max-w-screen-lg mx-auto 
+              flex flex-col md:flex-row ${i % 2 === 1 ? 'md:flex-row-reverse' : ''}
+            `}
           >
-            {link.icon}
-            <span>{link.label}</span>
-          </Link>
-        ))}
-      </section>
+            {(() => {
+              let imageWidth = 'md:w-1/2';
+              let textWidth = 'md:w-1/2';
 
-      <>
-      <section className="w-full mb-16 pt-16">
-          <div className="max-w-xl mx-auto border-t-4 border-yellow-400 pt-12 px-4">
-            <h2 className={sectionTitle}>Follow us on Instagram</h2>
-            <div className="elfsight-app-7f42161d-da72-49db-80de-36d1d99b40ee" data-elfsight-app-lazy></div>
+              if (feature.layout === 'imageLarge') {
+                imageWidth = 'md:w-2/3';
+                textWidth = 'md:w-1/3';
+              } else if (feature.layout === 'textLarge') {
+                imageWidth = 'md:w-1/3';
+                textWidth = 'md:w-2/3';
+              }
+
+              return (
+                <>
+                  {/* Image */}
+                  <div className={`${imageWidth} h-48 md:h-[280px] relative`}>
+                    <Image
+                      src={feature.image}
+                      alt={feature.title}
+                      fill
+                      priority={i === 0}
+                      loading={i === 0 ? "eager" : "lazy"}
+                      placeholder="blur"
+                      className="object-cover transition-opacity duration-700 ease-out"
+                    />
+                  </div>
+
+                  {/* Text */}
+                  <div className={`p-4 md:p-8 flex flex-col justify-start ${textWidth}`}>
+                  <h3 className="text-2xl md:text-3xl font-semibold text-neutral-900 mb-3">
+                    {feature.title}
+                  </h3>
+                  <p className="text-base md:text-lg text-neutral-700 leading-relaxed">
+                    {feature.text}
+                  </p>
+                </div>
+                </>
+              );
+            })()}
           </div>
         </section>
+      ))}
 
-        <Script
-          src="https://static.elfsight.com/platform/platform.js"
-          strategy="lazyOnload"
-          async
-        />
-      </>
-
-      <section className="max-w-xl mx-auto mb-16 border-t-4 border-yellow-400 pt-12">
-        <h2 className={sectionTitle}>Visit Us</h2>
-        <p className="text-yellow-700 mb-4 font-medium">
-          Just off South William Street, Dublin 2. Come for the coffee, stay for the cool.
-        </p>
-        <div className="aspect-video rounded overflow-hidden shadow-[4px_4px_0_0_#000] mb-4 border-4 border-yellow-400">
-          <iframe
-            className="w-full h-full"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2381.5120226195654!2d-6.265886284186003!3d53.33949297997974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48670e9f73483d2d%3A0x85a4b4cba76784d3!2sSouth%20William%20Street%2C%20Dublin%202!5e0!3m2!1sen!2sie!4v1720200000000!5m2!1sen!2sie"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Cafe Location Map"
-          ></iframe>
-        </div>
-        <Link
-          href="https://www.google.com/maps/dir/?api=1&destination=53.339493,-6.265886"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="py-3 px-6 rounded-full font-bold transition flex items-center justify-start text-white bg-yellow-600 hover:bg-yellow-500 border-2 border-black shadow-[2px_2px_0_0_#000]"
-        >
-          <FaMapMarkerAlt className="w-5 h-5 mr-3" />
-          Get Directions
-        </Link>
-      </section>
-
-      <section className="max-w-xl mx-auto mb-16 border-t-4 border-yellow-400 pt-12">
-        <h2 className={sectionTitle}>What people say</h2>
-        <div className="space-y-6">
-          <div className="bg-yellow-100 border-2 border-black rounded-lg p-4 shadow-[3px_3px_0_0_#000]">
-            <p className="text-yellow-800 italic font-semibold">
-              “The best oat flat white in Dublin. Cosy Cup is my new happy place.”
-            </p>
-            <p className="mt-2 text-sm text-yellow-700 font-bold text-right">- Mary, Ranelagh</p>
-          </div>
-          <div className="bg-yellow-100 border-2 border-black rounded-lg p-4 shadow-[3px_3px_0_0_#000]">
-            <p className="text-yellow-800 italic font-semibold">
-              “Cute decor, friendly staff and brunch that slaps. 10/10.”
-            </p>
-            <p className="mt-2 text-sm text-yellow-700 font-bold text-right">- Samantha, Smithfield</p>
-          </div>
-        </div>
-        <p className="mt-6 text-sm text-yellow-700">
-          More reviews on{' '}
-          <Link
-            href="https://www.google.com/search?q=cosy+cup+cafe+dublin+reviews"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-yellow-900"
-          >
-            Google Reviews →
-          </Link>
-        </p>
-      </section>
-
-      <footer className="text-center text-yellow-600 text-sm mt-16">
-        <p className="drop-shadow-[1px_1px_0_#fff]">&copy; {new Date().getFullYear()} Cosy Cup Cafe. Made by Jake.ie</p>
-      </footer>
-    </main>
+      {/* Framed Example Site */}
+      <div className="-mx-6 w-screen sm:mx-auto sm:max-w-6xl sm:border sm:border-gray-700 rounded-2xl overflow-hidden shadow-lg">
+        <CafePage />
+      </div>
+      <Pricing />
+      <ContactForm />
+      <FAQ />
+      <Footer />
+    </div>
   );
 }

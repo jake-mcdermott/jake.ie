@@ -27,14 +27,14 @@ const faqSections = [
     items: [
       {
         q: 'How much does it cost?',
-        a: "There's a €300 once-off build fee and €25 monthly fee for maintenance. (~£170 / $215 setup, ~£21 / $27 monthly)"
+        a: "There's a €250 once-off build fee and €120 annual fee for maintenance. (~£220 / $300 setup, ~£105 / $140 annually)"
       },
       {
-        q: 'Why is there a monthly fee?',
-        a: 'Your monthly fee covers hosting, domain, security updates, and unlimited small changes. No hidden charges.'
+        q: 'Why is there an annual fee?',
+        a: 'Your annual fee covers hosting, domain, security updates, and unlimited small changes. No hidden charges.'
       },
       {
-        q: 'Can I cancel the monthly plan?',
+        q: 'Can I cancel?',
         a: 'Yes, you can cancel any time. The site stays live until the end of the billing period.'
       },
       {
@@ -48,7 +48,7 @@ const faqSections = [
     items: [
       {
         q: 'Can I update the site later?',
-        a: 'Yes, your monthly plan includes unlimited text or image changes. Layout changes can be quoted separately.'
+        a: 'Yes, your annual plan includes unlimited text or image changes. Layout changes can be quoted separately.'
       },
       {
         q: 'Can I get emails from my website?',
