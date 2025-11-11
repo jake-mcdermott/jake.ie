@@ -134,7 +134,7 @@ const keyDown = (e: KeyboardEvent) => {
       </Link>
 
       <p className="text-white/40 text-sm mt-8">
-        Or stay and play a game of Jake the Snake. <br/>Although literally anything else is a better use of your time.
+        Or stay and play a game of Jake the Snake. <br/>Although anything else is a better use of your time.
       </p>
 
       <div className="my-6">

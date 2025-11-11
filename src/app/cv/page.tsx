@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { FaEnvelope, FaMoon, FaSun } from 'react-icons/fa';
 import clsx from 'clsx';
 import { FaArrowLeft } from 'react-icons/fa'; // add this at the top if not already
-import BackLink from '../components/common/BackLink';
 import Link from 'next/link';
 
 export default function JakeMcDermottCV() {
