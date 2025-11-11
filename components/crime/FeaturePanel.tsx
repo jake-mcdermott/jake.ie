@@ -302,26 +302,23 @@ const FeaturePanel: React.FC<Props> = ({
                     })}
                   </tbody>
 
-                  <tfoot className="border-t border-zinc-800">
-                    <tr>
-                      <td className="pt-2 px-3 text-zinc-300">Total</td>
-                      <td className="pt-2 px-3 text-right font-semibold tabular-nums">
+                  <tfoot className="border-t-2 border-zinc-700">
+                    <tr className="bg-zinc-950/80">
+                      <td className="px-3 py-3 text-xs uppercase tracking-wide text-zinc-400">
+                        Total
+                      </td>
+                      <td className="px-3 py-3 text-right font-semibold tabular-nums text-lg text-white">
                         {total.toLocaleString()}
                       </td>
-                      <td className="pt-2 px-3 text-right">
+                      <td className="px-3 py-3 text-right">
                         {fmtPctChip(total2014 === 0 ? null : totalΔ2014)}
                       </td>
-                      <td className="pt-2 px-3 text-right">
+                      <td className="px-3 py-3 text-right">
                         {fmtPctChip(total2019 === 0 ? null : totalΔ2019)}
                       </td>
                     </tr>
                   </tfoot>
                 </table>
-              </div>
-
-              {/* small note, same cadence as county */}
-              <div className="px-3 py-2 text-[11px] text-zinc-500 border-t border-zinc-800">
-                Subdivision totals are for the selected year. Percentage change compares {selectedYear} to the year shown.
               </div>
             </>
           ) : (
