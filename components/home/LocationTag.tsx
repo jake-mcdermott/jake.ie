@@ -1,10 +1,18 @@
 'use client';
 import Link from 'next/link';
 
+const COUNTRY_OVERRIDES: Record<string, string> = {
+  HK: 'Hong Kong',
+  // add any other exceptions here if you see them (e.g. GB, US not needed normally)
+};
+
 export default function LocationTag({ city, countryCode }: { city: string; countryCode: string }) {
-  const countryNames = new Intl.DisplayNames(['en'], { type: 'region' });
-  const country = countryNames.of(countryCode);
-  const flag = countryCode.toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0)));
+  const country = COUNTRY_OVERRIDES[countryCode.toUpperCase()] ?? countryCode.toUpperCase();
+
+  const flag = countryCode
+    .toUpperCase()
+    .replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0)));
+
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${city}, ${country}`)}`;
 
   return (

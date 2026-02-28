@@ -1,12 +1,12 @@
 'use client';
 import Link from 'next/link';
-import { FaFileAlt, FaHome, FaEuroSign, FaBars } from 'react-icons/fa';
+import { FaFileAlt, FaHome, FaCar, FaBars } from 'react-icons/fa';
 
 const links = [
-  { label: 'PropertyMap Project', href: 'https://propertymap.ie', icon: <FaHome className="w-5 h-5 mr-3" /> },
-  { label: 'CV in case you want to hire me', href: '/cv', icon: <FaFileAlt className="w-5 h-5 mr-3" /> },
-  { label: "Crime Insights", href: '/crime', icon: <FaBars className="w-5 h-5 mr-3" /> },
-  { label: 'Bank Statement Insights', href: '/statements', icon: <FaEuroSign className="w-5 h-5 mr-3" /> },
+  { label: 'Check out PropertyMap.ie', href: 'https://propertymap.ie', icon: <FaHome className="w-5 h-5 mr-3" /> },
+  { label: 'Read or download my CV', href: '/cv', icon: <FaFileAlt className="w-5 h-5 mr-3" /> },
+  { label: 'Live M50 traffic status', href: '/m50', icon: <FaCar className="w-5 h-5 mr-3" /> },
+  { label: "View my crime insights page", href: '/crime', icon: <FaBars className="w-5 h-5 mr-3" /> },
 ];
 
 export default function LinkButtons() {
@@ -19,7 +19,16 @@ export default function LinkButtons() {
             key={idx}
             href={link.href}
             {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            className="bg-white text-black py-3 px-6 rounded-full font-medium hover:bg-gray-200 transition flex items-center text-left justify-start"
+            className="
+              flex items-center justify-start
+              py-3 px-6
+              rounded-2xl
+              text-white text-base font-semibold
+              bg-white/10 backdrop-blur-md
+              border border-white/20
+              hover:bg-white/15
+              transition-colors duration-200
+            "
           >
             {link.icon}
             <span>{link.label}</span>

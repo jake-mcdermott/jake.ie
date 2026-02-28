@@ -100,7 +100,7 @@ export default function JakeMcDermottCV() {
 
             <div>
               <h3 className="text-lg font-bold">
-                Archway Products Ltd, Jamestown - <span className="italic font-medium">Software Developer Intern</span>
+                Archway Products Ltd, Leitrim - <span className="italic font-medium">Software Developer Intern</span>
               </h3>
               <p className="text-sm">May 2015 - Sep 2016</p>
               <p className="mt-2">

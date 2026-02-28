@@ -1,151 +1,110 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import flags from 'emoji-flags';
 
-export default function NotFound() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [score, setScore] = useState(0);
+export default function FlagEmojiQuiz404() {
+  const trivia = flags.data.map(f => ({
+    question: f.emoji,
+    answer: f.name
+  }));
 
-useEffect(() => {
-  const canvas = canvasRef.current;
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  const gridSize = 20;
-  const tileCount = 20;
-  let posX = 10;
-  let posY = 10;
-  let velX = 0;
-  let velY = 0;
-  let foodX = 15;
-  let foodY = 15;
-  let trail: { x: number; y: number }[] = [];
-  let tail = 5;
-  let speed = 100;
-  let intervalId: NodeJS.Timeout;
-
-const keyDown = (e: KeyboardEvent) => {
-  const goingUp = velY === -1;
-  const goingDown = velY === 1;
-  const goingLeft = velX === -1;
-  const goingRight = velX === 1;
-
-  switch (e.key) {
-    case 'ArrowLeft':
-      if (!goingRight) {
-        velX = -1;
-        velY = 0;
-      }
-      break;
-    case 'ArrowUp':
-      if (!goingDown) {
-        velX = 0;
-        velY = -1;
-      }
-      break;
-    case 'ArrowRight':
-      if (!goingLeft) {
-        velX = 1;
-        velY = 0;
-      }
-      break;
-    case 'ArrowDown':
-      if (!goingUp) {
-        velX = 0;
-        velY = 1;
-      }
-      break;
-  }
-};
-
-  const startLoop = () => {
-    intervalId = setInterval(() => {
-      posX += velX;
-      posY += velY;
-
-      if (posX < 0) posX = tileCount - 1;
-      if (posX >= tileCount) posX = 0;
-      if (posY < 0) posY = tileCount - 1;
-      if (posY >= tileCount) posY = 0;
-
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = '#0f0';
-      for (let i = 0; i < trail.length; i++) {
-        ctx.fillRect(trail[i].x * gridSize, trail[i].y * gridSize, gridSize - 2, gridSize - 2);
-        if (trail[i].x === posX && trail[i].y === posY && tail > 5) {
-          tail = 5;
-          setScore(0);
-          speed = 100; // reset speed
-          clearInterval(intervalId);
-          startLoop();
-        }
-      }
-
-      trail.push({ x: posX, y: posY });
-      while (trail.length > tail) trail.shift();
-
-      if (foodX === posX && foodY === posY) {
-        tail++;
-        setScore(prev => prev + 1);
-
-        // Increase speed every 2 growths
-        if (tail % 2 === 0 && speed > 40) {
-          speed -= 5;
-          clearInterval(intervalId);
-          startLoop();
-        }
-
-        foodX = Math.floor(Math.random() * tileCount);
-        foodY = Math.floor(Math.random() * tileCount);
-      }
-
-      ctx.fillStyle = '#f00';
-      ctx.fillRect(foodX * gridSize, foodY * gridSize, gridSize - 2, gridSize - 2);
-    }, speed);
+  const shuffle = <T,>(array: T[]) => {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
   };
 
-  window.addEventListener('keydown', keyDown);
-  startLoop();
+  // Client-only state
+  const [shuffledTrivia, setShuffledTrivia] = useState<typeof trivia | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [showAnswer, setShowAnswer] = useState(false);
 
-  return () => {
-    clearInterval(intervalId);
-    window.removeEventListener('keydown', keyDown);
+  // Only shuffle on the client to avoid SSR mismatch
+  useEffect(() => {
+    setShuffledTrivia(shuffle(trivia));
+    setCurrentIndex(0);
+  }, []);
+
+  const handleClick = () => {
+    if (!showAnswer) {
+      setShowAnswer(true);
+    } else if (shuffledTrivia) {
+      const nextIndex = currentIndex + 1;
+      if (nextIndex < shuffledTrivia.length) {
+        setCurrentIndex(nextIndex);
+        setShowAnswer(false);
+      } else {
+        // Finished all flags: reshuffle
+        setShuffledTrivia(shuffle(trivia));
+        setCurrentIndex(0);
+        setShowAnswer(false);
+      }
+    }
   };
-}, []);
 
+  // Render nothing until client has shuffledTrivia
+  if (!shuffledTrivia) return null;
+
+  const currentFlag = shuffledTrivia[currentIndex];
 
   return (
-    <main className="bg-black text-white min-h-screen flex flex-col items-center justify-center px-6 text-center">
-      <h1 className="text-6xl font-bold mb-4">404</h1>
-      <p className="text-white/70 text-lg mb-4">
-        Page doesn't exist, so one of us messed up...      
+    <main className="bg-neutral-900 text-white w-screen h-screen flex flex-col justify-center items-center px-6 text-center overflow-hidden">
+
+      <div className="flex flex-col items-center gap-1 mb-6">
+        <h1 className="text-8xl sm:text-8xl font-extrabold tracking-tight leading-none">
+          404
+        </h1>
+        <p className="text-white/70 text-base sm:text-lg max-w-md leading-tight">
+          This page doesn’t exist. How about a flag quiz instead?
+        </p>
+      </div>
+
+      <p className="text-white/40 text-sm tracking-wide uppercase">
+        {currentIndex + 1} / {shuffledTrivia.length}
       </p>
 
-      <Link
-        href="/"
-        className="bg-white text-black px-6 py-3 rounded-full font-medium hover:bg-gray-200 transition"
-      >
-        Go back home
-      </Link>
+      <div className="flex flex-col items-center mb-6 px-4 max-w-3xl min-h-[240px] sm:min-h-[280px] justify-center">
+        {currentFlag && (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentIndex + (showAnswer ? '-a' : '-q')}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.08 }}
+            >
+              <blockquote
+                className={`text-white ${
+                  showAnswer ? 'text-5xl sm:text-6xl' : 'text-9xl sm:text-[10rem]'
+                } italic leading-snug`}
+              >
+                {showAnswer ? currentFlag.answer : currentFlag.question}
+              </blockquote>
+            </motion.div>
+          </AnimatePresence>
+        )}
+      </div>
 
-      <p className="text-white/40 text-sm mt-8">
-        Or stay and play a game of Jake the Snake. <br/>Although anything else is a better use of your time.
-      </p>
+      <div className="flex flex-row gap-3">
+        <button
+          onClick={handleClick}
+          className="bg-white text-black px-5 py-2 rounded-full font-medium hover:bg-gray-200 transition duration-300 cursor-pointer shadow-sm min-w-[160px]"
+        >
+          {showAnswer ? 'Next Flag' : 'Reveal'}
+        </button>
 
-      <div className="my-6">
-        <p className="text-white/70 mb-2">Use arrow keys to play (sorry mobile users, working on it)</p>
-        <p className="mb-4">Score: {score}</p>
-        <canvas
-          ref={canvasRef}
-          width={400}
-          height={400}
-          className="border border-white"
-        />
+        <Link
+          href="/"
+          className="bg-white/10 text-white border border-white/30 px-5 py-2 rounded-full font-medium hover:bg-white/20 transition duration-300 cursor-pointer shadow-sm min-w-[160px]"
+        >
+          Go back home
+        </Link>
       </div>
     </main>
   );

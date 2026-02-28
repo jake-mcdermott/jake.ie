@@ -1,38 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comic+Neue:wght@700&family=Dela+Gothic+One&family=Fjalla+One&family=Rajdhani:wght@600&family=Share+Tech+Mono&family=Shadows+Into+Light&display=swap');
 @import "tailwindcss";
 
-.font-cartoon {
-  font-family: 'Comic Neue', cursive;
-}
-
-.font-yoga {
-  font-family: 'Shadows Into Light', cursive;
-}
-
-.font-japanese {
-  font-family: 'Dela Gothic One', sans-serif;
-}
-
-.font-plumber {
-  font-family: 'Rajdhani', sans-serif;
-}
-
-.font-mono {
-  font-family: 'Share Tech Mono', monospace;
-}
-
-.font-extrabold {
-  font-family: 'Bebas Neue', sans-serif;
-}
-
-.font-fjalla {
-  font-family: 'Fjalla One', sans-serif;
-}
-
 /* ✅ Then everything else */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 @theme inline {
@@ -60,7 +32,52 @@ html, body {
   height: 100%;
 }
 
-/* Utility to disable iOS momentum scrolling if needed */
 .no-momentum {
-  -webkit-overflow-scrolling: auto; /* default is 'touch' on iOS */
+  -webkit-overflow-scrolling: auto; 
+}
+
+.color-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  width: 120vw;
+  height: 120vh;
+  border-radius: 50%;
+  opacity: 0; /* start invisible */
+  filter: blur(120px);
+  animation: fadeIn 0.7s ease forwards, moveBlobs 60s linear infinite alternate;
+}
+
+/* Blob layers with slight delays for natural bloom */
+.color-bg1 {
+  background: radial-gradient(circle at 20% 30%, #ff4e50, #1f1c2c);
+  animation-delay: 0s;
+}
+
+.color-bg2 {
+  background: radial-gradient(circle at 70% 40%, #6a0572, #0f0c29);
+  animation-delay: 0.1s;
+}
+
+.color-bg3 {
+  background: radial-gradient(circle at 50% 70%, #1f7a8c, #0b0c10);
+  animation-delay: 0.2s;
+}
+
+/* Smooth fade-in for first ~1 second */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 0.6; }
+}
+
+/* Blob movement with initial “bloom” */
+@keyframes moveBlobs {
+  0% { transform: translate(0, 0) scale(0.8); }       /* small start */
+  15% { transform: translate(25vw, -15vh) scale(1.2); } /* bloom outward */
+  30% { transform: translate(-20vw, 20vh) scale(0.9); } /* still lively */
+  50% { transform: translate(15vw, -20vh) scale(1.1); }
+  70% { transform: translate(-10vw, 15vh) scale(1.05); }
+  90% { transform: translate(5vw, -10vh) scale(1.05); }
+  100% { transform: translate(0, 0) scale(1); }
 }

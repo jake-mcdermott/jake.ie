@@ -4,40 +4,6 @@ import { Comic_Neue, Shadows_Into_Light, Dela_Gothic_One, Fjalla_One } from "nex
 import "./globals.css";
 import Script from "next/script";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const comic = Comic_Neue({
-  weight: "700", // or "400" if you want regular
-  subsets: ["latin"],
-  variable: "--font-cartoon",
-});
-
-const shadows = Shadows_Into_Light({
-  weight: "400", 
-  subsets: ["latin"],
-  variable: "--font-yoga",
-});
-
-const gothic = Dela_Gothic_One({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-japanese",
-});
-
-const fjalla = Fjalla_One({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-fjalla',
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://jake.ie"),
   title: {
@@ -89,9 +55,8 @@ export default function RootLayout({
 
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${comic.variable} ${shadows.variable} ${gothic.variable} ${fjalla.variable} antialiased`}
+        className={`antialiased`}
       >
-        <span className={`${fjalla.className} hidden`}>.</span>
         {children}
       </body>
     </html>

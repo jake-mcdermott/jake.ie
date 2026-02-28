@@ -2,20 +2,20 @@ import { useEffect, useState } from 'react';
 
 const messages = [
   'hmm what are you doing on my website... 👀',
-  'Proud founder of this enormous megacorp.',
-  'Only Next.js can make me look this good.',
-  'HEY!! KNOCK BEFORE YOU COME IN HERE.',
-  'ChatGPT put this here.',
+  'proud founder of this enormous megacorp',
+  'only next.js can make me look this good',
+  'HEY!! KNOCK BEFORE YOU COME IN HERE',
   'hahaha lol',
-  'I don\'t like oil clubs.. 🛢️⚽',
+  'no oil clubs.. 🛢️⚽',
   'I really want jake.com...',
-  'We are checking..',
-  'No, this isn\'t Linktree!',
+  'we are checking...',
+  'no, this isn\'t Linktree!',
   'married man',
   'powered by protein',
-  'Not associated with Jake (the liquid food)',
-  'M140i enjoyer',
-  'Ireland, Comoros, Leeds. In. That. Order.'
+  'not associated with the liquid food',
+  'm140i enjoyer',
+  'Ireland, Comoros, Leeds',
+  'jake has trapped me in his website, send help..',
 ];
 
 export default function TypingText() {
@@ -37,7 +37,7 @@ export default function TypingText() {
   }, [charIndex, selectedMessage]);
 
   return (
-    <p className="text-white/70 text-base">
+    <p className="text-white/70 text-base italic">
       {text}
       {charIndex <= selectedMessage.length && <span className="animate-pulse">|</span>}
     </p>
