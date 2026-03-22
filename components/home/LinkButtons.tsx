@@ -1,4 +1,5 @@
 'use client';
+
 import Link from 'next/link';
 import { FaFileAlt, FaHome, FaCar, FaBars } from 'react-icons/fa';
 
@@ -14,24 +15,34 @@ export default function LinkButtons() {
     <section className="w-full max-w-md flex flex-col gap-4">
       {links.map((link, idx) => {
         const isExternal = link.href.startsWith('http');
+
         return (
           <Link
             key={idx}
             href={link.href}
             {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             className="
-              flex items-center justify-start
-              py-3 px-6
-              rounded-2xl
-              text-white text-base font-semibold
-              bg-white/10 backdrop-blur-md
-              border border-white/20
-              hover:bg-white/15
-              transition-colors duration-200
+              group flex items-center justify-start
+              py-3.5 px-6 rounded-xl
+              text-gray-950 dark:text-gray-100
+              bg-white/90 dark:bg-gray-900/30
+              backdrop-blur-md
+              border border-gray-300/70 dark:border-gray-700/40
+              hover:bg-white dark:hover:bg-gray-900/50
+              transition-all duration-300 ease-out
+              shadow-sm hover:shadow-md
             "
           >
-            {link.icon}
-            <span>{link.label}</span>
+            <span className="
+              text-gray-700 dark:text-gray-400 
+              group-hover:text-gray-900 dark:group-hover:text-gray-200 
+              transition-colors duration-200
+            ">
+              {link.icon}
+            </span>
+            <span className="font-semibold">
+              {link.label}
+            </span>
           </Link>
         );
       })}

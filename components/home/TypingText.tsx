@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 
 const messages = [
@@ -37,9 +39,14 @@ export default function TypingText() {
   }, [charIndex, selectedMessage]);
 
   return (
-    <p className="text-white/70 text-base italic">
+    <p className="
+      text-[var(--text-secondary)] 
+      text-base italic
+    ">
       {text}
-      {charIndex <= selectedMessage.length && <span className="animate-pulse">|</span>}
+      {charIndex <= selectedMessage.length && (
+        <span className="animate-pulse text-[var(--text-primary)]">|</span>
+      )}
     </p>
   );
 }

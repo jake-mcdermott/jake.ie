@@ -1,4 +1,5 @@
 'use client';
+
 import Link from 'next/link';
 import { FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa';
 
@@ -18,7 +19,12 @@ export default function SocialIcons() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={social.label}
-          className="transition transform hover:scale-110 hover:text-white/90 text-white/60"
+          className="
+            text-gray-400 dark:text-gray-500
+            hover:text-gray-100 dark:hover:text-gray-200
+            transition-colors duration-200
+            transform hover:scale-110 active:scale-95
+          "
         >
           {social.icon}
         </Link>

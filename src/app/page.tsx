@@ -26,19 +26,22 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const currentLocation = { city: 'Florida', countryCode: 'US' };
+  const currentLocation = { city: 'Dublin', countryCode: 'IE' };
 
   return (
-    <main className="relative overflow-hidden text-white min-h-screen flex flex-col items-center px-4 py-12 text-center">
+    <div className="min-h-screen flex flex-col">
       <div className="color-bg color-bg1"></div>
       <div className="color-bg color-bg2"></div>
       <div className="color-bg color-bg3"></div>
 
-      <Hero />
-      <LocationTag city={currentLocation.city} countryCode={currentLocation.countryCode} />
-      <SocialIcons />
-      <LinkButtons />
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-12 text-center relative z-10">
+        <Hero />
+        <LocationTag city={currentLocation.city} countryCode={currentLocation.countryCode} />
+        <SocialIcons />
+        <LinkButtons />
+      </main>
+
       <Footer />
-    </main>
+    </div>
   );
 }

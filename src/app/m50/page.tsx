@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Header from '@/components/common/Header';
 
 export default function M50TrafficPage() {
   const [isBusy, setIsBusy] = useState<boolean | null>(null);
@@ -43,7 +44,7 @@ export default function M50TrafficPage() {
 
   return (
     <main className={`${bgColor} relative w-screen h-screen flex items-center justify-center transition-colors duration-500`}>
-      
+      <Header />
       <h1
         className="text-white text-[12vw] md:text-[15vw] font-extrabold uppercase"
         style={{
@@ -61,7 +62,6 @@ export default function M50TrafficPage() {
       <div className="absolute bottom-4 right-6 text-white/60 text-xs tracking-widest">
         Time: {dublinTime}
       </div>
-
     </main>
   );
 }

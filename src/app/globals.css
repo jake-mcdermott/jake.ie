@@ -1,30 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comic+Neue:wght@700&family=Dela+Gothic+One&family=Fjalla+One&family=Rajdhani:wght@600&family=Share+Tech+Mono&family=Shadows+Into+Light&display=swap');
 @import "tailwindcss";
 
-/* ✅ Then everything else */
+/* Default = dark mode */
 :root {
   --background: #0a0a0a;
   --foreground: #ededed;
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Apply variables */
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background 0.5s ease, color 0.5s ease;
 }
 
 html, body {
@@ -36,6 +27,7 @@ html, body {
   -webkit-overflow-scrolling: auto; 
 }
 
+/* Blob base */
 .color-bg {
   position: fixed;
   inset: 0;
@@ -44,40 +36,23 @@ html, body {
   width: 120vw;
   height: 120vh;
   border-radius: 50%;
-  opacity: 0; /* start invisible */
+  opacity: 0;
   filter: blur(120px);
   animation: fadeIn 0.7s ease forwards, moveBlobs 60s linear infinite alternate;
 }
 
-/* Blob layers with slight delays for natural bloom */
-.color-bg1 {
-  background: radial-gradient(circle at 20% 30%, #ff4e50, #1f1c2c);
-  animation-delay: 0s;
-}
-
-.color-bg2 {
-  background: radial-gradient(circle at 70% 40%, #6a0572, #0f0c29);
-  animation-delay: 0.1s;
-}
-
-.color-bg3 {
-  background: radial-gradient(circle at 50% 70%, #1f7a8c, #0b0c10);
-  animation-delay: 0.2s;
-}
-
-/* Smooth fade-in for first ~1 second */
-@keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 0.6; }
-}
-
-/* Blob movement with initial “bloom” */
+@keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 0.6; } }
 @keyframes moveBlobs {
-  0% { transform: translate(0, 0) scale(0.8); }       /* small start */
-  15% { transform: translate(25vw, -15vh) scale(1.2); } /* bloom outward */
-  30% { transform: translate(-20vw, 20vh) scale(0.9); } /* still lively */
+  0% { transform: translate(0, 0) scale(0.8); }
+  15% { transform: translate(25vw, -15vh) scale(1.2); }
+  30% { transform: translate(-20vw, 20vh) scale(0.9); }
   50% { transform: translate(15vw, -20vh) scale(1.1); }
   70% { transform: translate(-10vw, 15vh) scale(1.05); }
   90% { transform: translate(5vw, -10vh) scale(1.05); }
   100% { transform: translate(0, 0) scale(1); }
 }
+
+/* Dark mode blobs (default) */
+:root .color-bg1 { background: radial-gradient(circle at 20% 30%, #ff4e50, #1f1c2c); animation-delay: 0s; }
+:root .color-bg2 { background: radial-gradient(circle at 70% 40%, #6a0572, #0f0c29); animation-delay: 0.1s; }
+:root .color-bg3 { background: radial-gradient(circle at 50% 70%, #1f7a8c, #0b0c10); animation-delay: 0.2s; }
