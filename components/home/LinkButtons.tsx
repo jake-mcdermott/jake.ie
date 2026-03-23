@@ -7,7 +7,6 @@ const links = [
   { label: 'Check out PropertyMap.ie', href: 'https://propertymap.ie', icon: <FaHome className="w-5 h-5 mr-3" /> },
   { label: 'Read or download my CV', href: '/cv', icon: <FaFileAlt className="w-5 h-5 mr-3" /> },
   { label: 'Live M50 traffic status', href: '/m50', icon: <FaCar className="w-5 h-5 mr-3" /> },
-  { label: "View my crime insights page", href: '/crime', icon: <FaBars className="w-5 h-5 mr-3" /> },
 ];
 
 export default function LinkButtons() {

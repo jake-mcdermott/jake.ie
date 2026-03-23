@@ -20,7 +20,7 @@ export default function SocialIcons() {
           rel="noopener noreferrer"
           aria-label={social.label}
           className="
-            text-gray-400 dark:text-gray-500
+            dark:text-grey-100
             hover:text-gray-100 dark:hover:text-gray-200
             transition-colors duration-200
             transform hover:scale-110 active:scale-95

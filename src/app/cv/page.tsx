@@ -58,19 +58,28 @@ export default function JakeMcDermottCV() {
             </div>
         </header>
 
-        {/* Career Break */}
-        <section>
-          <h2 className="text-lg font-semibold mb-4">Currently on Career Break</h2>
-          <p className="text-sm">June 2025 - Present</p>
-          <p className="mt-2">
-            Traveling internationally and investing time in upskilling and independent projects.
-          </p>
-        </section>
-
         {/* Experience */}
         <section>
           <h2 className="text-xl font-semibold mb-4">Professional Experience</h2>
           <div className="space-y-10">
+
+            <div>
+              <h3 className="text-lg font-bold">
+                Apata, Dublin - <span className="italic font-medium">Senior Platform Engineer</span>
+              </h3>
+              <p className="text-sm">March 2026 - Present</p>
+                <p className="mt-2">
+                  Currently building a cloud platform for Apata.{" "}
+                  <a
+                    href="https://apata.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-500 underline hover:text-blue-700"
+                  >
+                    Find out more about us!
+                  </a>
+              </p>
+            </div>
 
             <div>
               <h3 className="text-lg font-bold">

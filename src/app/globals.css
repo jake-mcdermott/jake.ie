@@ -53,6 +53,17 @@ html, body {
 }
 
 /* Dark mode blobs (default) */
-:root .color-bg1 { background: radial-gradient(circle at 20% 30%, #ff4e50, #1f1c2c); animation-delay: 0s; }
-:root .color-bg2 { background: radial-gradient(circle at 70% 40%, #6a0572, #0f0c29); animation-delay: 0.1s; }
-:root .color-bg3 { background: radial-gradient(circle at 50% 70%, #1f7a8c, #0b0c10); animation-delay: 0.2s; }
+.color-bg1 {
+  background: radial-gradient(circle at 20% 30%, #ff6b6b 0%, transparent 60%);
+  animation-delay: 0s;
+}
+
+.color-bg2 {
+  background: radial-gradient(circle at 70% 40%, #7f5aff 0%, transparent 60%);
+  animation-delay: 0.1s;
+}
+
+.color-bg3 {
+  background: radial-gradient(circle at 50% 70%, #00f0ff 0%, transparent 60%);
+  animation-delay: 0.2s;
+}
