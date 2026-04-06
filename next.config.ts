@@ -1,9 +1,4 @@
 import type { NextConfig } from "next";
-import createMDX from "@next/mdx";
-
-const withMDX = createMDX({
-  extension: /\.mdx?$/,
-});
 
 const nextConfig: NextConfig = {
   typescript: {
@@ -19,11 +14,11 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'images.unsplash.com',
         port: '',
-        pathname: '/**',  // allows any path on the domain
+        pathname: '/**',
       },
     ],
   },
-  pageExtensions: ["ts", "tsx", "md", "mdx"],
+  pageExtensions: ["ts", "tsx"],
 };
 
-export default withMDX(nextConfig);
+export default nextConfig;

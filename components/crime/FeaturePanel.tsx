@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import type { Feature } from "./Types";
+import { TrendInline, ChangeChip } from "./PanelShared";
 
 interface Props {
   feature: Feature;
@@ -79,45 +80,6 @@ const pctChangeOffence = (
   return pctChange(from, to);
 };
 
-/* ---------- modern inline trend ---------- */
-
-const TrendInline: React.FC<{ value: number | null }> = ({ value }) => {
-  if (value === null || Number.isNaN(value)) {
-    return <span className="text-zinc-400 whitespace-nowrap">—</span>;
-  }
-
-  const up = value > 0;
-  const down = value < 0;
-  const tone = up ? "text-red-300" : down ? "text-emerald-300" : "text-zinc-300";
-
-  // Arrow icons: minimalist, stroke-current, 14px, vertically centered
-  const ArrowUpRight = () => (
-    <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 17L17 7" />
-      <path d="M9 7h8v8" />
-    </svg>
-  );
-  const ArrowDownRight = () => (
-    <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 7l10 10" />
-      <path d="M9 17h8V9" />
-    </svg>
-  );
-  const Dash = () => (
-    <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-      <path d="M6 12h12" />
-    </svg>
-  );
-
-  return (
-    <span className={`inline-flex items-center gap-1 whitespace-nowrap ${tone}`}>
-      {up ? <ArrowUpRight /> : down ? <ArrowDownRight /> : <Dash />}
-      <span>{Math.abs(value).toFixed(1)}%</span>
-    </span>
-  );
-};
-
-// Used in table cells
 const fmtPctChip = (value: number | null): React.ReactNode => <TrendInline value={value} />;
 
 /* ---------- UI atoms ---------- */
@@ -169,23 +131,6 @@ const FeaturePanel: React.FC<Props> = ({
   const total2019 = getCrimeTotal(feature, 2019);
   const totalΔ2014 = selectedYear > 2014 ? pctChange(total2014, total) : null;
   const totalΔ2019 = selectedYear > 2019 ? pctChange(total2019, total) : null;
-
-  // Header change chips re-using TrendInline but inside a soft pill
-  const ChangeChip: React.FC<{ label: string; value: number | null }> = ({ label, value }) => {
-    const neutral = value === null || Number.isNaN(value);
-    return (
-      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs border ${
-        neutral
-          ? "bg-zinc-800 text-zinc-300 border-zinc-700"
-          : (value! > 0
-              ? "bg-red-500/10 text-red-300 border-red-500/20"
-              : "bg-emerald-500/10 text-emerald-300 border-emerald-500/20")
-      }`}>
-        <span className="opacity-80">{label}:</span>
-        {neutral ? <span className="text-zinc-400 whitespace-nowrap">—</span> : <TrendInline value={value} />}
-      </span>
-    );
-  };
 
   return (
     <motion.div

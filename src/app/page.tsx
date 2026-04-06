@@ -4,6 +4,7 @@ import LocationTag from '@/components/home/LocationTag';
 import SocialIcons from '@/components/home/SocialIcons';
 import LinkButtons from '@/components/home/LinkButtons';
 import Footer from '@/components/common/Footer';
+import Header from '@/components/common/Header';
 
 export const metadata: Metadata = {
   title: "Jake McDermott's Homepage",
@@ -34,7 +35,9 @@ export default function HomePage() {
       <div className="color-bg color-bg2"></div>
       <div className="color-bg color-bg3"></div>
 
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-12 text-center relative z-10">
+      <Header />
+
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-8 pt-16 sm:pt-20 text-center relative z-10">
         <Hero />
         <LocationTag city={currentLocation.city} countryCode={currentLocation.countryCode} />
         <SocialIcons />

@@ -4,7 +4,6 @@ import Link from 'next/link';
 
 const COUNTRY_OVERRIDES: Record<string, string> = {
   HK: 'Hong Kong',
-  // add any other exceptions here if you see them
 };
 
 export default function LocationTag({ city, countryCode }: { city: string; countryCode: string }) {
@@ -22,21 +21,19 @@ export default function LocationTag({ city, countryCode }: { city: string; count
         href={mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="
-          inline-flex items-center gap-2
-          px-4 py-2 rounded-full
-          bg-white/60 dark:bg-black/40
-          backdrop-blur-md
-          border border-gray-300/50 dark:border-gray-700/50
-          text-gray-900 dark:text-gray-200
-          hover:bg-white/80 dark:hover:bg-black/60
-          hover:border-gray-400/70 dark:hover:border-gray-500/60
-          transition-all duration-300 ease-out
-          shadow-sm dark:shadow-black/20
-        "
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md shadow-sm transition-all duration-300 ease-out"
+        style={{
+          background: 'color-mix(in srgb, var(--background) 60%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--text-muted) 30%, transparent)',
+          color: 'var(--text-secondary)',
+        }}
       >
         <span className="font-medium">
-          Currently in: <span className="font-semibold text-gray-800 dark:text-gray-100">{city}, {country}</span> {flag}
+          Currently in:{' '}
+          <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+            {city}, {country}
+          </span>{' '}
+          {flag}
         </span>
       </Link>
     </div>

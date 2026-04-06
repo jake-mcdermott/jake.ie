@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comic+Neue:wght@700&family=Dela+Gothic+One&family=Fjalla+One&family=Rajdhani:wght@600&family=Share+Tech+Mono&family=Shadows+Into+Light&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comic+Neue:wght@700&family=Dela+Gothic+One&family=Fjalla+One&family=Lora:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@600&family=Share+Tech+Mono&family=Shadows+Into+Light&family=Syne:wght@400;700&display=swap');
 @import "tailwindcss";
 
 /* Default = dark mode */
@@ -8,14 +8,189 @@
   --text-primary: #ffffff;
   --text-secondary: #d1d5db;
   --text-muted: #9ca3af;
+  --accent: #3d6fa8;
+  --accent-light: #5b8fd4;
+
+  /* Header */
+  --header-bg: #000000;
+  --header-border: #1a1a1a;
+  --breadcrumb-slash: #333331;
+
+  /* Footer */
+  --footer-text: rgba(255, 255, 255, 0.35);
+
+  /* Borders */
+  --border: #252523;
+  --border-subtle: #1a1918;
 }
+
+/* ─── Sakura (light) theme ──────────────────────────────────── */
+html.sakura {
+  --background: #fdf6f0;
+  --foreground: #2d1a1a;
+  --text-primary: #2d1a1a;
+  --text-secondary: #5a3a3a;
+  --text-muted: #9a7878;
+  --accent: #c8526a;
+  --accent-light: #d4627a;
+
+  /* Header */
+  --header-bg: rgba(253, 246, 240, 0.97);
+  --header-border: #f0d5da;
+  --breadcrumb-slash: #c8a0a8;
+
+  /* Footer */
+  --footer-text: rgba(45, 26, 26, 0.4);
+
+  /* Borders */
+  --border: #e8c4cc;
+  --border-subtle: #f0d8dc;
+}
+
+/* ─── Blog prose (dark background) ──────────────────────────────── */
+.prose-blog {
+  color: #c8c7c0;
+  line-height: 1.85;
+  font-size: 1.05rem;
+  font-family: 'Lora', Georgia, serif;
+}
+
+.prose-blog > * + * { margin-top: 1.35rem; }
+
+.prose-blog h2 {
+  font-family: 'Syne', sans-serif;
+  color: #eceae2;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 2.75rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.25;
+}
+
+.prose-blog h3 {
+  font-family: 'Lora', Georgia, serif;
+  color: #dddcd5;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.35rem;
+}
+
+.prose-blog h4 {
+  font-family: 'Lora', Georgia, serif;
+  color: #666660;
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.prose-blog p { margin-bottom: 1.35rem; }
+
+.prose-blog a {
+  color: var(--accent-light);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent-light) 40%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+}
+.prose-blog a:hover { text-decoration-color: var(--accent-light); }
+
+.prose-blog strong { color: #eceae2; }
+
+.prose-blog ul, .prose-blog ol {
+  margin-bottom: 1.35rem;
+  padding-left: 1.4rem;
+}
+.prose-blog ul { list-style-type: disc; }
+.prose-blog ol { list-style-type: decimal; }
+.prose-blog li { margin-bottom: 0.4rem; }
+
+.prose-blog blockquote {
+  border-left: 2px solid var(--accent);
+  margin: 1.75rem 0;
+  padding: 0 0 0 1.1rem;
+  color: #666660;
+  font-style: italic;
+}
+.prose-blog blockquote p { margin-bottom: 0; }
+
+.prose-blog code:not(pre code) {
+  background: #1a1917;
+  color: #d4d3cc;
+  padding: 0.15em 0.4em;
+  border-radius: 2px;
+  font-size: 0.85em;
+  font-family: 'Share Tech Mono', monospace;
+  border: 1px solid #2a2927;
+}
+
+.prose-blog pre {
+  background: #0a0908;
+  border-radius: 0;
+  border-left: 2px solid var(--accent);
+  padding: 1.1rem 1.3rem;
+  overflow-x: auto;
+  margin: 1.75rem 0;
+}
+
+.prose-blog pre code {
+  color: #c8c7c0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85em;
+  line-height: 1.75;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.prose-blog table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.875rem;
+}
+.prose-blog th {
+  color: #eceae2;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border-bottom: 1px solid #333330;
+}
+.prose-blog td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid #1e1d1b;
+  color: #c8c7c0;
+  vertical-align: top;
+}
+.prose-blog tr:last-child td { border-bottom: none; }
+
+.prose-blog hr {
+  border: none;
+  border-top: 1px solid #252523;
+  margin: 2.5rem auto;
+  width: 30%;
+}
+
+.prose-blog img {
+  width: 100%;
+  height: auto;
+  margin: 1.75rem 0;
+}
+
+/* ─────────────────────────────────────────────────────────────── */
 
 /* Apply variables */
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-  transition: background 0.5s ease, color 0.5s ease;
+  transition: none;
 }
 
 html, body {
@@ -67,3 +242,71 @@ html, body {
   background: radial-gradient(circle at 50% 70%, #00f0ff 0%, transparent 60%);
   animation-delay: 0.2s;
 }
+
+/* Sakura mode blobs */
+html.sakura .color-bg1 {
+  background: radial-gradient(circle at 20% 30%, #ffb7c5 0%, transparent 60%);
+}
+html.sakura .color-bg2 {
+  background: radial-gradient(circle at 70% 40%, #f9a8c9 0%, transparent 60%);
+}
+html.sakura .color-bg3 {
+  background: radial-gradient(circle at 50% 70%, #fce4ec 0%, transparent 60%);
+}
+
+/* ─── Theme-aware utility classes ──────────────────────────── */
+
+/* Header */
+.site-header {
+  background: var(--header-bg);
+  border-color: var(--header-border);
+}
+
+/* Header name link */
+.header-title {
+  color: var(--text-primary);
+  transition: color 0.2s;
+}
+.header-title:hover { color: var(--text-muted); }
+
+/* Footer */
+.site-footer {
+  color: var(--footer-text);
+}
+
+/* ─── Sakura prose overrides ──────────────────────────────── */
+html.sakura .prose-blog {
+  color: #3d2a2a;
+}
+html.sakura .prose-blog h2 { color: #2a1515; }
+html.sakura .prose-blog h3 { color: #3d2a2a; }
+html.sakura .prose-blog h4 { color: #7a5858; }
+html.sakura .prose-blog strong { color: #2a1515; }
+
+html.sakura .prose-blog a {
+  color: var(--accent-light);
+  text-decoration-color: color-mix(in srgb, var(--accent-light) 40%, transparent);
+}
+html.sakura .prose-blog a:hover { text-decoration-color: var(--accent-light); }
+
+html.sakura .prose-blog blockquote {
+  color: #9a7878;
+  border-left-color: var(--accent);
+}
+
+html.sakura .prose-blog code:not(pre code) {
+  background: #f8edf0;
+  color: #8b3a52;
+  border-color: #e8c4cc;
+}
+
+html.sakura .prose-blog pre {
+  background: #f5e8ec;
+  border-left-color: var(--accent);
+}
+html.sakura .prose-blog pre code { color: #5a2a38; }
+
+html.sakura .prose-blog th { color: #2a1515; border-bottom-color: #e8c4cc; }
+html.sakura .prose-blog td { color: #3d2a2a; border-bottom-color: #f0d8dc; }
+
+html.sakura .prose-blog hr { border-top-color: #e8c4cc; }

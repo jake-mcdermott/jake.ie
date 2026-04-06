@@ -1,7 +1,7 @@
 // components/crime/Map.tsx
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { Feature, GeoJSONData, CountyGeoJSON, CountyFeature } from "./Types";
 import type L from "leaflet";
@@ -126,22 +126,19 @@ const CrimeMap: React.FC<CrimeMapProps> = ({
   const breaksSub    = useMemo(() => makeBreaks(perKValuesSub), [perKValuesSub]);
   const breaksCounty = useMemo(() => makeBreaks(countyPerKByName.vals), [countyPerKByName.vals]);
 
-  // --- styles
+  // --- styles (stable references via useCallback to avoid Leaflet full re-renders)
 
-  // neutral subdivision outlines
   const OUTLINE_COLOR = "#27272a";
   const HOVER_COLOR   = "#f5f5f4";
 
-  // black county borders, always on
-  const countyOutlineStyle: L.PathOptions = {
+  const countyOutlineStyle: L.PathOptions = useMemo(() => ({
     fillOpacity: 0,
     color: "#000000",
     weight: 1.2,
     opacity: 0.95,
-  };
+  }), []);
 
-  // subdivisions (used for detailed coloring in both modes as backing heat)
-  const subdivisionStyle = (feature: Feature): L.PathOptions => {
+  const subdivisionStyle = useCallback((feature: Feature): L.PathOptions => {
     const visible = visibleFeatures[feature.properties.sub_dstric] !== false;
 
     let value: number | null;
@@ -164,10 +161,10 @@ const CrimeMap: React.FC<CrimeMapProps> = ({
       opacity: visible ? 0.6 : 0.0,
       weight: visible ? 0.7 : 0,
     };
-  };
+  }, [visibleFeatures, viewLevel, selectedYear, selectedCrimeType, countyPerKByName.map, breaksSub, breaksCounty]);
 
-  const onEachSubdivision = (feature: Feature, layer: L.Layer) => {
-    if (viewLevel === "counties") return; // clicks handled by county layer
+  const onEachSubdivision = useCallback((feature: Feature, layer: L.Layer) => {
+    if (viewLevel === "counties") return;
     layer.on({
       click: () => {
         if (visibleFeatures[feature.properties.sub_dstric] !== false) {
@@ -182,12 +179,11 @@ const CrimeMap: React.FC<CrimeMapProps> = ({
         (this as L.Path).setStyle({ color: OUTLINE_COLOR, weight: 0.7, opacity: 0.6 });
       },
     });
-  };
+  }, [viewLevel, visibleFeatures, onCountySelect, setActiveFeature]);
 
-  const onEachCounty = (feature: CountyFeature, layer: L.Layer) => {
+  const onEachCounty = useCallback((feature: CountyFeature, layer: L.Layer) => {
     const countyName = feature.properties?.county_1;
     if (!countyName) return;
-
     layer.on({
       click: () => {
         onCountySelect(countyName);
@@ -196,13 +192,22 @@ const CrimeMap: React.FC<CrimeMapProps> = ({
       mouseover: function () {
         const el = (this as any).getElement?.();
         if (el) el.style.cursor = "pointer";
-        (this as L.Path).setStyle({ color: "#111111", weight: 2.0, opacity: 1 }); // slightly thicker black on hover
+        (this as L.Path).setStyle({ color: "#111111", weight: 2.0, opacity: 1 });
       },
       mouseout: function () {
         (this as L.Path).setStyle(countyOutlineStyle);
       },
     });
-  };
+  }, [onCountySelect, setActiveFeature, countyOutlineStyle]);
+
+  // Memoize filtered subdivision data so GeoJSON doesn't get a new object every render
+  const filteredSubdivData = useMemo(() => {
+    if (!geoData) return null;
+    return {
+      ...geoData,
+      features: geoData.features.filter((f) => visibleFeatures[f.properties.sub_dstric] !== false),
+    };
+  }, [geoData, visibleFeatures]);
 
   // Fade labels overlay with zoom: 9→11 fade; hidden ≥11
   useEffect(() => {
@@ -246,12 +251,9 @@ const CrimeMap: React.FC<CrimeMapProps> = ({
         />
 
         {/* Subdivision polygons (color backing) */}
-        {geoData && (
+        {filteredSubdivData && (
           <GeoJSONComp
-            data={{
-              ...geoData,
-              features: geoData.features.filter((f) => visibleFeatures[f.properties.sub_dstric] !== false),
-            } as any}
+            data={filteredSubdivData as any}
             style={subdivisionStyle as any}
             onEachFeature={onEachSubdivision as any}
           />

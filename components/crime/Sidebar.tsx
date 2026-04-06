@@ -44,8 +44,28 @@ const Sidebar: React.FC<SidebarProps> = ({
     [geoData]
   );
 
-  const countySubdivisions = (county: string): Feature[] =>
-    geoData ? geoData.features.filter((f) => f.properties.county_1 === county) : [];
+  const crimeTypes = useMemo(() => {
+    if (!geoData) return ["All"];
+    const set = new Set<string>();
+    for (const f of geoData.features) {
+      for (const c of f.properties.CRIMES || []) set.add(c.offence);
+    }
+    return ["All", ...Array.from(set).sort()];
+  }, [geoData]);
+
+  // Keyed by county so each list is stable between renders
+  const subdivisionsByCounty = useMemo(() => {
+    const map: Record<string, Feature[]> = {};
+    if (!geoData) return map;
+    for (const f of geoData.features) {
+      const c = f.properties.county_1;
+      if (!map[c]) map[c] = [];
+      map[c].push(f);
+    }
+    return map;
+  }, [geoData]);
+
+  const countySubdivisions = (county: string): Feature[] => subdivisionsByCounty[county] ?? [];
 
   const toggleCounty = (county: string, visible: boolean) => {
     if (!geoData) return;
@@ -69,14 +89,14 @@ const Sidebar: React.FC<SidebarProps> = ({
   return (
     <aside className="h-full w-full overflow-y-auto">
       {/* Mobile drawer header */}
-      <div className="md:hidden sticky top-0 z-10 bg-[#0f0f11] backdrop-blur px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
+      <div className="md:hidden sticky top-0 z-10 bg-zinc-950 backdrop-blur px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
         <span className="text-sm text-gray-300">Filters</span>
         <button className="text-zinc-400 hover:text-white px-2 py-1 rounded hover:bg-white/5 cursor-pointer" onClick={() => setMobileOpen(false)}>
           ✕
         </button>
       </div>
 
-      <div className="p-6 space-y-6 bg-[#0f0f11]">
+      <div className="p-6 space-y-6 bg-zinc-950">
         {/* Intro */}
         <div>
         <div className="space-y-1">
@@ -161,13 +181,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             onChange={(e) => setSelectedCrimeType(e.target.value)}
             className="w-full bg-zinc-800 border border-zinc-700 rounded px-3 py-2 text-sm cursor-pointer"
           >
-            {geoData &&
-              [
-                "All",
-                ...new Set(
-                  geoData.features.flatMap((f) => (f.properties.CRIMES || []).map((c) => c.offence))
-                ),
-              ].map((t) => (
+            {crimeTypes.map((t) => (
                 <option key={t} value={t}>{t}</option>
               ))}
           </select>

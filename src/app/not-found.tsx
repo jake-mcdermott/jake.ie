@@ -7,20 +7,19 @@ import flags from 'emoji-flags';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
 
-export default function FlagEmojiQuiz404() {
-  const trivia = flags.data.map(f => ({
-    question: f.emoji,
-    answer: f.name
-  }));
+// Computed once at module load, not on every render
+const trivia = flags.data.map(f => ({ question: f.emoji, answer: f.name }));
 
-  const shuffle = <T,>(array: T[]) => {
-    const arr = [...array];
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  };
+function shuffle<T>(array: T[]): T[] {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export default function FlagEmojiQuiz404() {
 
   const [shuffledTrivia, setShuffledTrivia] = useState<typeof trivia | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -52,7 +51,7 @@ export default function FlagEmojiQuiz404() {
   const currentFlag = shuffledTrivia[currentIndex];
 
   return (
-    <div className="min-h-screen bg-neutral-900 text-white flex flex-col">
+    <div className="min-h-screen flex flex-col" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
       <Header />
 
       <main className="flex-1 flex flex-col justify-center items-center px-6 text-center">
@@ -60,12 +59,12 @@ export default function FlagEmojiQuiz404() {
           <h1 className="text-8xl sm:text-9xl font-extrabold tracking-tight leading-none">
             404
           </h1>
-          <p className="text-white/70 text-base sm:text-lg max-w-md leading-tight">
+          <p className="text-base sm:text-lg max-w-md leading-tight" style={{ color: 'var(--text-secondary)' }}>
             This page doesn’t exist. How about a flag quiz instead?
           </p>
         </div>
 
-        <p className="text-white/40 text-sm tracking-wide uppercase mb-4">
+        <p className="text-sm tracking-wide uppercase mb-4" style={{ color: 'var(--text-muted)' }}>
           {currentIndex + 1} / {shuffledTrivia.length}
         </p>
 
@@ -80,9 +79,8 @@ export default function FlagEmojiQuiz404() {
                 transition={{ duration: 0.08 }}
               >
                 <blockquote
-                  className={`text-white ${
-                    showAnswer ? 'text-5xl sm:text-6xl' : 'text-9xl sm:text-[10rem]'
-                  } italic leading-snug`}
+                  className={`${showAnswer ? 'text-5xl sm:text-6xl' : 'text-9xl sm:text-[10rem]'} italic leading-snug`}
+                  style={{ color: 'var(--text-primary)' }}
                 >
                   {showAnswer ? currentFlag.answer : currentFlag.question}
                 </blockquote>
@@ -101,7 +99,8 @@ export default function FlagEmojiQuiz404() {
 
           <Link
             href="/"
-            className="bg-white/10 text-white border border-white/30 px-5 py-2 rounded-full font-medium hover:bg-white/20 transition duration-300 cursor-pointer shadow-sm min-w-[160px]"
+            className="px-5 py-2 rounded-full font-medium transition duration-300 cursor-pointer shadow-sm min-w-[160px]"
+            style={{ background: 'var(--border)', color: 'var(--text-primary)', border: '1px solid var(--border)' }}
           >
             Go back home
           </Link>

@@ -18,6 +18,7 @@ const messages = [
   'm140i enjoyer',
   'Ireland, Comoros, Leeds',
   'jake has trapped me in his website, send help..',
+  '404 on here for a surprise'
 ];
 
 export default function TypingText() {

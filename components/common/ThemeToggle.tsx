@@ -2,82 +2,65 @@
 
 import { useEffect, useState } from "react";
 
+type Theme = "dark" | "sakura";
+
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+  const [theme, setTheme] = useState<Theme | null>(null);
 
-  console.log("[ThemeToggle] Component mounted. Initial theme state:", theme);
-
-  // Load saved or system preference
   useEffect(() => {
-    console.log("[ThemeToggle] First useEffect running (mount)");
-
     const saved = localStorage.getItem("theme");
-    console.log("[ThemeToggle] Saved theme from localStorage:", saved);
-
-    let initialTheme: "light" | "dark";
-
-    if (saved === "light" || saved === "dark") {
-      initialTheme = saved;
-      console.log("[ThemeToggle] Using saved theme:", initialTheme);
-    } else {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      initialTheme = prefersDark ? "dark" : "light";
-      console.log("[ThemeToggle] No saved theme → using system preference:", prefersDark ? "dark" : "light");
-    }
-
-    setTheme(initialTheme);
+    setTheme(saved === "sakura" ? "sakura" : "dark");
   }, []);
 
-  // Apply theme to document
   useEffect(() => {
-    if (theme === null) {
-      console.log("[ThemeToggle] Second useEffect skipped → theme still null");
-      return;
-    }
-
-    console.log("[ThemeToggle] Applying theme:", theme);
-
+    if (theme === null) return;
     const root = document.documentElement;
-
-    console.log("[ThemeToggle] Before apply → html classes:", root.classList.toString());
-
-    root.classList.remove("dark", "light");
+    root.classList.remove("dark", "sakura");
     root.classList.add(theme);
-
-    console.log("[ThemeToggle] After apply → html classes:", root.classList.toString());
-
     localStorage.setItem("theme", theme);
-    console.log("[ThemeToggle] Saved to localStorage:", theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    console.log("[ThemeToggle] Toggle clicked. Current theme:", theme);
-    setTheme((prev) => {
-      const next = prev === "dark" ? "light" : "dark";
-      console.log("[ThemeToggle] Switching to:", next);
-      return next;
-    });
-  };
+  const toggle = () => setTheme((prev) => (prev === "dark" ? "sakura" : "dark"));
 
-  if (theme === null) {
-    console.log("[ThemeToggle] Rendering null (waiting for theme)");
-    return null;
-  }
+  if (theme === null) return <div className="w-9 h-5" />;
 
-  console.log("[ThemeToggle] Rendering button with theme:", theme);
+  const isSakura = theme === "sakura";
 
   return (
     <button
-      onClick={toggleTheme}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className={`
-        fixed top-4 right-4 z-50 px-4 py-2 rounded-full font-medium text-sm
-        bg-white/10 backdrop-blur-md border border-white/20 text-white
-        hover:bg-white/20 transition-all duration-300 shadow-lg
-        dark:bg-black/20 dark:border-white/10 dark:hover:bg-black/30
-      `}
+      onClick={toggle}
+      aria-label={isSakura ? "Switch to Dark theme" : "Switch to Sakura theme"}
+      className="relative w-9 h-5 rounded-full cursor-pointer focus:outline-none flex-shrink-0"
+      style={{ background: isSakura ? "#e8a0b0" : "#374151" }}
     >
-      {theme === "dark" ? "🌞 Light" : "🌙 Dark"}
+      {/* Knob with icon */}
+      <span
+        className="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow-sm flex items-center justify-center"
+        style={{
+          transform: isSakura ? "translateX(16px)" : "translateX(0)",
+          transition: "transform 150ms ease",
+        }}
+      >
+        {isSakura ? (
+          // Sun
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#e8a0b0" strokeWidth="2.5" strokeLinecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="5"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/>
+            <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/>
+            <line x1="2" y1="12" x2="5" y2="12"/>
+            <line x1="19" y1="12" x2="22" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/>
+            <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
+          </svg>
+        ) : (
+          // Moon
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="#374151" stroke="none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+        )}
+      </span>
     </button>
   );
 }

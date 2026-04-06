@@ -1,15 +1,20 @@
-// app/crime/about/AboutClient.tsx  (CLIENT)
-"use client";
-
+// app/crime/about/AboutClient.tsx
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Header from "@/components/common/Header";
 
+const darkHeaderVars = {
+  "--header-bg": "#000000",
+  "--header-border": "#1a1a1a",
+  "--text-primary": "#ffffff",
+  "--text-muted": "#71717a",
+} as React.CSSProperties;
+
 export default function AboutClient() {
   return (
-    <main className="bg-zinc-950 text-white min-h-screen">
+    <main className="bg-zinc-950 text-white min-h-screen" style={darkHeaderVars}>
       <Header />
-      <div className="mx-auto max-w-3xl px-6 pt-6 pb-12">
+      <div className="mx-auto max-w-3xl px-6 pt-24 pb-12">
         <Link
           href="/crime"
           className="text-blue-400 hover:underline text-sm mb-6 inline-flex items-center gap-1 cursor-pointer"

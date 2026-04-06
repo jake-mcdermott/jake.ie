@@ -1,10 +1,6 @@
-interface FooterProps {
-  textColor?: string;
-}
-
-export default function Footer({ textColor = "text-white/40" }: FooterProps) {
+export default function Footer() {
   return (
-    <footer className={`text-center ${textColor} text-sm mt-8 pb-6`}>
+    <footer className="site-footer text-center text-sm mt-8 pb-6">
       <p>&copy; {new Date().getFullYear()} Jake McDermott • jake.ie</p>
     </footer>
   );

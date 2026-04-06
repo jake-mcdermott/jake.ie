@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Interactive per-capita crime map by Garda subdivision or county. Filter by year, offence type, and browse rankings.",
   alternates: { canonical: "/crime" },
   openGraph: {
-    title: "Ireland Crime Dashboard – Jake.ie",
+    title: "Ireland Crime Dashboard - Jake.ie",
     description:
       "Interactive per-capita crime map by Garda subdivision or county. Filter by year, offence type, and browse rankings.",
     url: "/crime",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ireland Crime Dashboard – Jake.ie",
+    title: "Ireland Crime Dashboard - Jake.ie",
     description:
       "Interactive per-capita crime map by Garda subdivision or county.",
       images: ["/blueman.jpg"], // adjust if you have it
@@ -26,5 +26,10 @@ export const metadata: Metadata = {
 };
 
 export default function CrimePage() {
-  return <CrimeClient />;
+  return (
+    <>
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossOrigin="anonymous" />
+      <CrimeClient />
+    </>
+  );
 }

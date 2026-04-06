@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://jake.ie"),
   title: {
     default: "Jake McDermott",
-    template: "%s – Jake.ie",
+    template: "%s - Jake.ie",
   },
   description: "The personal projects of Jake McDermott",
   icons: {
@@ -29,8 +29,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Apply saved theme before first paint to prevent flash */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          (function() {
+            try {
+              var t = localStorage.getItem('theme');
+              document.documentElement.classList.add(t === 'sakura' ? 'sakura' : 'dark');
+            } catch(e) {
+              document.documentElement.classList.add('dark');
+            }
+          })();
+        `}} />
       <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-MDR900J4V9"
           strategy="afterInteractive"
@@ -43,13 +54,13 @@ export default function RootLayout({
             gtag('config', 'G-MDR900J4V9');
           `}
         </Script>
+        <link rel="alternate" type="application/rss+xml" title="Jake McDermott" href="/feed.xml" />
         <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <meta name="apple-mobile-web-app-title" content="Jake.ie" />
         <link rel="manifest" href="/site.webmanifest" />
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossOrigin=""/>
 
       </head>
       <body

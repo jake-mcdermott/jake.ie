@@ -17,7 +17,7 @@ export default function Hero() {
     <section className="w-full flex flex-col items-center justify-center">
       <div
         className={`
-          mt-10 w-[180px] h-[180px] sm:w-[250px] sm:h-[200px]
+          mt-4 sm:mt-8 w-[150px] h-[150px] sm:w-[220px] sm:h-[220px]
           relative rounded-full overflow-hidden
           border-4 border-[var(--text-muted)]
           shadow-lg shadow-black/30 dark:shadow-white/10
@@ -37,7 +37,7 @@ export default function Hero() {
 
       <h1
         className={`
-          text-4xl sm:text-5xl mt-4 sm:mt-6
+          text-4xl sm:text-5xl mt-3 sm:mt-5
           text-[var(--text-primary)]
           drop-shadow-md dark:drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]
           ${shadowsFont.className}
