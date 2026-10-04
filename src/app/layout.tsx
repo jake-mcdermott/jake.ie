@@ -66,6 +66,9 @@ export default function RootLayout({
       <body
         className={`antialiased`}
       >
+        <div className="color-bg color-bg1"></div>
+        <div className="color-bg color-bg2"></div>
+        <div className="color-bg color-bg3"></div>
         {children}
       </body>
     </html>

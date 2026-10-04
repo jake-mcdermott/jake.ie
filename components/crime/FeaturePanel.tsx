@@ -88,13 +88,13 @@ const Pill: React.FC<{ children: React.ReactNode; highlight?: "gold"|"silver"|"b
   const base = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs";
   const tone =
     highlight === "gold"   ? "bg-yellow-500/10 text-yellow-300" :
-    highlight === "silver" ? "bg-zinc-500/10 text-zinc-200"   :
-    highlight === "bronze" ? "bg-amber-700/15 text-amber-300" : "bg-zinc-800 text-zinc-200";
+    highlight === "silver" ? "bg-zinc-500/10 text-[var(--text-secondary)]"   :
+    highlight === "bronze" ? "bg-amber-700/15 text-amber-300" : "bg-[var(--control-bg)] text-[var(--text-secondary)]";
   return <span className={`${base} ${tone}`}>{children}</span>;
 };
 
 const rankPill = (r: RankInfo) => {
-  if (!r.total || r.rank <= 0) return <span className="text-zinc-500 text-xs">No rank</span>;
+  if (!r.total || r.rank <= 0) return <span className="text-[var(--text-muted)] text-xs">No rank</span>;
   const h =
     r.rank === 1 ? "gold" :
     r.rank === 2 ? "silver" :
@@ -138,20 +138,20 @@ const FeaturePanel: React.FC<Props> = ({
       animate={{ x: 0 }}
       exit={{ x: "100%" }}
       transition={{ type: "tween", duration: 0.22 }}
-      className="h-full w-full bg-zinc-950 text-white border-l border-zinc-800 flex flex-col overflow-x-hidden"
+      className="h-full w-full bg-[var(--surface)] text-[var(--text-primary)] border-l border-[var(--border)] flex flex-col overflow-x-hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Feature details"
     >
       {/* header (fixed) */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
         <div className="min-w-0">
           <h2 className="text-sm font-semibold truncate">{feature.properties.sub_dstric}</h2>
-          <div className="text-[11px] text-zinc-400">{feature.properties.county_1}</div>
+          <div className="text-[11px] text-[var(--text-muted)]">{feature.properties.county_1}</div>
         </div>
         <button
           onClick={onClose}
-          className="text-zinc-400 hover:text-white px-2 py-1 rounded hover:bg-white/5 cursor-pointer"
+          className="text-[var(--text-muted)] hover:text-[var(--text-primary)] px-2 py-1 rounded hover:bg-[var(--hover-overlay)] cursor-pointer"
           aria-label="Close panel"
         >
           ✕
@@ -163,11 +163,11 @@ const FeaturePanel: React.FC<Props> = ({
         {/* small stats */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <div className="text-[11px] text-zinc-400">Population</div>
+            <div className="text-[11px] text-[var(--text-muted)]">Population</div>
             <div className="text-base font-semibold">{pop ? pop.toLocaleString() : "—"}</div>
           </div>
           <div>
-            <div className="text-[11px] text-zinc-400">Per 1,000 ({selectedYear})</div>
+            <div className="text-[11px] text-[var(--text-muted)]">Per 1,000 ({selectedYear})</div>
             <div className="text-base font-semibold">{perCapita ? perCapita.toFixed(2) : "—"}</div>
           </div>
         </div>
@@ -175,18 +175,18 @@ const FeaturePanel: React.FC<Props> = ({
         {/* ranks */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-zinc-200">County rank</span>
+            <span className="text-[var(--text-secondary)]">County rank</span>
             {rankPill(countyRank)}
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-zinc-200">National rank</span>
+            <span className="text-[var(--text-secondary)]">National rank</span>
             {rankPill(nationalRank)}
           </div>
         </div>
 
         {/* trend vs earlier years (overall) */}
         <div className="space-y-2">
-          <div className="text-zinc-300 font-medium">Trend</div>
+          <div className="text-[var(--text-secondary)] font-medium">Trend</div>
           <div className="flex flex-wrap gap-2">
             <ChangeChip label="Since 2014 (total)" value={totalΔ2014} />
             <ChangeChip label="Since 2019 (total)" value={totalΔ2019} />
@@ -194,8 +194,8 @@ const FeaturePanel: React.FC<Props> = ({
         </div>
 
         {/* table (styled like County panel) */}
-        <div className="bg-zinc-900/40 rounded-md">
-          <div className="px-3 py-2 border-b border-zinc-800 text-sm text-zinc-300">
+        <div className="bg-[var(--surface-alt)] rounded-md">
+          <div className="px-3 py-2 border-b border-[var(--border)] text-sm text-[var(--text-secondary)]">
             Offence breakdown ({selectedYear})
           </div>
 
@@ -203,7 +203,7 @@ const FeaturePanel: React.FC<Props> = ({
             <>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm min-w-[560px]">
-                  <thead className="text-xs uppercase text-zinc-400 border-b border-zinc-800">
+                  <thead className="text-xs uppercase text-[var(--text-muted)] border-b border-[var(--border)]">
                     <tr>
                       <th className="text-left font-medium px-3 py-2">Offence</th>
                       <th className="text-right font-medium px-3 py-2">Incidents</th>
@@ -219,7 +219,7 @@ const FeaturePanel: React.FC<Props> = ({
                       return (
                         <tr
                           key={`${c.offence}-${i}`}
-                          className="border-b border-zinc-900/60 hover:bg-zinc-900/40"
+                          className="border-b border-[var(--border-subtle)] hover:bg-[var(--surface-alt)]"
                         >
                           <td className="py-1.5 pr-3 align-top">
                             {/* 2-line clamp with responsive width; full text in tooltip */}
@@ -247,12 +247,12 @@ const FeaturePanel: React.FC<Props> = ({
                     })}
                   </tbody>
 
-                  <tfoot className="border-t-2 border-zinc-700">
-                    <tr className="bg-zinc-950/80">
-                      <td className="px-3 py-3 text-xs uppercase tracking-wide text-zinc-400">
+                  <tfoot className="border-t-2 border-[var(--control-border)]">
+                    <tr className="bg-[var(--surface)]">
+                      <td className="px-3 py-3 text-xs uppercase tracking-wide text-[var(--text-muted)]">
                         Total
                       </td>
-                      <td className="px-3 py-3 text-right font-semibold tabular-nums text-lg text-white">
+                      <td className="px-3 py-3 text-right font-semibold tabular-nums text-lg text-[var(--text-primary)]">
                         {total.toLocaleString()}
                       </td>
                       <td className="px-3 py-3 text-right">
@@ -267,17 +267,17 @@ const FeaturePanel: React.FC<Props> = ({
               </div>
             </>
           ) : (
-            <div className="px-3 py-3 text-zinc-500">No data for {selectedYear}.</div>
+            <div className="px-3 py-3 text-[var(--text-muted)]">No data for {selectedYear}.</div>
           )}
         </div>
       </div>
 
       {/* footnote (pinned) */}
-      <div className="px-4 py-3 border-t border-zinc-800 text-[11px] text-zinc-500">
+      <div className="px-4 py-3 border-t border-[var(--border)] text-[11px] text-[var(--text-muted)]">
         Spot an issue with this data? Email{" "}
         <a
           href="mailto:mail@jake.ie"
-          className="text-blue-400 hover:underline cursor-pointer"
+          className="text-[var(--accent-light)] hover:underline cursor-pointer"
         >
           mail@jake.ie
         </a>

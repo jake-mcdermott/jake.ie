@@ -89,31 +89,31 @@ const Sidebar: React.FC<SidebarProps> = ({
   return (
     <aside className="h-full w-full overflow-y-auto">
       {/* Mobile drawer header */}
-      <div className="md:hidden sticky top-0 z-10 bg-zinc-950 backdrop-blur px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
-        <span className="text-sm text-gray-300">Filters</span>
-        <button className="text-zinc-400 hover:text-white px-2 py-1 rounded hover:bg-white/5 cursor-pointer" onClick={() => setMobileOpen(false)}>
+      <div className="md:hidden sticky top-0 z-10 bg-[var(--surface)] backdrop-blur px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+        <span className="text-sm text-[var(--text-secondary)]">Filters</span>
+        <button className="text-[var(--text-muted)] hover:text-[var(--text-primary)] px-2 py-1 rounded hover:bg-[var(--hover-overlay)] cursor-pointer" onClick={() => setMobileOpen(false)}>
           ✕
         </button>
       </div>
 
-      <div className="p-6 space-y-6 bg-zinc-950">
+      <div className="p-6 space-y-6 bg-[var(--surface)]">
         {/* Intro */}
         <div>
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold text-white">Ireland Crime Dashboard</h1>
-          <p className="text-sm text-gray-400">A visual breakdown of recorded crime across Garda subdivisions.</p>
+          <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Ireland Crime Dashboard</h1>
+          <p className="text-sm text-[var(--text-muted)]">A visual breakdown of recorded crime across Garda subdivisions.</p>
 
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-[var(--text-muted)]">
             Sources: An Garda Síochána &amp; CSO.
           </p>
 
-          <Link href="/crime/about" className="block text-sm text-blue-400 hover:underline">
+          <Link href="/crime/about" className="block text-sm text-[var(--accent-light)] hover:underline">
             Info about this project <ArrowRight className="inline-block w-4 h-4" />
           </Link>
 
           <Link
             href={`/crime/leaderboard?year=${encodeURIComponent(String(selectedYear))}&crime=${encodeURIComponent(selectedCrimeType)}&county=All`}
-            className="block text-sm text-blue-400 hover:underline"
+            className="block text-sm text-[var(--accent-light)] hover:underline"
           >
             View the leaderboard <ArrowRight className="inline-block w-4 h-4" />
           </Link>
@@ -122,7 +122,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
           {/* Legend */}
           <div className="mt-3">
-            <div className="flex items-center justify-between text-[11px] text-zinc-400 mb-1">
+            <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] mb-1">
               <span>High crime</span>
               <span>Low crime</span>
             </div>
@@ -132,17 +132,17 @@ const Sidebar: React.FC<SidebarProps> = ({
 
         {/* View toggle */}
         <div>
-          <label className="block text-sm text-gray-300 mb-1">View</label>
-          <div className="inline-flex rounded-md overflow-hidden ring-1 ring-zinc-700">
+          <label className="block text-sm text-[var(--text-secondary)] mb-1">View</label>
+          <div className="inline-flex rounded-md overflow-hidden ring-1 ring-[var(--control-border)]">
             <button
               onClick={() => setViewLevel("subdivisions")}
-              className={`px-3 py-1.5 text-sm cursor-pointer ${viewLevel === "subdivisions" ? "bg-zinc-200 text-black" : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"}`}
+              className={`px-3 py-1.5 text-sm cursor-pointer ${viewLevel === "subdivisions" ? "bg-[var(--foreground)] text-[var(--background)]" : "bg-[var(--control-bg)] text-[var(--text-secondary)] hover:bg-[var(--control-border)]"}`}
             >
               Subdivisions
             </button>
             <button
               onClick={() => setViewLevel("counties")}
-              className={`px-3 py-1.5 text-sm cursor-pointer border-l border-zinc-700 ${viewLevel === "counties" ? "bg-zinc-200 text-black" : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"}`}
+              className={`px-3 py-1.5 text-sm cursor-pointer border-l border-[var(--control-border)] ${viewLevel === "counties" ? "bg-[var(--foreground)] text-[var(--background)]" : "bg-[var(--control-bg)] text-[var(--text-secondary)] hover:bg-[var(--control-border)]"}`}
             >
               Counties
             </button>
@@ -151,21 +151,21 @@ const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Global toggles */}
         <div className="flex flex-wrap items-center gap-2">
-          <button onClick={() => setAllVisible(true)} className="text-xs rounded-md px-2.5 py-1 bg-zinc-800 border border-zinc-700 text-zinc-200 hover:bg-zinc-700 cursor-pointer">
+          <button onClick={() => setAllVisible(true)} className="text-xs rounded-md px-2.5 py-1 bg-[var(--control-bg)] border border-[var(--control-border)] text-[var(--text-secondary)] hover:bg-[var(--control-border)] cursor-pointer">
             Show all
           </button>
-          <button onClick={() => setAllVisible(false)} className="text-xs rounded-md px-2.5 py-1 bg-zinc-800 border border-zinc-700 text-zinc-200 hover:bg-zinc-700 cursor-pointer">
+          <button onClick={() => setAllVisible(false)} className="text-xs rounded-md px-2.5 py-1 bg-[var(--control-bg)] border border-[var(--control-border)] text-[var(--text-secondary)] hover:bg-[var(--control-border)] cursor-pointer">
             Hide all
           </button>
         </div>
 
         {/* Year */}
         <div>
-          <label className="text-sm text-gray-300 block mb-1">Year</label>
+          <label className="text-sm text-[var(--text-secondary)] block mb-1">Year</label>
           <select
             value={selectedYear}
             onChange={(e) => setSelectedYear(parseInt(e.target.value))}
-            className="w-full bg-zinc-800 border border-zinc-700 rounded px-3 py-2 text-sm cursor-pointer"
+            className="w-full bg-[var(--control-bg)] border border-[var(--control-border)] rounded px-3 py-2 text-sm cursor-pointer"
           >
             {Array.from({ length: 11 }, (_, i) => 2014 + i).map((year) => (
               <option key={year} value={year}>{year}</option>
@@ -175,11 +175,11 @@ const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Crime Type */}
         <div>
-          <label className="text-sm text-gray-300 block mb-1">Crime Type</label>
+          <label className="text-sm text-[var(--text-secondary)] block mb-1">Crime Type</label>
           <select
             value={selectedCrimeType}
             onChange={(e) => setSelectedCrimeType(e.target.value)}
-            className="w-full bg-zinc-800 border border-zinc-700 rounded px-3 py-2 text-sm cursor-pointer"
+            className="w-full bg-[var(--control-bg)] border border-[var(--control-border)] rounded px-3 py-2 text-sm cursor-pointer"
           >
             {crimeTypes.map((t) => (
                 <option key={t} value={t}>{t}</option>
@@ -189,7 +189,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Counties & Subdivisions checklist */}
         <div aria-disabled={viewLevel === "counties"} className={viewLevel === "counties" ? "opacity-60 pointer-events-none" : ""}>
-          <label className="text-sm text-gray-300 block mb-2">Counties</label>
+          <label className="text-sm text-[var(--text-secondary)] block mb-2">Counties</label>
           <div className="space-y-3">
             {counties.map((county) => {
               const subs = countySubdivisions(county);
@@ -206,7 +206,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   <div className="flex items-center justify-between">
                     <button
                       onClick={() => setExpandedCounties((prev) => ({ ...prev, [county]: !prev[county] }))}
-                      className="text-left font-medium text-gray-200 hover:text-white cursor-pointer"
+                      className="text-left font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                     >
                       {county}
                     </button>
@@ -217,22 +217,22 @@ const Sidebar: React.FC<SidebarProps> = ({
                           allOn
                             ? "text-emerald-300 border-emerald-700/40 bg-emerald-900/10"
                             : allOff
-                            ? "text-zinc-400 border-zinc-700/40 bg-zinc-900/30"
+                            ? "text-[var(--text-muted)] border-[var(--border)] bg-[var(--surface-alt)]"
                             : "text-amber-300 border-amber-700/40 bg-amber-900/10"
                         }`}
                         title={`${visibleCount} / ${total} visible`}
                       >
                         {visibleCount}/{total}
                       </span>
-                      <button onClick={() => toggleCounty(county, true)} className="text-[11px] px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-zinc-200 hover:bg-zinc-700 cursor-pointer">
+                      <button onClick={() => toggleCounty(county, true)} className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--control-bg)] border border-[var(--control-border)] text-[var(--text-secondary)] hover:bg-[var(--control-border)] cursor-pointer">
                         Show
                       </button>
-                      <button onClick={() => toggleCounty(county, false)} className="text-[11px] px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-zinc-200 hover:bg-zinc-700 cursor-pointer">
+                      <button onClick={() => toggleCounty(county, false)} className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--control-bg)] border border-[var(--control-border)] text-[var(--text-secondary)] hover:bg-[var(--control-border)] cursor-pointer">
                         Hide
                       </button>
                       <button
                         onClick={() => setExpandedCounties((prev) => ({ ...prev, [county]: !prev[county] }))}
-                        className="text-[11px] text-blue-300 hover:text-blue-200 cursor-pointer"
+                        className="text-[11px] text-[var(--accent-light)] hover:opacity-80 cursor-pointer"
                         aria-label={expandedCounties[county] ? "Collapse" : "Expand"}
                         title={expandedCounties[county] ? "Collapse list" : "Expand list"}
                       >
@@ -244,7 +244,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   {expandedCounties[county] && (
                     <div className="mt-2 space-y-1 pl-2">
                       {subs.map((f) => (
-                        <label key={f.properties.sub_dstric} className="flex items-center space-x-2 text-sm text-gray-300 cursor-pointer">
+                        <label key={f.properties.sub_dstric} className="flex items-center space-x-2 text-sm text-[var(--text-secondary)] cursor-pointer">
                           <input
                             type="checkbox"
                             className="accent-blue-500 cursor-pointer"
@@ -262,9 +262,9 @@ const Sidebar: React.FC<SidebarProps> = ({
           </div>
         </div>
 
-        <div className="text-xs text-gray-500 pt-4 border-t border-zinc-800">
+        <div className="text-xs text-[var(--text-muted)] pt-4 border-t border-[var(--border)]">
           Data © An Garda Síochána & CSO ·{" "}
-          <a href="https://jake.ie" className="text-blue-400 hover:underline">Built by Jake</a>
+          <a href="https://jake.ie" className="text-[var(--accent-light)] hover:underline">Built by Jake</a>
         </div>
       </div>
     </aside>

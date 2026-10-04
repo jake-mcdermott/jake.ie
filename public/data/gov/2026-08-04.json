@@ -1,0 +1,16 @@
+{
+  "date": "2026-08-04",
+  "generatedAt": "2026-08-13T06:56:09.094Z",
+  "sources": {
+    "oireachtas": {
+      "status": "ok",
+      "count": 0
+    },
+    "govie": {
+      "status": "error",
+      "count": 0,
+      "error": "Error: https://www.gov.ie/en/publications/ -> HTTP 405"
+    }
+  },
+  "items": []
+}

@@ -18,16 +18,6 @@ type ViewLevel = "subdivisions" | "counties";
 const HEADER_H = 56;
 const MOBILE_BAR_H = 56;
 
-// Force the Header to always render dark on the crime dashboard,
-// regardless of the global sakura/dark theme.
-const darkHeaderVars = {
-  "--header-bg": "#000000",
-  "--header-border": "#1a1a1a",
-  "--breadcrumb-slash": "#333331",
-  "--text-primary": "#ffffff",
-  "--text-muted": "#71717a",
-} as React.CSSProperties;
-
 const CrimeClient: React.FC = () => {
   const [geoData, setGeoData] = useState<GeoJSONData | null>(null);
   const [countyGeo, setCountyGeo] = useState<CountyGeoJSON | null>(null);
@@ -44,7 +34,7 @@ const CrimeClient: React.FC = () => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    fetch("/data/garda-subdivisions-with-crimes-fixed2.geojson")
+    fetch("/data/garda-subdivisions-with-crimes.geojson")
       .then((res) => res.json())
       .then((data: GeoJSONData) => {
         const initial: Record<string, boolean> = {};
@@ -53,7 +43,7 @@ const CrimeClient: React.FC = () => {
         setGeoData(data);
       });
 
-    fetch("/data/garda-counties-agg2.geojson")
+    fetch("/data/garda-counties-aggregate.geojson")
       .then((res) => res.json())
       .then((data: CountyGeoJSON) => setCountyGeo(data));
   }, []);
@@ -79,8 +69,8 @@ const CrimeClient: React.FC = () => {
   );
 
   return (
-    <main className="bg-black text-white" style={darkHeaderVars}>
-      <Header />
+    <main className="bg-[var(--background)] text-[var(--foreground)]">
+      <Header breadcrumb={{ label: "Crime" }} />
 
       {/* Full-viewport content area pushed below fixed header */}
       <div
@@ -89,33 +79,33 @@ const CrimeClient: React.FC = () => {
       >
         {/* Mobile top bar */}
         <div
-          className="md:hidden absolute inset-x-0 top-0 z-40 border-b border-white/10"
+          className="md:hidden absolute inset-x-0 top-0 z-40 border-b border-[var(--border)]"
           style={{
             height: MOBILE_BAR_H,
-            background: "color-mix(in oklab, #0b0b0c 85%, transparent)",
+            background: "color-mix(in srgb, var(--background) 85%, transparent)",
             backdropFilter: "blur(10px)",
           }}
         >
           <div className="flex h-full items-center justify-between px-3">
-            <span className="text-[11px] tracking-wide text-zinc-400">Navigation</span>
+            <span className="text-[11px] tracking-wide text-[var(--text-muted)]">Navigation</span>
             <div className="ml-auto flex items-center gap-1.5">
               <Link
                 href="/crime/about"
-                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 hover:text-white bg-white/5 hover:bg-white/8 ring-1 ring-white/10 hover:ring-white/20 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--hover-overlay)] hover:bg-[var(--control-bg)] ring-1 ring-[var(--border)] hover:ring-[var(--control-border)] transition-colors"
               >
                 <Info className="h-3.5 w-3.5 opacity-80" aria-hidden />
                 <span>About</span>
               </Link>
               <Link
                 href={`/crime/leaderboard?year=${encodeURIComponent(String(selectedYear))}&crime=${encodeURIComponent(selectedCrimeType)}&county=All`}
-                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 hover:text-white bg-white/5 hover:bg-white/8 ring-1 ring-white/10 hover:ring-white/20 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--hover-overlay)] hover:bg-[var(--control-bg)] ring-1 ring-[var(--border)] hover:ring-[var(--control-border)] transition-colors"
               >
                 <BarChart3 className="h-3.5 w-3.5 opacity-80" aria-hidden />
                 <span>Leaderboard</span>
               </Link>
               <button
                 onClick={() => setMobileSidebarOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-white bg-zinc-800/80 hover:bg-zinc-700 ring-1 ring-zinc-700/60 hover:ring-zinc-600/70 shadow-sm cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] bg-[var(--control-bg)] hover:bg-[var(--control-border)] ring-1 ring-[var(--control-border)] hover:ring-[var(--border)] shadow-sm cursor-pointer transition-colors"
                 aria-label="Open filters"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
@@ -126,7 +116,7 @@ const CrimeClient: React.FC = () => {
         </div>
 
         {/* Desktop sidebar */}
-        <div className="hidden md:block absolute left-0 top-0 h-full w-[24vw] z-30 bg-zinc-950 border-r border-zinc-800 shadow-2xl">
+        <div className="hidden md:block absolute left-0 top-0 h-full w-[24vw] z-30 bg-[var(--surface)] border-r border-[var(--border)] shadow-2xl">
           <Sidebar
             geoData={geoData}
             selectedYear={selectedYear}
@@ -162,7 +152,7 @@ const CrimeClient: React.FC = () => {
 
         {/* Mobile sidebar drawer */}
         <div
-          className={`md:hidden absolute left-0 w-[90vw] bg-zinc-950 border-r border-zinc-800 z-40 transform transition-transform duration-300 ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
+          className={`md:hidden absolute left-0 w-[90vw] bg-[var(--surface)] border-r border-[var(--border)] z-40 transform transition-transform duration-300 ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
           style={{ top: MOBILE_BAR_H, height: `calc(100% - ${MOBILE_BAR_H}px)` }}
         >
           <Sidebar

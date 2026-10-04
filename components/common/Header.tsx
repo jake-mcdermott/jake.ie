@@ -1,9 +1,5 @@
-// src/components/Header.tsx
-'use client';
-
 import Link from 'next/link';
 import { Bungee } from 'next/font/google';
-import { useEffect, useState } from 'react';
 import ThemeToggle from './ThemeToggle';
 
 // Bungee for name (matches Hero)
@@ -18,24 +14,9 @@ interface HeaderProps {
 }
 
 export default function Header({ breadcrumb }: HeaderProps = {}) {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 0);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
     <header
-      className={`
-        site-header
-        fixed top-0 left-0 right-0 z-50
-        border-b
-        ${scrolled ? 'shadow-sm' : ''}
-      `}
+      className="site-header border-b"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="flex items-center h-12 sm:h-14 gap-2">

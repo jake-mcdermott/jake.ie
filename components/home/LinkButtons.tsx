@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { FaFileAlt, FaHome, FaCar, FaFlag } from 'react-icons/fa';
+import { FaFileAlt, FaHome, FaCar, FaPen, FaBolt } from 'react-icons/fa';
 
 const links = [
-  { label: 'Check out PropertyMap.ie', href: 'https://propertymap.ie', icon: <FaHome className="w-5 h-5 mr-3" /> },
   { label: 'Read or download my CV', href: '/cv', icon: <FaFileAlt className="w-5 h-5 mr-3" /> },
-  { label: 'Live M50 traffic status', href: '/m50', icon: <FaCar className="w-5 h-5 mr-3" /> },
+  { label: 'See my GitHub', href: 'https://github.com/jake-mcdermott', icon: <FaFileAlt className="w-5 h-5 mr-3" /> },
+  { label: 'Sparkling Water Power Rankings', href: '/sparkling-water', icon: <FaBolt className="w-5 h-5 mr-3" /> },
 ];
 
 export default function LinkButtons() {

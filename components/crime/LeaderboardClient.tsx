@@ -17,7 +17,7 @@ type Row = {
   perK: number;
 };
 
-const DATA_URL = "/data/garda-subdivisions-with-crimes-fixed2.geojson";
+const DATA_URL = "/data/garda-subdivisions-with-crimes.geojson";
 const POP_MIN = 200;
 const DEFAULTS = {
   year: 2024,
@@ -172,7 +172,7 @@ const LeaderboardClient: React.FC = () => {
   return (
     <>
       {/* Title + blurb above the filters */}
-      <div className="bg-zinc-950/60 border-b border-zinc-900">
+      <div className="bg-[var(--surface)] border-b border-[var(--border)]">
         <div className="mx-auto max-w-6xl px-4 py-3">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
             <h1 className="text-base md:text-lg font-semibold tracking-tight">
@@ -180,24 +180,24 @@ const LeaderboardClient: React.FC = () => {
             </h1>
           </div>
 
-          <p className="mt-1 text-[13px] text-zinc-300">
+          <p className="mt-1 text-[13px] text-[var(--text-secondary)]">
             Per-capita rankings (incidents per 1,000 residents). Data compiled from the{" "}
             <span className="whitespace-nowrap">Central Statistics Office (CSO)</span> and{" "}
             <span className="whitespace-nowrap">An Garda Síochána</span>. Methodology and caveats are
             detailed on the{" "}
             <Link
               href="/crime/about"
-              className="text-blue-300 hover:text-blue-200 underline underline-offset-2"
+              className="text-[var(--accent-light)] hover:opacity-80 underline underline-offset-2"
             >
               About
             </Link>{" "}
             page.
           </p>
-          <p className="mt-1 text-[13px] text-zinc-300">
+          <p className="mt-1 text-[13px] text-[var(--text-secondary)]">
             Explore the full{" "}
             <Link
               href={"/crime"}
-              className="text-blue-300 hover:text-blue-200 underline underline-offset-2"
+              className="text-[var(--accent-light)] hover:opacity-80 underline underline-offset-2"
             >
               map
             </Link>{" "}
@@ -207,15 +207,15 @@ const LeaderboardClient: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="top-14 pt-8 z-40 bg-black/70 backdrop-blur-sm">
+      <div className="top-14 pt-8 z-40 bg-[color-mix(in_srgb,var(--background)_70%,transparent)] backdrop-blur-sm">
         <div className="mx-auto max-w-6xl px-4 py-3">
           <div className="grid grid-cols-1 md:grid-cols-6 gap-3">
             <label className="text-sm">
-              <span className="block mb-1 text-zinc-400">Level</span>
+              <span className="block mb-1 text-[var(--text-muted)]">Level</span>
               <select
                 value={level}
                 onChange={(e) => setLevel(e.target.value as Level)}
-                className="w-full bg-zinc-900 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-zinc-600"
+                className="w-full bg-[var(--control-bg)] rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--control-border)]"
               >
                 <option value="subdivisions">Subdivisions</option>
                 <option value="counties">Counties</option>
@@ -223,11 +223,11 @@ const LeaderboardClient: React.FC = () => {
             </label>
 
             <label className="text-sm">
-              <span className="block mb-1 text-zinc-400">Year</span>
+              <span className="block mb-1 text-[var(--text-muted)]">Year</span>
               <select
                 value={year}
                 onChange={(e) => setYear(parseInt(e.target.value))}
-                className="w-full bg-zinc-900 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-zinc-600"
+                className="w-full bg-[var(--control-bg)] rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--control-border)]"
               >
                 {Array.from({ length: 11 }, (_, i) => 2014 + i).map((y) => (
                   <option key={y} value={y}>
@@ -238,11 +238,11 @@ const LeaderboardClient: React.FC = () => {
             </label>
 
             <label className="text-sm">
-              <span className="block mb-1 text-zinc-400">Crime</span>
+              <span className="block mb-1 text-[var(--text-muted)]">Crime</span>
               <select
                 value={crime}
                 onChange={(e) => setCrime(e.target.value)}
-                className="w-full bg-zinc-900 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-zinc-600"
+                className="w-full bg-[var(--control-bg)] rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--control-border)]"
               >
                 {offences.map((o) => (
                   <option key={o} value={o}>
@@ -253,12 +253,12 @@ const LeaderboardClient: React.FC = () => {
             </label>
 
             <label className={`text-sm ${!isSubs ? "opacity-50" : ""}`}>
-              <span className="block mb-1 text-zinc-400">Scope</span>
+              <span className="block mb-1 text-[var(--text-muted)]">Scope</span>
               <select
                 value={isSubs ? county : "All"}
                 onChange={(e) => setCounty(e.target.value)}
                 disabled={!isSubs}
-                className="w-full bg-zinc-900 rounded px-3 py-2 text-sm disabled:opacity-60 focus:outline-none focus:ring-1 focus:ring-zinc-600"
+                className="w-full bg-[var(--control-bg)] rounded px-3 py-2 text-sm disabled:opacity-60 focus:outline-none focus:ring-1 focus:ring-[var(--control-border)]"
               >
                 <option value="All">National (all counties)</option>
                 {counties.map((c) => (
@@ -270,11 +270,11 @@ const LeaderboardClient: React.FC = () => {
             </label>
 
             <label className="text-sm">
-              <span className="block mb-1 text-zinc-400">Order</span>
+              <span className="block mb-1 text-[var(--text-muted)]">Order</span>
               <select
                 value={order}
                 onChange={(e) => setOrder(e.target.value as Order)}
-                className="w-full bg-zinc-900 rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-zinc-600"
+                className="w-full bg-[var(--control-bg)] rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--control-border)]"
               >
                 <option value="worst">Worst first</option>
                 <option value="best">Best first</option>
@@ -286,9 +286,9 @@ const LeaderboardClient: React.FC = () => {
 
       {/* Table */}
       <div className="mx-auto max-w-6xl px-4 py-4">
-        <div className="overflow-x-auto rounded-lg bg-zinc-950/40">
+        <div className="overflow-x-auto rounded-lg bg-[var(--surface-alt)]">
           <table className="w-full text-sm">
-            <thead className="text-zinc-400">
+            <thead className="text-[var(--text-muted)]">
               <tr className="h-9">
                 <th className="text-left px-3 font-normal w-16">Rank</th>
                 <th className="text-left px-3 font-normal">
@@ -299,12 +299,12 @@ const LeaderboardClient: React.FC = () => {
                 <th className="text-right px-3 font-normal">Total</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-900">
+            <tbody className="divide-y divide-[var(--border)]">
               {rows.length === 0 && (
                 <tr>
                   <td
                     colSpan={isSubs ? 5 : 4}
-                    className="px-3 py-8 text-center text-zinc-500"
+                    className="px-3 py-8 text-center text-[var(--text-muted)]"
                   >
                     {geo ? "No results for these filters." : "Loading…"}
                   </td>
@@ -313,7 +313,7 @@ const LeaderboardClient: React.FC = () => {
               {rows.map((r) => (
                 <tr
                   key={`${r.rank}-${r.name}`}
-                  className="hover:bg-zinc-900/40 transition-colors"
+                  className="hover:bg-[var(--surface-alt)] transition-colors"
                 >
                   <td className="px-3 py-2 font-medium">
                     <span className="inline-flex items-center gap-1">
@@ -333,7 +333,7 @@ const LeaderboardClient: React.FC = () => {
           </table>
         </div>
 
-        <p className="mt-3 text-[11px] text-zinc-500">
+        <p className="mt-3 text-[11px] text-[var(--text-muted)]">
           Per-capita = incidents per 1,000 residents. Subdivisions with population &lt;{" "}
           {POP_MIN.toLocaleString()} or 0 incidents are omitted.
         </p>

@@ -1,5 +1,4 @@
 // app/crime/leaderboard/page.tsx
-import type React from "react";
 import type { Metadata, ResolvingMetadata } from "next";
 import { Suspense } from "react";
 import Header from "@/components/common/Header";
@@ -47,19 +46,12 @@ export async function generateMetadata(
   };
 }
 
-const darkHeaderVars = {
-  "--header-bg": "#000000",
-  "--header-border": "#1a1a1a",
-  "--text-primary": "#ffffff",
-  "--text-muted": "#71717a",
-} as React.CSSProperties;
-
 export default function LeaderboardPage() {
   return (
-    <main className="bg-black text-white min-h-screen" style={darkHeaderVars}>
-      <Header />
-      <div className="pt-14">
-        <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-8 text-zinc-400">Loading…</div>}>
+    <main className="bg-[var(--background)] text-[var(--foreground)] min-h-screen">
+      <Header breadcrumb={{ label: "Leaderboard" }} />
+      <div>
+        <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-8 text-[var(--text-muted)]">Loading…</div>}>
           <LeaderboardClient />
         </Suspense>
       </div>

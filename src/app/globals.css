@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comic+Neue:wght@700&family=Dela+Gothic+One&family=Fjalla+One&family=Lora:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@600&family=Share+Tech+Mono&family=Shadows+Into+Light&family=Syne:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&family=Syne:wght@400;700&display=swap');
 @import "tailwindcss";
 
 /* Default = dark mode */
@@ -22,6 +22,13 @@
   /* Borders */
   --border: #252523;
   --border-subtle: #1a1918;
+
+  /* Dashboard surfaces (crime pages: sidebar/panels/controls) */
+  --surface: #09090b;
+  --surface-alt: rgba(255, 255, 255, 0.03);
+  --control-bg: #27272a;
+  --control-border: #3f3f46;
+  --hover-overlay: rgba(255, 255, 255, 0.05);
 }
 
 /* ─── Sakura (light) theme ──────────────────────────────────── */
@@ -45,6 +52,13 @@ html.sakura {
   /* Borders */
   --border: #e8c4cc;
   --border-subtle: #f0d8dc;
+
+  /* Dashboard surfaces (crime pages: sidebar/panels/controls) */
+  --surface: #fff8f4;
+  --surface-alt: rgba(45, 26, 26, 0.035);
+  --control-bg: #f7e3e8;
+  --control-border: #ecc8d0;
+  --hover-overlay: rgba(45, 26, 26, 0.045);
 }
 
 /* ─── Blog prose (dark background) ──────────────────────────────── */
@@ -310,3 +324,98 @@ html.sakura .prose-blog th { color: #2a1515; border-bottom-color: #e8c4cc; }
 html.sakura .prose-blog td { color: #3d2a2a; border-bottom-color: #f0d8dc; }
 
 html.sakura .prose-blog hr { border-top-color: #e8c4cc; }
+
+/* ─── View transitions ────────────────────────────────────── */
+
+/* Give shared elements a stable identity across navigations */
+header.site-header {
+  view-transition-name: site-header;
+}
+
+.page-content {
+  view-transition-name: page-content;
+}
+
+/* Header: slide smoothly in place (no cross-fade) */
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Page content: outgoing fades + slides up slightly */
+::view-transition-old(page-content) {
+  animation: 220ms ease-in both vt-slide-out;
+}
+
+/* Incoming content fades + slides up from slightly lower */
+::view-transition-new(page-content) {
+  animation: 300ms ease-out both vt-slide-in;
+}
+
+@keyframes vt-slide-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-12px); }
+}
+
+@keyframes vt-slide-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Print styles (CV page) ──────────────────────────────── */
+@media print {
+  /* White background, black text */
+  body, html {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Hide site chrome */
+  header.site-header,
+  .site-footer,
+  footer {
+    display: none !important;
+  }
+
+  /* Hide the back/download nav row */
+  .cv-nav {
+    display: none !important;
+  }
+
+  /* Remove decorative blobs */
+  .color-bg {
+    display: none !important;
+  }
+
+  /* Reset colours to black on white */
+  [style*="--background"],
+  [style*="--foreground"] {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Show link URLs inline */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+    color: #555;
+    word-break: break-all;
+  }
+
+  /* But not for mailto or internal links — keep those clean */
+  a[href^="mailto"]::after,
+  a[href^="/"]::after {
+    content: none;
+  }
+
+  /* Avoid page breaks mid-entry */
+  section, .cv-entry {
+    break-inside: avoid;
+  }
+
+  /* Tighten margins for paper */
+  @page {
+    margin: 1.5cm 2cm;
+  }
+}

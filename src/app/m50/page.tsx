@@ -43,8 +43,9 @@ export default function M50TrafficPage() {
   const text = isBusy ? "IT'S BUSY" : "NOT BUSY";
 
   return (
-    <main className={`${bgColor} relative w-screen h-screen flex items-center justify-center transition-colors duration-500`}>
-      <Header />
+    <div className="flex flex-col h-screen">
+      <Header breadcrumb={{ label: 'M50' }} />
+    <main className={`${bgColor} relative flex-1 flex items-center justify-center transition-colors duration-500`}>
       <h1
         className="text-white text-[12vw] md:text-[15vw] font-extrabold uppercase"
         style={{
@@ -63,5 +64,6 @@ export default function M50TrafficPage() {
         Time: {dublinTime}
       </div>
     </main>
+    </div>
   );
 }

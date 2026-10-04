@@ -131,22 +131,22 @@ const CountyPanel: React.FC<CountyPanelProps> = ({
       animate={{ x: 0 }}
       exit={{ x: "100%" }}
       transition={{ type: "tween", duration: 0.22 }}
-      className="h-full w-full bg-zinc-950 text-white border-l border-zinc-800 flex flex-col overflow-x-hidden"
+      className="h-full w-full bg-[var(--surface)] text-[var(--text-primary)] border-l border-[var(--border)] flex flex-col overflow-x-hidden"
       role="dialog"
       aria-modal="true"
       aria-label="County details"
     >
       {/* header (identical style) */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
         <div className="min-w-0">
           <h2 className="text-sm font-semibold truncate">{county}</h2>
-          <div className="text-[11px] text-zinc-400">
+          <div className="text-[11px] text-[var(--text-muted)]">
             {selectedCrimeType === "All" ? "All crime types" : selectedCrimeType} · {selectedYear}
           </div>
         </div>
         <button
           onClick={onClose}
-          className="text-zinc-400 hover:text-white px-2 py-1 rounded hover:bg-white/5 cursor-pointer"
+          className="text-[var(--text-muted)] hover:text-[var(--text-primary)] px-2 py-1 rounded hover:bg-[var(--hover-overlay)] cursor-pointer"
           aria-label="Close panel"
         >
           ✕
@@ -158,18 +158,18 @@ const CountyPanel: React.FC<CountyPanelProps> = ({
         {/* small stats — match FeaturePanel: Population + Per-1k */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <div className="text-[11px] text-zinc-400">Population (sum)</div>
+            <div className="text-[11px] text-[var(--text-muted)]">Population (sum)</div>
             <div className="text-base font-semibold">{pop ? pop.toLocaleString() : "—"}</div>
           </div>
           <div>
-            <div className="text-[11px] text-zinc-400">Per 1,000 ({selectedYear})</div>
+            <div className="text-[11px] text-[var(--text-muted)]">Per 1,000 ({selectedYear})</div>
             <div className="text-base font-semibold">{perK ? perK.toFixed(2) : "—"}</div>
           </div>
         </div>
 
         {/* Trend chips — identical look */}
         <div className="space-y-2">
-          <div className="text-zinc-300 font-medium">Trend</div>
+          <div className="text-[var(--text-secondary)] font-medium">Trend</div>
           <div className="flex flex-wrap gap-2">
             <ChangeChip label="Since 2014 (total)" value={totalΔ2014} />
             <ChangeChip label="Since 2019 (total)" value={totalΔ2019} />
@@ -177,14 +177,14 @@ const CountyPanel: React.FC<CountyPanelProps> = ({
         </div>
 
         {/* Offence breakdown (identical table block) */}
-        <div className="bg-zinc-900/40 rounded-md">
-          <div className="px-3 py-2 border-b border-zinc-800 text-sm text-zinc-300">
+        <div className="bg-[var(--surface-alt)] rounded-md">
+          <div className="px-3 py-2 border-b border-[var(--border)] text-sm text-[var(--text-secondary)]">
             Offence breakdown ({selectedYear})
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-sm min-w-[560px]">
-              <thead className="text-xs uppercase text-zinc-400 border-b border-zinc-800">
+              <thead className="text-xs uppercase text-[var(--text-muted)] border-b border-[var(--border)]">
                 <tr>
                   <th className="text-left font-medium px-3 py-2">Offence</th>
                   <th className="text-right font-medium px-3 py-2">Incidents</th>
@@ -200,7 +200,7 @@ const CountyPanel: React.FC<CountyPanelProps> = ({
                   return (
                     <tr
                       key={r.offence}
-                      className={`border-b border-zinc-900/60 hover:bg-zinc-900/40 ${
+                      className={`border-b border-[var(--border-subtle)] hover:bg-[var(--surface-alt)] ${
                         highlight ? "bg-emerald-500/5" : ""
                       }`}
                     >
@@ -227,12 +227,12 @@ const CountyPanel: React.FC<CountyPanelProps> = ({
                   );
                 })}
               </tbody>
-              <tfoot className="border-t-2 border-zinc-700">
-                <tr className="bg-zinc-950/80">
-                  <td className="px-3 py-3 text-xs uppercase tracking-wide text-zinc-400">
+              <tfoot className="border-t-2 border-[var(--control-border)]">
+                <tr className="bg-[var(--surface)]">
+                  <td className="px-3 py-3 text-xs uppercase tracking-wide text-[var(--text-muted)]">
                     Total
                   </td>
-                  <td className="px-3 py-3 text-right font-semibold tabular-nums text-lg text-white">
+                  <td className="px-3 py-3 text-right font-semibold tabular-nums text-lg text-[var(--text-primary)]">
                     {countyTotalSel.toLocaleString()}
                   </td>
                   <td className="px-3 py-3 text-right">
@@ -249,29 +249,29 @@ const CountyPanel: React.FC<CountyPanelProps> = ({
 
         {/* Extra cards ONLY for county: best & worst subdivisions (per-capita) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-zinc-900/40 rounded-md">
-            <div className="px-3 py-2 border-b border-zinc-800 text-sm text-zinc-300">
+          <div className="bg-[var(--surface-alt)] rounded-md">
+            <div className="px-3 py-2 border-b border-[var(--border)] text-sm text-[var(--text-secondary)]">
               Highest per-capita subdivisions
             </div>
-            <ul className="divide-y divide-zinc-800">
+            <ul className="divide-y divide-[var(--border)]">
               {top5.map((r) => (
                 <li key={`top-${r.name}`} className="flex items-center justify-between px-3 py-2 text-sm">
                   <span className="truncate pr-2">{r.name}</span>
-                  <span className="tabular-nums text-zinc-300">{r.perK.toFixed(2)}</span>
+                  <span className="tabular-nums text-[var(--text-secondary)]">{r.perK.toFixed(2)}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-zinc-900/40 rounded-md">
-            <div className="px-3 py-2 border-b border-zinc-800 text-sm text-zinc-300">
+          <div className="bg-[var(--surface-alt)] rounded-md">
+            <div className="px-3 py-2 border-b border-[var(--border)] text-sm text-[var(--text-secondary)]">
               Lowest per-capita (non-zero)
             </div>
-            <ul className="divide-y divide-zinc-800">
+            <ul className="divide-y divide-[var(--border)]">
               {bottom5.map((r) => (
                 <li key={`low-${r.name}`} className="flex items-center justify-between px-3 py-2 text-sm">
                   <span className="truncate pr-2">{r.name}</span>
-                  <span className="tabular-nums text-zinc-300">{r.perK.toFixed(2)}</span>
+                  <span className="tabular-nums text-[var(--text-secondary)]">{r.perK.toFixed(2)}</span>
                 </li>
               ))}
             </ul>
@@ -280,7 +280,7 @@ const CountyPanel: React.FC<CountyPanelProps> = ({
       </div>
 
       {/* footer note (identical cadence) */}
-      <div className="px-4 py-3 border-t border-zinc-800 text-[11px] text-zinc-500">
+      <div className="px-4 py-3 border-t border-[var(--border)] text-[11px] text-[var(--text-muted)]">
         Per-capita = incidents per 1,000 residents. Subdivisions with zero population or zero incidents are included
         in totals but excluded from per-capita lists.
       </div>

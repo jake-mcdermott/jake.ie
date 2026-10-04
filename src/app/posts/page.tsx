@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/common/Header';
+import Footer from '@/components/common/Footer';
 import { getAllPosts } from '@/lib/posts';
 
 export const metadata: Metadata = {
@@ -22,10 +23,10 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
+    <div className="min-h-screen flex flex-col" style={{ color: 'var(--foreground)' }}>
       <Header breadcrumb={{ label: 'Posts', href: '/posts' }} />
 
-      <main className="flex-1 mx-auto w-full px-6 pt-28 pb-24" style={{ maxWidth: '780px' }}>
+      <main className="page-content flex-1 mx-auto w-full px-6 pt-10 pb-24" style={{ maxWidth: '780px' }}>
         {posts.length === 0 ? (
           <p style={{ color: '#444', fontSize: '0.9rem' }}>Nothing here yet.</p>
         ) : (
@@ -53,6 +54,8 @@ export default function BlogPage() {
           </div>
         )}
       </main>
+
+      <Footer />
     </div>
   );
 }

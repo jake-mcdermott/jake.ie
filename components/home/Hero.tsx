@@ -39,7 +39,6 @@ export default function Hero() {
         className={`
           text-4xl sm:text-5xl mt-3 sm:mt-5
           text-[var(--text-primary)]
-          drop-shadow-md dark:drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]
           ${shadowsFont.className}
         `}
       >

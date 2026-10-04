@@ -22,11 +22,11 @@ const Dash = () => (
 
 export const TrendInline: React.FC<{ value: number | null }> = ({ value }) => {
   if (value === null || Number.isNaN(value)) {
-    return <span className="text-zinc-400 whitespace-nowrap">—</span>;
+    return <span className="text-[var(--text-muted)] whitespace-nowrap">—</span>;
   }
   const up = value > 0;
   const down = value < 0;
-  const tone = up ? "text-red-300" : down ? "text-emerald-300" : "text-zinc-300";
+  const tone = up ? "text-red-300" : down ? "text-emerald-300" : "text-[var(--text-secondary)]";
   return (
     <span className={`inline-flex items-center gap-1 whitespace-nowrap ${tone}`}>
       {up ? <ArrowUpRight /> : down ? <ArrowDownRight /> : <Dash />}
@@ -40,13 +40,13 @@ export const ChangeChip: React.FC<{ label: string; value: number | null }> = ({ 
   return (
     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs border ${
       neutral
-        ? "bg-zinc-800 text-zinc-300 border-zinc-700"
+        ? "bg-[var(--control-bg)] text-[var(--text-secondary)] border-[var(--control-border)]"
         : value! > 0
         ? "bg-red-500/10 text-red-300 border-red-500/20"
         : "bg-emerald-500/10 text-emerald-300 border-emerald-500/20"
     }`}>
       <span className="opacity-80">{label}:</span>
-      {neutral ? <span className="text-zinc-400 whitespace-nowrap">—</span> : <TrendInline value={value} />}
+      {neutral ? <span className="text-[var(--text-muted)] whitespace-nowrap">—</span> : <TrendInline value={value} />}
     </span>
   );
 };

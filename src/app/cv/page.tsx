@@ -1,25 +1,14 @@
-import { FaEnvelope } from 'react-icons/fa';
-import { FaArrowLeft } from 'react-icons/fa';
-import Link from 'next/link';
 import Header from '@/components/common/Header';
+import Footer from '@/components/common/Footer';
 
 export default function JakeMcDermottCV() {
   return (
-    <div className="min-h-screen font-sans tracking-tight" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
-      <Header />
+    <div className="min-h-screen flex flex-col font-sans tracking-tight" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
+      <Header breadcrumb={{ label: 'CV' }} />
 
-      <div className="max-w-4xl mx-auto px-6 pt-24 pb-12 sm:px-12 space-y-16">
+      <div className="page-content flex-1 max-w-4xl mx-auto w-full px-6 pt-6 pb-12 sm:px-12 space-y-10">
 
-        <div className="flex justify-between items-center">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1 text-xs px-2 py-[2px] leading-none transition"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            <FaArrowLeft className="w-3 h-3" />
-            Back to Home
-          </Link>
-
+        <div className="cv-nav flex justify-end">
           <a
             href="/cv.pdf"
             download
@@ -47,7 +36,7 @@ export default function JakeMcDermottCV() {
           <h2 className="text-xl font-semibold mb-4">Professional Experience</h2>
           <div className="space-y-10">
 
-            <div>
+            <div className="cv-entry">
               <h3 className="text-lg font-bold">
                 Apata, Dublin - <span className="italic font-medium">Senior Platform Engineer</span>
               </h3>
@@ -127,9 +116,7 @@ export default function JakeMcDermottCV() {
         </section>
       </div>
 
-      <footer className="pt-8 pb-4 text-xs text-center" style={{ color: 'var(--footer-text)' }}>
-        <p>© {new Date().getFullYear()} Jake McDermott • jake.ie</p>
-      </footer>
+      <Footer />
     </div>
   );
 }

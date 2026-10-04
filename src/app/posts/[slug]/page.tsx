@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import Header from '@/components/common/Header';
+import Footer from '@/components/common/Footer';
 import { getAllSlugs, getPostBySlug } from '@/lib/posts';
 import { mdxComponents } from '@/components/blog/mdx/components';
 
@@ -60,7 +61,7 @@ export default async function BlogPostPage({ params }: Props) {
       <Header breadcrumb={{ label: 'Posts', href: '/posts' }} />
 
       <main
-        className="flex-1 mx-auto w-full px-6 pt-28 pb-24"
+        className="flex-1 mx-auto w-full px-6 pt-10 pb-24"
         style={{ maxWidth: '780px' }}
       >
         {/* Header */}
@@ -100,6 +101,8 @@ export default async function BlogPostPage({ params }: Props) {
 
         <div style={{ borderTop: '1px solid #252523', marginTop: '3.5rem' }} />
       </main>
+
+      <Footer />
     </div>
   );
 }

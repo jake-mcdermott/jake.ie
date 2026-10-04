@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "build:counties": "tsx ./scripts/build-counties.ts"
+    "build:counties": "tsx ./scripts/build-counties.ts",
+    "gov:fetch": "tsx ./scripts/gov/fetch.ts"
   },
   "dependencies": {
     "@next/mdx": "^16.1.6",
@@ -44,6 +45,7 @@
     "@types/papaparse": "^5.3.16",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
+    "cheerio": "^1.2.0",
     "eslint": "^8.57.1",
     "eslint-config-next": "^14.2.35",
     "tailwindcss": "^4",
