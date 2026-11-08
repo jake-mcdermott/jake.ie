@@ -31,7 +31,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={isSakura ? "Switch to Dark theme" : "Switch to Sakura theme"}
       className="relative w-9 h-5 rounded-full cursor-pointer focus:outline-none flex-shrink-0"
-      style={{ background: isSakura ? "#e8a0b0" : "#374151" }}
+      style={{ background: isSakura ? "#e8a0b0" : "#1e5631" }}
     >
       {/* Knob with icon */}
       <span
@@ -56,7 +56,7 @@ export default function ThemeToggle() {
           </svg>
         ) : (
           // Moon
-          <svg width="9" height="9" viewBox="0 0 24 24" fill="#374151" stroke="none">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="#1e5631" stroke="none">
             <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
           </svg>
         )}

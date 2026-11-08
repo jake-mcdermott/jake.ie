@@ -1,70 +1,50 @@
 import Link from 'next/link';
-import { Bungee } from 'next/font/google';
 import ThemeToggle from './ThemeToggle';
-
-// Bungee for name (matches Hero)
-const bungee = Bungee({
-  weight: '400',
-  subsets: ['latin'],
-  display: 'swap',
-});
+import { bungee } from './fonts';
 
 interface HeaderProps {
   breadcrumb?: { label: string; href?: string };
+  /** The home page shows the name large in the page itself, so its header leaves it out. */
+  hideName?: boolean;
 }
 
-export default function Header({ breadcrumb }: HeaderProps = {}) {
+/**
+ * A quiet, floating header: no bar or border, just "Jake McDermott / Page"
+ * small in Bungee on the page's own background, and the theme switch. Same
+ * size and spacing as the train tracker's, so the site reads as one piece.
+ */
+export default function Header({ breadcrumb, hideName = false }: HeaderProps = {}) {
+  const type = `text-base sm:text-lg font-normal tracking-[-0.01em] leading-none ${bungee.className}`;
   return (
-    <header
-      className="site-header border-b"
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex items-center h-12 sm:h-14 gap-2">
-
-          <Link
-            href="/"
-            className={`
-              header-title
-              ${breadcrumb ? 'text-base sm:text-xl md:text-3xl' : 'text-xl sm:text-2xl md:text-3xl'} font-normal tracking-tight
-              ${bungee.className}
-            `}
-          >
-            {/* On mobile with breadcrumb, shorten to first name only */}
+    <header className="site-header">
+      <div className="flex items-center gap-[7px] h-[52px] sm:h-[60px] px-[18px] sm:px-6">
+        {!hideName && (
+          <Link href="/" className={`header-title ${type}`}>
+            {/* On a phone, with a page name after it, just "Jake" */}
             <span className={breadcrumb ? 'sm:hidden' : ''}>{breadcrumb ? 'Jake' : 'Jake McDermott'}</span>
             {breadcrumb && <span className="hidden sm:inline">Jake McDermott</span>}
           </Link>
+        )}
 
-          {breadcrumb && (
-            <>
-              <span
-                className={`select-none text-base sm:text-xl md:text-3xl font-normal ${bungee.className}`}
-                style={{ color: 'var(--breadcrumb-slash)' }}
-              >
-                /
+        {breadcrumb && (
+          <>
+            <span className={`select-none opacity-70 ${type}`} style={{ color: 'var(--breadcrumb-slash)' }} aria-hidden="true">
+              /
+            </span>
+            {breadcrumb.href ? (
+              <Link href={breadcrumb.href} className={`transition-colors duration-200 ${type}`} style={{ color: 'var(--breadcrumb-here)' }}>
+                {breadcrumb.label}
+              </Link>
+            ) : (
+              <span className={type} style={{ color: 'var(--breadcrumb-here)' }}>
+                {breadcrumb.label}
               </span>
-              {breadcrumb.href ? (
-                <Link
-                  href={breadcrumb.href}
-                  className={`text-base sm:text-xl md:text-3xl font-normal tracking-tight transition-colors duration-200 ${bungee.className}`}
-                  style={{ color: 'var(--accent-light)' }}
-                >
-                  {breadcrumb.label}
-                </Link>
-              ) : (
-                <span
-                  className={`text-base sm:text-xl md:text-3xl font-normal tracking-tight ${bungee.className}`}
-                  style={{ color: 'var(--accent-light)' }}
-                >
-                  {breadcrumb.label}
-                </span>
-              )}
-            </>
-          )}
+            )}
+          </>
+        )}
 
-          <div className="ml-auto">
-            <ThemeToggle />
-          </div>
-
+        <div className="ml-auto">
+          <ThemeToggle />
         </div>
       </div>
     </header>

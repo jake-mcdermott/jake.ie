@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Script from "next/script";
 
@@ -19,7 +19,12 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   applicationName: "Jake.ie",
+  appleWebApp: { title: "Jake.ie" },
   robots: { index: true, follow: true },
+};
+
+// themeColor belongs here, not in metadata (Next.js warns otherwise).
+export const viewport: Viewport = {
   themeColor: "#000000",
 };
 
@@ -42,11 +47,16 @@ export default function RootLayout({
             }
           })();
         `}} />
-      <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-MDR900J4V9"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
+      </head>
+      <body className="antialiased">
+        <div className="color-bg color-bg1"></div>
+        <div className="color-bg color-bg2"></div>
+        <div className="color-bg color-bg3"></div>
+        {children}
+
+        {/* Analytics loads once the page is idle, so it never competes with the page itself. */}
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-MDR900J4V9" strategy="lazyOnload" />
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -54,22 +64,6 @@ export default function RootLayout({
             gtag('config', 'G-MDR900J4V9');
           `}
         </Script>
-        <link rel="alternate" type="application/rss+xml" title="Jake McDermott" href="/feed.xml" />
-        <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <meta name="apple-mobile-web-app-title" content="Jake.ie" />
-        <link rel="manifest" href="/site.webmanifest" />
-
-      </head>
-      <body
-        className={`antialiased`}
-      >
-        <div className="color-bg color-bg1"></div>
-        <div className="color-bg color-bg2"></div>
-        <div className="color-bg color-bg3"></div>
-        {children}
       </body>
     </html>
   );

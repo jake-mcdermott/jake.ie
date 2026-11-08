@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import flags from 'emoji-flags';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
 
 // Computed once at module load, not on every render
-const trivia = flags.data.map(f => ({ question: f.emoji, answer: f.name }));
+// Answers shown in place of the library's country name.
+const RENAMES: Record<string, string> = { Israel: 'Uh Oh...' };
+const trivia = flags.data.map(f => ({ question: f.emoji, answer: RENAMES[f.name] ?? f.name }));
 
 function shuffle<T>(array: T[]): T[] {
   const arr = [...array];
@@ -70,22 +71,15 @@ export default function FlagEmojiQuiz404() {
 
         <div className="flex flex-col items-center mb-6 px-4 max-w-3xl min-h-[240px] sm:min-h-[280px] justify-center">
           {currentFlag && (
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentIndex + (showAnswer ? '-a' : '-q')}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.08 }}
+            // Remounting on each flag/answer replays a short CSS fade (no animation library needed).
+            <div key={currentIndex + (showAnswer ? '-a' : '-q')} className="flag-in">
+              <blockquote
+                className={`${showAnswer ? 'text-5xl sm:text-6xl' : 'text-9xl sm:text-[10rem]'} italic leading-snug`}
+                style={{ color: 'var(--text-primary)' }}
               >
-                <blockquote
-                  className={`${showAnswer ? 'text-5xl sm:text-6xl' : 'text-9xl sm:text-[10rem]'} italic leading-snug`}
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  {showAnswer ? currentFlag.answer : currentFlag.question}
-                </blockquote>
-              </motion.div>
-            </AnimatePresence>
+                {showAnswer ? currentFlag.answer : currentFlag.question}
+              </blockquote>
+            </div>
           )}
         </div>
 

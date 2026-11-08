@@ -40,10 +40,9 @@ export default function TypingText() {
   }, [charIndex, selectedMessage]);
 
   return (
-    <p className="
-      text-[var(--text-secondary)] 
-      text-base italic
-    ">
+    // Two lines' height reserved, so a message that wraps on a phone doesn't
+    // push the rest of the page down as it types.
+    <p className="mt-3 min-h-12 max-w-sm sm:max-w-none text-base leading-6 italic text-[var(--text-secondary)]">
       {text}
       {charIndex <= selectedMessage.length && (
         <span className="animate-pulse text-[var(--text-primary)]">|</span>

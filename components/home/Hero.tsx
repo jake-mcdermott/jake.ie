@@ -1,53 +1,30 @@
-'use client';
-
 import Image from 'next/image';
 import TypingText from './TypingText';
-import { useState } from 'react';
-import { Bungee } from 'next/font/google';
-
-const shadowsFont = Bungee({
-  weight: '400',
-  subsets: ['latin'],
-});
+import { bungee } from '@/components/common/fonts';
 
 export default function Hero() {
-  const [loaded, setLoaded] = useState(false);
-
   return (
-    <section className="w-full flex flex-col items-center justify-center">
+    <section className="w-full flex flex-col items-center">
+      {/* A thin, faint ring in the theme's accent (gold in Leitrim dark, pink in sakura). */}
       <div
-        className={`
-          mt-4 sm:mt-8 w-[150px] h-[150px] sm:w-[220px] sm:h-[220px]
-          relative rounded-full overflow-hidden
-          border-4 border-[var(--text-muted)]
-          shadow-lg shadow-black/30 dark:shadow-white/10
-          transition-all duration-500 ease-out
-          ${loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}
-        `}
+        className="w-[136px] h-[136px] sm:w-[188px] sm:h-[188px] relative rounded-full overflow-hidden"
+        style={{ boxShadow: '0 0 0 2px color-mix(in srgb, var(--accent-light) 40%, transparent), 0 10px 30px rgba(0, 0, 0, 0.3)' }}
       >
         <Image
-          src="/profile.jpg"
+          src="/web-app-manifest-512x512.png"
           alt="Jake McDermott"
           fill
+          sizes="(min-width: 640px) 188px, 136px"
           className="object-cover"
           priority
-          onLoadingComplete={() => setLoaded(true)}
         />
       </div>
 
-      <h1
-        className={`
-          text-4xl sm:text-5xl mt-3 sm:mt-5
-          text-[var(--text-primary)]
-          ${shadowsFont.className}
-        `}
-      >
+      <h1 className={`text-[1.85rem] leading-none sm:text-6xl mt-6 whitespace-nowrap text-[var(--text-primary)] ${bungee.className}`}>
         Jake McDermott
       </h1>
 
-      <div className="max-w-4xl mx-auto">
-        <TypingText />
-      </div>
+      <TypingText />
     </section>
   );
 }

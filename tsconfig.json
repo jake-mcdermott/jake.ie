@@ -28,15 +28,6 @@
       ],
       "@/components/*": [
         "./components/*"
-      ],
-      "@/scripts/*": [
-        "./scripts/*"
-      ],
-      "@/data/*": [
-        "./data/*"
-      ],
-      "@/lib/*": [
-        "./lib/*"
       ]
     }
   },
@@ -45,7 +36,6 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "next.config.mjs",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [

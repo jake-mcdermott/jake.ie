@@ -30,11 +30,16 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      <Header hideName />
 
-      <main className="page-content flex-1 flex flex-col items-center justify-center px-4 py-8 text-center relative z-10">
+      {/* Weighted towards the top rather than centred, so tall screens don't
+          leave the page floating between two empty bands. */}
+      <main className="page-content flex-1 flex flex-col items-center px-5 pt-[clamp(1.5rem,9vh,6rem)] pb-12 text-center relative z-10">
+        {/* Who: photo, name, line, location, kept close together */}
         <Hero />
         <LocationTag city={currentLocation.city} countryCode={currentLocation.countryCode} />
+
+        {/* What: the projects, after a clear break */}
         <LinkButtons />
       </main>
 

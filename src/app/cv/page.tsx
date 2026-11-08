@@ -1,5 +1,9 @@
+import type { Metadata } from 'next';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
+
+// Tab title "CV - Jake.ie" (the "%s - Jake.ie" template is in the root layout).
+export const metadata: Metadata = { title: 'CV' };
 
 export default function JakeMcDermottCV() {
   return (
