@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# famine research: scraped pages and candidate pictures, not part of the site.
+# (Tailwind also reads every file git doesn't ignore, looking for class names.)
+/.famine-data/
+/public/famine/_maybe/

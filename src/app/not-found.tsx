@@ -86,14 +86,14 @@ export default function FlagEmojiQuiz404() {
         <div className="flex flex-row gap-3">
           <button
             onClick={handleClick}
-            className="bg-white text-black px-5 py-2 rounded-full font-medium hover:bg-gray-200 transition duration-300 cursor-pointer shadow-sm min-w-[160px]"
+            className="bg-white text-black px-5 py-2 rounded-full font-medium hover:bg-gray-200 transition duration-100 cursor-pointer shadow-sm min-w-[160px]"
           >
             {showAnswer ? 'Next Flag' : 'Reveal'}
           </button>
 
           <Link
             href="/"
-            className="px-5 py-2 rounded-full font-medium transition duration-300 cursor-pointer shadow-sm min-w-[160px]"
+            className="px-5 py-2 rounded-full font-medium transition duration-100 cursor-pointer shadow-sm min-w-[160px]"
             style={{ background: 'var(--border)', color: 'var(--text-primary)', border: '1px solid var(--border)' }}
           >
             Go back home

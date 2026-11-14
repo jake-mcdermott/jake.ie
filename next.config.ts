@@ -13,6 +13,16 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   pageExtensions: ["ts", "tsx"],
+  async headers() {
+    return [
+      // jake.ie as an AT Protocol (Bluesky, Tangled) handle: the file holds the account's DID.
+      // It has no extension, so say plainly that it's text.
+      {
+        source: "/.well-known/atproto-did",
+        headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
+      },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [

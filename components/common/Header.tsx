@@ -32,7 +32,7 @@ export default function Header({ breadcrumb, hideName = false }: HeaderProps = {
               /
             </span>
             {breadcrumb.href ? (
-              <Link href={breadcrumb.href} className={`transition-colors duration-200 ${type}`} style={{ color: 'var(--breadcrumb-here)' }}>
+              <Link href={breadcrumb.href} className={`transition-colors duration-100 ${type}`} style={{ color: 'var(--breadcrumb-here)' }}>
                 {breadcrumb.label}
               </Link>
             ) : (

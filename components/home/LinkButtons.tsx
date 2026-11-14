@@ -25,12 +25,13 @@ const links: HomeLink[] = [
   },
 ];
 
+// Flat, thin-ruled boxes, like a newspaper's section links; the rule darkens on hover.
 const className =
-  'group flex items-center gap-4 text-left py-3.5 px-5 rounded-xl transition-[border-color,box-shadow] duration-200 shadow-sm hover:shadow-md';
+  'home-link group flex items-center gap-4 text-left py-3.5 px-5 rounded-md transition-[border-color] duration-100';
 const style = {
   color: 'var(--text-primary)',
-  background: 'color-mix(in srgb, var(--background) 75%, transparent)',
-  border: '1px solid color-mix(in srgb, var(--text-muted) 28%, transparent)',
+  background: 'var(--background)',
+  border: '1px solid var(--border)',
 };
 
 export default function LinkButtons() {
@@ -43,7 +44,7 @@ export default function LinkButtons() {
             <span style={{ color: 'var(--text-muted)' }}>{link.icon}</span>
             <span className="flex-1 min-w-0 font-semibold">{link.label}</span>
             <FaArrowRight
-              className="w-3.5 h-3.5 shrink-0 opacity-0 -translate-x-1 transition duration-200 group-hover:opacity-60 group-hover:translate-x-0"
+              className="w-3.5 h-3.5 shrink-0 opacity-0 -translate-x-1 transition duration-100 group-hover:opacity-60 group-hover:translate-x-0"
               aria-hidden
             />
           </>

@@ -1,46 +1,48 @@
 @import "tailwindcss";
 
-/* Default = dark mode: Leitrim. The county's green and gold on a near-black
-   that leans green, like a bog at night. */
+/* Colours after the New York Times: newsprint white and near-black ink, thin
+   grey rules, greys for secondary text, and the paper's link blue as the only
+   colour. Dark mode is the Times's own charcoal, not pure black.
+   The light theme keeps its old class name, "sakura", so saved choices carry over. */
 :root {
-  --background: #070b08;
-  --foreground: #ecefe9;
-  --text-primary: #ffffff;
-  --text-secondary: #d3dbd2;
-  --text-muted: #98a699;
-  --accent: #1e7b3c;       /* Leitrim green */
-  --accent-light: #f4c430; /* Leitrim gold */
+  --background: #121212;
+  --foreground: #e6e6e6;
+  --text-primary: #f8f8f8;
+  --text-secondary: #c7c7c7;
+  --text-muted: #8f8f8f;
+  --accent: #6ea8dc;       /* link blue, lifted for a dark page */
+  --accent-light: #6ea8dc;
 
   /* Header */
-  --breadcrumb-slash: #2b4a34;
-  --breadcrumb-here: #3fae5f; /* page name after the slash: Leitrim green */
+  --breadcrumb-slash: #5a5a5a;
+  --breadcrumb-here: #f8f8f8;
 
   /* Footer */
-  --footer-text: rgba(236, 239, 233, 0.35);
+  --footer-text: rgba(248, 248, 248, 0.45);
 
   /* Borders */
-  --border: #1e2b22;
+  --border: #333333;
 }
 
-/* ─── Sakura (light) theme ──────────────────────────────────── */
+/* ─── Light theme (newsprint) ───────────────────────────────── */
 html.sakura {
-  --background: #fdf6f0;
-  --foreground: #2d1a1a;
-  --text-primary: #2d1a1a;
-  --text-secondary: #5a3a3a;
-  --text-muted: #9a7878;
-  --accent: #c8526a;
-  --accent-light: #d4627a;
+  --background: #ffffff;
+  --foreground: #121212;
+  --text-primary: #121212;
+  --text-secondary: #363636;
+  --text-muted: #727272;
+  --accent: #326891;       /* the Times's link blue */
+  --accent-light: #326891;
 
   /* Header */
-  --breadcrumb-slash: #c8a0a8;
-  --breadcrumb-here: #d4627a;
+  --breadcrumb-slash: #b8b8b8;
+  --breadcrumb-here: #121212;
 
   /* Footer */
-  --footer-text: rgba(45, 26, 26, 0.4);
+  --footer-text: rgba(18, 18, 18, 0.5);
 
   /* Borders */
-  --border: #e8c4cc;
+  --border: #dfdfdf;
 }
 
 
@@ -57,58 +59,6 @@ html, body {
   height: 100%;
 }
 
-/* Background colour blobs. No blur filter: blurring three screen-sized layers
-   every frame is what made the home page janky, especially on phones. Each blob
-   is instead a soft gradient centred in its own box that fades to nothing before
-   the box's edge, so no edges show as it drifts. Only transform and opacity
-   animate, which the GPU composites cheaply. */
-.color-bg {
-  position: fixed;
-  pointer-events: none;
-  z-index: -1;
-  width: 120vw;
-  height: 120vh;
-  opacity: 0;
-  will-change: transform;
-  animation: fadeIn 0.7s ease forwards, moveBlobs 60s linear infinite alternate;
-}
-
-@keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: var(--blob-opacity); } }
-@keyframes moveBlobs {
-  0% { transform: translate(0, 0) scale(0.8); }
-  15% { transform: translate(25vw, -15vh) scale(1.2); }
-  30% { transform: translate(-20vw, 20vh) scale(0.9); }
-  50% { transform: translate(15vw, -20vh) scale(1.1); }
-  70% { transform: translate(-10vw, 15vh) scale(1.05); }
-  90% { transform: translate(5vw, -10vh) scale(1.05); }
-  100% { transform: translate(0, 0) scale(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .color-bg { animation: fadeIn 0.7s ease forwards; }
-}
-
-/* Where each blob sits (its centre), and its colour per theme. */
-/* Dark (Leitrim): green, gold, and the blue of Lough Allen, kept low and deep
-   so they tint the background rather than colour it. */
-:root { --blob-opacity: 0.32; }
-html.sakura { --blob-opacity: 0.6; }
-.color-bg1 { left: -36vw; top: -24vh; --blob: #17803b; animation-delay: 0s; }
-.color-bg2 { left: 24vw;  top: -12vh; --blob: #b8901c; animation-delay: 0.1s; }
-.color-bg3 { left: 0;     top: 24vh;  --blob: #1b5f78; animation-delay: 0.2s; }
-html.sakura .color-bg1 { --blob: #ffb7c5; }
-html.sakura .color-bg2 { --blob: #f9a8c9; }
-html.sakura .color-bg3 { --blob: #fce4ec; }
-.color-bg {
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--blob) 70%, transparent),
-    color-mix(in srgb, var(--blob) 45%, transparent) 40%,
-    color-mix(in srgb, var(--blob) 15%, transparent) 75%,
-    transparent
-  );
-}
-
 /* ─── Theme-aware utility classes ──────────────────────────── */
 
 /* Header */
@@ -120,9 +70,12 @@ html.sakura .color-bg3 { --blob: #fce4ec; }
 /* Header name link */
 .header-title {
   color: var(--text-primary);
-  transition: color 0.2s;
+  transition: color 0.1s;
 }
 .header-title:hover { color: var(--text-muted); }
+
+/* Home page project links: the rule turns to ink on hover. */
+.home-link:hover { border-color: var(--text-primary) !important; }
 
 /* Footer */
 .site-footer {
@@ -151,24 +104,21 @@ header.site-header {
   mix-blend-mode: normal;
 }
 
-/* Page content: outgoing fades + slides up slightly */
+/* Page content: a quick cross-fade, short enough that a click feels instant.
+   (It was 220 ms out then 300 ms in: half a second on every click.) */
 ::view-transition-old(page-content) {
-  animation: 220ms ease-in both vt-slide-out;
+  animation: 70ms ease-in both vt-out;
 }
-
-/* Incoming content fades + slides up from slightly lower */
 ::view-transition-new(page-content) {
-  animation: 300ms ease-out both vt-slide-in;
+  animation: 120ms ease-out both vt-in;
 }
-
-@keyframes vt-slide-out {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(-12px); }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
 }
-
-@keyframes vt-slide-in {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page-content), ::view-transition-new(page-content) { animation: none; }
 }
 
 /* ─── Print styles (CV page) ──────────────────────────────── */
@@ -188,11 +138,6 @@ header.site-header {
 
   /* Hide the back/download nav row */
   .cv-nav {
-    display: none !important;
-  }
-
-  /* Remove decorative blobs */
-  .color-bg {
     display: none !important;
   }
 

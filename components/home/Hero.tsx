@@ -5,10 +5,10 @@ import { bungee } from '@/components/common/fonts';
 export default function Hero() {
   return (
     <section className="w-full flex flex-col items-center">
-      {/* A thin, faint ring in the theme's accent (gold in Leitrim dark, pink in sakura). */}
+      {/* A thin grey rule round the photo, newspaper-plain: no glow. */}
       <div
         className="w-[136px] h-[136px] sm:w-[188px] sm:h-[188px] relative rounded-full overflow-hidden"
-        style={{ boxShadow: '0 0 0 2px color-mix(in srgb, var(--accent-light) 40%, transparent), 0 10px 30px rgba(0, 0, 0, 0.3)' }}
+        style={{ boxShadow: '0 0 0 1px var(--border)' }}
       >
         <Image
           src="/web-app-manifest-512x512.png"

@@ -25,7 +25,10 @@ export const metadata: Metadata = {
 
 // themeColor belongs here, not in metadata (Next.js warns otherwise).
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#121212" },
+  ],
 };
 
 export default function RootLayout({
@@ -36,22 +39,27 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Apply saved theme before first paint to prevent flash */}
+        {/* Apply the theme before first paint, to prevent a flash: the visitor's saved
+            choice, else their device's own light or dark setting. */}
         <script dangerouslySetInnerHTML={{ __html: `
           (function() {
-            try {
-              var t = localStorage.getItem('theme');
-              document.documentElement.classList.add(t === 'sakura' ? 'sakura' : 'dark');
-            } catch(e) {
-              document.documentElement.classList.add('dark');
+            var t = null;
+            try { t = localStorage.getItem('theme'); } catch(e) {}
+            if (t !== 'dark' && t !== 'sakura') {
+              t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'sakura';
             }
+            document.documentElement.classList.add(t);
           })();
         `}} />
+        {/* The train map is its own app (not a Next.js page), so a click on it is a full
+            page load. Chrome and Edge start loading it in the background as soon as a
+            visitor hovers or presses on a link to it, so it opens instantly. Other
+            browsers ignore this. */}
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          prerender: [{ where: { href_matches: "/trains*" }, eagerness: "moderate" }],
+        }) }} />
       </head>
       <body className="antialiased">
-        <div className="color-bg color-bg1"></div>
-        <div className="color-bg color-bg2"></div>
-        <div className="color-bg color-bg3"></div>
         {children}
 
         {/* Analytics loads once the page is idle, so it never competes with the page itself. */}

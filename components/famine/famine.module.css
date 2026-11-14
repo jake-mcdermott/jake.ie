@@ -1,0 +1,201 @@
+/* "The Famine in numbers": its own plain look, not the rest of the site's.
+   Near-black in dark mode, warm off-white in light mode (the site's "sakura"
+   theme), Lato (the Government of Ireland's typeface) throughout, little colour. */
+
+.page {
+  --f-bg: #111111;
+  --f-ink: #e8e6e1;
+  --f-soft: #b8b5ae;
+  --f-muted: #85827b;
+  --f-rule: #2b2a27;
+  --f-accent: #23864a; /* the first square: a deep green */
+  --f-ie: #2a9a55; /* the UK's countries, side by side */
+  --f-scot: #3d7fd0;
+  --f-eng: #d24a4a;
+  --f-switch: #5a5a5a; /* the theme switch's track */
+  /* Religious groups once split: muted, not flag-bright. Catholic green; Protestant oranges. */
+  --f-g0: #7fa886;
+  --f-g1: #c9976a;
+  --f-g2: #b07e57;
+  --f-g3: #8f7b69;
+  /* Other breakdowns: greys, and a warm brick for the most exposed group. */
+  --f-s0: #d9d6cf;
+  --f-s1: #9a978f;
+  --f-s2: #67645e;
+  --f-hot: #c97a60;
+  --f-poor: #c9584a; /* one-room mud cabins, and the poorest everywhere after */
+  position: relative; z-index: 0; min-height: 100svh;
+  background: var(--f-bg); color: var(--f-ink);
+  font-family: var(--f-serif, Lato), Lato, 'Helvetica Neue', Arial, sans-serif;
+}
+:global(html.sakura) .page {
+  --f-bg: #f7f5f0;
+  --f-ink: #1b1a18;
+  --f-soft: #3f3d39;
+  --f-muted: #6f6c66;
+  --f-rule: #e2ded5;
+  --f-accent: #12632f;
+  --f-ie: #12632f;
+  --f-scot: #0b4f9c;
+  --f-eng: #b3202e;
+  --f-switch: #1b1a18;
+  --f-g0: #4d8a5a;
+  --f-g1: #c4803f;
+  --f-g2: #9c6435;
+  --f-g3: #8a735e;
+  --f-s0: #2e2c29;
+  --f-s1: #6f6c66;
+  --f-s2: #a7a39b;
+  --f-hot: #b0503a;
+  --f-poor: #ad3b2c;
+}
+/* The site's drifting colour blobs don't belong here. */
+:global(body):has(.page) :global(.color-bg) { display: none; }
+:global(html.dark body):has(.page) { background: #111111; }
+:global(html.sakura body):has(.page) { background: #f7f5f0; }
+
+/* The site header, kept (name, page, theme switch) but all black or all white:
+   no Leitrim green, no pink. */
+.page :global(.site-header) {
+  /* Kept at the top while the page scrolls, on the page's own background. */
+  position: sticky; top: 0; z-index: 30;
+  background: var(--f-bg);
+  --text-primary: var(--f-ink);
+  --text-muted: var(--f-muted);
+  --breadcrumb-here: var(--f-ink);
+  --breadcrumb-slash: var(--f-muted);
+}
+.page :global(.site-header) button { background: var(--f-switch) !important; }
+.page :global(.site-header) button svg { fill: none; stroke: none; }
+.page :global(.site-header) button svg path { fill: #000; }
+.page :global(.site-header) button svg :is(circle, line) { stroke: #000; }
+
+/* The scroll: the squares stay put while the words scroll past. */
+.scroller { position: relative; } /* height set by the script, from how many breakdowns there are */
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+/* Opening screen: title, intro line, then the first square with its caption. */
+.opening {
+  position: absolute; inset: 0; padding: 0 24px 8svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; pointer-events: none;
+}
+.openingText { will-change: opacity, transform; }
+.title {
+  margin: 0; font-size: clamp(2.6rem, 7vw, 4.8rem); line-height: 1; font-weight: 900; letter-spacing: -0.02em;
+  color: var(--f-ink);
+}
+.lede {
+  margin: 1.2rem auto 0; max-width: 30rem;
+  font-size: clamp(1.05rem, 2.4vw, 1.25rem); line-height: 1.55; color: var(--f-soft);
+}
+/* Where the first square sits; the canvas draws it here. */
+.slot { width: 32px; height: 32px; margin: clamp(2.4rem, 8svh, 4rem) 0 clamp(1.6rem, 4svh, 2.4rem); flex: none; }
+.caption { margin: 0; font-size: clamp(1.05rem, 2.4vw, 1.2rem); color: var(--f-ink); }
+.caption b { font-weight: 600; }
+.hint {
+  margin: clamp(2.2rem, 7svh, 3.6rem) 0 0; text-align: center;
+  font-size: 0.95rem; color: var(--f-muted);
+}
+
+/* The running count: a label under the block, placed by the script. */
+.count {
+  position: absolute; margin: 0; white-space: nowrap;
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem); font-weight: 600; font-variant-numeric: lining-nums tabular-nums;
+  color: var(--f-ink); opacity: 0; transition: opacity 0.4s;
+}
+
+/* A group's name over its band, once the block splits; placed by the script. */
+.groupLabel {
+  position: absolute; margin: 0; transform: translateY(-100%); white-space: nowrap;
+  font-size: clamp(0.85rem, 1.6vw, 1rem); color: var(--f-soft); transition: opacity 0.3s;
+}
+.groupLabel b { font-weight: 600; color: var(--f-ink); }
+/* County names on the map, placed by the script. Small counties' names are
+   left off on a phone, where there isn't room. */
+.countyLabel {
+  position: absolute; margin: 0; white-space: nowrap; pointer-events: none;
+  font-size: 11px; line-height: 1; color: var(--f-soft); transition: opacity 0.3s;
+}
+@media (max-width: 899px) { .small { display: none; } }
+/* The ranked chart's names (right-aligned, left of each bar) and numbers (past its end). */
+.barName, .barNum {
+  position: absolute; margin: 0; white-space: nowrap; pointer-events: none; transform: translateY(-50%);
+  font-size: 12px; line-height: 1; transition: opacity 0.3s;
+}
+.barName { transform: translate(-100%, -50%); color: var(--f-ink); }
+.barNum { color: var(--f-muted); font-variant-numeric: lining-nums tabular-nums; }
+.short { display: none; }
+@media (max-width: 899px) {
+  .barName, .barNum { font-size: 10px; }
+  .full { display: none; }
+  .short { display: inline; }
+}
+.ukLabel {
+  /* Placed at the top of its block and lifted by its own height, so it never overlaps it. */
+  position: absolute; margin: 0; white-space: nowrap; pointer-events: none; transform: translateY(-100%);
+  font-size: clamp(0.85rem, 1.6vw, 1rem); color: var(--f-soft); transition: opacity 0.3s;
+}
+.ukLabel b, .ukLabel span { display: block; }
+.flag { display: block; height: 20px; width: auto; margin-bottom: 0.35rem; box-shadow: 0 0 0 1px var(--f-rule); }
+.ukLabel b { font-weight: 600; color: var(--f-ink); }
+.ukLabel span { color: var(--f-muted); font-size: 0.88em; }
+.swatch { display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.4em; vertical-align: 0.02em; }
+.groupLabel span { color: var(--f-muted); }
+
+/* Words, one thought per screen. On a phone, over the squares in a box; on a
+   wide screen, in the empty right-hand column beside the block. */
+.steps { position: absolute; inset: 0; pointer-events: none; }
+.step {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: min(28rem, calc(100% - 40px)); margin: 0; padding: 1rem 1.25rem;
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem); line-height: 1.5; text-align: center; color: var(--f-ink);
+  background: color-mix(in srgb, var(--f-bg) 88%, transparent);
+  border: 1px solid var(--f-rule);
+}
+.step b { font-weight: 600; }
+/* A short note of context, not just one line. */
+.note p { margin: 0; }
+.note p + p { margin-top: 0.7rem; }
+.note p:not(.noteHead) { font-size: 0.88em; color: var(--f-soft); }
+.noteHead { font-weight: 600; margin-bottom: 0.5rem !important; }
+.poor { color: var(--f-poor); font-weight: 600; }
+/* A class of house in detail: short labelled lines. */
+.classNote p + p { margin-top: 0.45rem; }
+.classNote p b { font-weight: 600; }
+.classNote p:not(.noteHead) b { color: var(--f-ink); }
+.note p.fine { font-size: 0.74em; color: var(--f-muted); }
+.step span { display: block; margin-top: 0.25rem; color: var(--f-soft); font-size: 0.9em; }
+/* A picture from the time, above a note. Old paper, so greyed and a little
+   dimmed in dark mode to sit quietly on black. */
+.figure { margin: 0 0 1rem; }
+.figure img {
+  display: block; width: 100%; aspect-ratio: 3 / 2; max-height: 26svh; object-fit: cover;
+  filter: grayscale(1) contrast(1.05); background: var(--f-rule);
+}
+:global(html:not(.sakura)) .figure img { filter: grayscale(1) contrast(1.05) brightness(0.82); }
+.figure figcaption { margin-top: 0.45rem; font-size: 0.72em; line-height: 1.4; color: var(--f-muted); }
+.figure figcaption a { pointer-events: auto; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (min-width: 900px) { .figure img { max-height: 48svh; } }
+
+/* Each step's place down the section, timed against the squares (the breakdowns' captions are placed by the script). */
+.s1 { top: 200svh; }  /* the census */
+.s2 { top: 360svh; }  /* Ireland in 1841 */
+.s5 { top: 480svh; }  /* where they lived: the county map */
+.s6 { top: 600svh; }  /* the west and south */
+.s7 { top: 760svh; }  /* ranked */
+@media (min-width: 900px) {
+  .step {
+    left: 53%; transform: none; width: min(36rem, 42%); padding: 0;
+    text-align: left; background: none; border: 0;
+  }
+}
+
+.outro {
+  max-width: 34rem; margin: 0 auto; padding: 14vh 20px 18vh; text-align: center;
+  color: var(--f-soft); line-height: 1.6;
+}
+.outro h2 { font-size: 1.4rem; font-weight: 600; color: var(--f-ink); margin: 0 0 0.6rem; }
+.sources { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--f-rule); font-size: 0.85rem; color: var(--f-muted); }
+.sources a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

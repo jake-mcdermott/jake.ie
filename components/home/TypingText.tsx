@@ -18,7 +18,8 @@ const messages = [
   'm140i enjoyer',
   'Ireland, Comoros, Leeds',
   'jake has trapped me in his website, send help..',
-  '404 on here for a surprise'
+  '404 on here for a surprise',
+  'Welcome to my Web Page'
 ];
 
 export default function TypingText() {
@@ -34,7 +35,7 @@ export default function TypingText() {
     const timeout = setTimeout(() => {
       setText(selectedMessage.slice(0, charIndex));
       setCharIndex((prev) => prev + 1);
-    }, 20);
+    }, 12); // quick: the whole line is in well under a second
 
     return () => clearTimeout(timeout);
   }, [charIndex, selectedMessage]);

@@ -29,8 +29,8 @@ export default function JakeMcDermottCV() {
           <div className="flex flex-wrap items-center gap-3 mb-4 text-sm" style={{ color: 'var(--text-secondary)' }}>
             <span>Dublin, Ireland</span>
             <span className="mx-1 select-none">|</span>
-            <a href="mailto:mail@jake.ie" className="hover:underline flex items-center gap-2">
-              mail@jake.ie
+            <a href="mailto:inbound@jake.ie" className="hover:underline flex items-center gap-2">
+              inbound@jake.ie
             </a>
           </div>
         </header>
