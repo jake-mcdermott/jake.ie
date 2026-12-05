@@ -1,5 +1,5 @@
 # jake.ie as a small Node server (Next.js "standalone" output).
-# Built in GitHub Actions and pulled by the Hetzner box; nothing is built there.
+# Built in GitHub Actions and deployed to Fly.io (app jake-ie, see fly.toml).
 
 FROM node:22-slim AS deps
 WORKDIR /app

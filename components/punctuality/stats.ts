@@ -7,9 +7,9 @@
 /** Days shown: one bar each, like a status page. */
 export const DAYS = 30;
 /**
- * Where the trains app answers. On the server this is TRAINS_API=http://trains:8080
- * (the containers' private network, so the request never leaves the box). Unset,
- * as in the CI build that prerenders the page, it's the public address.
+ * Where the trains app answers. On Fly this is TRAINS_API=https://jake-trains.fly.dev
+ * (set in fly.toml), so it skips the hop through jake.ie. Unset, as in the CI
+ * build that prerenders the page, it's the public address.
  * Read on each fetch rather than once, so the running server picks up the env var.
  */
 const trainsApi = () => (process.env.TRAINS_API ?? 'https://jake.ie').replace(/\/$/, '');

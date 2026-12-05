@@ -1,0 +1,37 @@
+# jake.ie on Fly.io. Deployed by .github/workflows/deploy.yml on every push.
+# If the name "jake-ie" is taken, pick another here and in `fly apps create`.
+
+app = 'jake-ie'
+primary_region = 'lhr'
+
+[build]
+  # Uses the Dockerfile (Next.js standalone server).
+
+[env]
+  # Server-side fetches for /irish-rail-status go straight to the trains app.
+  TRAINS_API = 'https://jake-trains.fly.dev'
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # Sleeps when nobody's visiting and wakes on the next request (suspend resumes
+  # in well under a second). Keeps the bill near zero for a personal site.
+  auto_stop_machines = 'suspend'
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = 'requests'
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '20s'
+    method = 'GET'
+    path = '/'
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '512mb'

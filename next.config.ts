@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
-// Runs as a Node server in a container on the Hetzner box (see Dockerfile).
-// /trains is no longer forwarded from here: Caddy sends jake.ie/trains straight
-// to the trains container, so this app never sees that traffic.
+// Runs as a Node server on Fly.io (app jake-ie, see fly.toml and Dockerfile).
+// The train map is a separate Fly app (jake-trains); jake.ie/trains is forwarded
+// to it below, so visitors only ever see jake.ie/trains.
+const TRAINS_ORIGIN = "https://jake-trains.fly.dev";
+
 const nextConfig: NextConfig = {
   // A self-contained server in .next/standalone: only the files `next start`
   // needs, so the image stays small.
@@ -24,8 +26,21 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // One address for the site: www.jake.ie → jake.ie.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.jake.ie" }],
+        destination: "https://jake.ie/:path*",
+        permanent: true,
+      },
       // The status page's first address.
       { source: "/punctuality", destination: "/irish-rail-status", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return [
+      { source: "/trains", destination: `${TRAINS_ORIGIN}/trains` },
+      { source: "/trains/:path*", destination: `${TRAINS_ORIGIN}/trains/:path*` },
     ];
   },
 };
