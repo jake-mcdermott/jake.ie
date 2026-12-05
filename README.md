@@ -1,8 +1,9 @@
 # jake.ie
 
-My personal site: [jake.ie](https://jake.ie). Next.js (App Router) with
-Tailwind, running as a container on a Hetzner server (repo `infra`).
-A push to `main` builds the image and deploys it (`.github/workflows/deploy.yml`).
+My personal site: [jake.ie](https://jake.ie). Next.js 16 (App Router) with
+Tailwind, running on [Fly.io](https://fly.io) as a small Node server (`Dockerfile`,
+`fly.toml`). A push to `master` builds the image on GitHub Actions and deploys it
+(`.github/workflows/deploy.yml`).
 
 ```bash
 npm install
@@ -16,16 +17,17 @@ npm run build
 | --- | --- |
 | `src/app/page.tsx` | Home page |
 | `src/app/cv/` | CV page (`/cv`); the PDF is `public/cv.pdf` |
+| `src/app/irish-rail-status/` | Irish Rail punctuality page, plus its share image (`card/`) |
 | `src/app/not-found.tsx` | 404 page, with a flag quiz (`emoji-flags`) |
 | `components/` | Header, footer, theme toggle, home page parts |
 | `src/app/globals.css` | Themes: dark "Leitrim" (default) and light "Sakura" |
 
-## /trains
+## /trains and /irish-rail-status
 
-The live train map isn't part of this app. It's its own container
-(repo: `train-tracker`) on the same server, and Caddy sends `/trains` and
-`/trains/*` to it directly, so visitors stay on jake.ie.
+The live train map is its own app ([train-tracker](https://github.com/jake-mcdermott/train-tracker)),
+deployed to Fly.io separately. This site forwards `/trains` and `/trains/*` to it
+(`rewrites` in `next.config.ts`), so visitors stay on jake.ie.
 
-`/irish-rail-status` reads the map's stats from `TRAINS_API`: on the server
-that's `http://trains:8080` (the containers' private network). Unset, as in
-the CI build, it's `https://jake.ie`.
+`/irish-rail-status` reads the map's recorded stats from `TRAINS_API`
+(`https://jake-trains.fly.dev`, set in `fly.toml`) and regenerates every 15
+minutes. Unset, as in the CI build, it uses `https://jake.ie`.
