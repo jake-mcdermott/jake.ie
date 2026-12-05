@@ -30,11 +30,16 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header hideName />
+      {/* On the home page the header is empty (the name is in the page), so on a
+          phone it's just 52px of blank space: show it from sm up only. */}
+      <div className="hidden sm:block">
+        <Header hideName />
+      </div>
 
       {/* Weighted towards the top rather than centred, so tall screens don't
-          leave the page floating between two empty bands. */}
-      <main className="page-content flex-1 flex flex-col items-center px-5 pt-[clamp(1.5rem,9vh,6rem)] pb-12 text-center relative z-10">
+          leave the page floating between two empty bands. On a phone, just a
+          small gap above the photo. */}
+      <main className="page-content flex-1 flex flex-col items-center px-5 pt-10 sm:pt-[clamp(1.5rem,9vh,6rem)] pb-12 text-center relative z-10">
         {/* Who: photo, name, line, location, kept close together */}
         <Hero />
         <LocationTag city={currentLocation.city} countryCode={currentLocation.countryCode} />

@@ -13,7 +13,7 @@ const ICON = 'w-5 h-5 shrink-0';
 
 const links: HomeLink[] = [
   {
-    label: 'Currently a Platform Engineer at Apata',
+    label: 'Platform Engineer at Apata',
     href: 'https://apata.io',
     icon: <FaBriefcase className={ICON} />,
   },
