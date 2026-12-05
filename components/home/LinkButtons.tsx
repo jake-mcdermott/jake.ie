@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FaArrowRight, FaFileAlt, FaTrain } from 'react-icons/fa';
+import { FaArrowRight, FaUmbrellaBeach, FaFileAlt, FaTrain, FaWrench, FaChartBar } from 'react-icons/fa';
 
 type HomeLink = {
   label: string;
@@ -13,10 +13,25 @@ const ICON = 'w-5 h-5 shrink-0';
 
 const links: HomeLink[] = [
   {
-    label: 'Live Dublin train map',
+    label: 'Real time Irish Rail map',
     href: '/trains',
     icon: <FaTrain className={ICON} />,
     separateApp: true,
+  },
+  {
+    label: 'The Missing Irish Rail Status Page',
+    href: '/irish-rail-status',
+    icon: <FaChartBar className={ICON} />,
+  },
+  {
+    label: 'Check the next bank holiday',
+    href: '/bank-holiday',
+    icon: <FaUmbrellaBeach className={ICON} />,
+  },
+  {
+    label: 'If you need a plumber in NC',
+    href: 'https://www.rightfirsttimeplumbing.com',
+    icon: <FaWrench className={ICON} />,
   },
   {
     label: 'Read or download my CV',
@@ -25,9 +40,9 @@ const links: HomeLink[] = [
   },
 ];
 
-// Flat, thin-ruled boxes, like a newspaper's section links; the rule darkens on hover.
+// Flat, thin-ruled boxes, like a newspaper's section links; the rule darkens on hover, instantly (no fade, so a quick sweep of the mouse doesn't trail).
 const className =
-  'home-link group flex items-center gap-4 text-left py-3.5 px-5 rounded-md transition-[border-color] duration-100';
+  'home-link group flex items-center gap-4 text-left py-3.5 px-5 rounded-md';
 const style = {
   color: 'var(--text-primary)',
   background: 'var(--background)',
@@ -44,9 +59,10 @@ export default function LinkButtons() {
             <span style={{ color: 'var(--text-muted)' }}>{link.icon}</span>
             <span className="flex-1 min-w-0 font-semibold">{link.label}</span>
             <FaArrowRight
-              className="w-3.5 h-3.5 shrink-0 opacity-0 -translate-x-1 transition duration-100 group-hover:opacity-60 group-hover:translate-x-0"
+              className="w-3.5 h-3.5 shrink-0 opacity-0 group-hover:opacity-60"
               aria-hidden
             />
+            {isExternal && <span className="sr-only"> (opens in a new tab)</span>}
           </>
         );
         // Next's <Link> navigates client-side, which only works for its own pages.

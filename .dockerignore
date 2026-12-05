@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.github
+.vercel
+.claude
+.env*
+.famine-data
+public/famine/_maybe
+README.md
+Dockerfile
+.dockerignore

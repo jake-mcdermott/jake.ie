@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import ThemeToggle from './ThemeToggle';
 import { bungee } from './fonts';
 
 interface HeaderProps {
@@ -10,7 +9,7 @@ interface HeaderProps {
 
 /**
  * A quiet, floating header: no bar or border, just "Jake McDermott / Page"
- * small in Bungee on the page's own background, and the theme switch. Same
+ * small in Bungee on the page's own background. Same
  * size and spacing as the train tracker's, so the site reads as one piece.
  */
 export default function Header({ breadcrumb, hideName = false }: HeaderProps = {}) {
@@ -42,10 +41,6 @@ export default function Header({ breadcrumb, hideName = false }: HeaderProps = {
             )}
           </>
         )}
-
-        <div className="ml-auto">
-          <ThemeToggle />
-        </div>
       </div>
     </header>
   );

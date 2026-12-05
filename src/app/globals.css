@@ -2,9 +2,9 @@
 
 /* Colours after the New York Times: newsprint white and near-black ink, thin
    grey rules, greys for secondary text, and the paper's link blue as the only
-   colour. Dark mode is the Times's own charcoal, not pure black.
-   The light theme keeps its old class name, "sakura", so saved choices carry over. */
+   colour, on the Times's dark charcoal rather than pure black. Dark only. */
 :root {
+  color-scheme: dark;
   --background: #121212;
   --foreground: #e6e6e6;
   --text-primary: #f8f8f8;
@@ -22,33 +22,14 @@
 
   /* Borders */
   --border: #333333;
+  /* How strong the background's corner shade is. */
+  --bg-shade: 3.5%;
 }
-
-/* ─── Light theme (newsprint) ───────────────────────────────── */
-html.sakura {
-  --background: #ffffff;
-  --foreground: #121212;
-  --text-primary: #121212;
-  --text-secondary: #363636;
-  --text-muted: #727272;
-  --accent: #326891;       /* the Times's link blue */
-  --accent-light: #326891;
-
-  /* Header */
-  --breadcrumb-slash: #b8b8b8;
-  --breadcrumb-here: #121212;
-
-  /* Footer */
-  --footer-text: rgba(18, 18, 18, 0.5);
-
-  /* Borders */
-  --border: #dfdfdf;
-}
-
 
 /* Apply variables */
 body {
-  background: var(--background);
+  /* A faint shade in the top-left corner, fading out towards the bottom right. Fixed, so it stays put as the page scrolls. */
+  background: linear-gradient(135deg, color-mix(in srgb, var(--text-primary) var(--bg-shade), var(--background)) 0%, var(--background) 70%) fixed, var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   transition: none;
@@ -57,6 +38,16 @@ body {
 html, body {
   overscroll-behavior: none;
   height: 100%;
+}
+
+/* ─── Page titles: the same on every page (CV, Irish Rail status…) ─── */
+.page-title {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 700; font-size: clamp(2rem, 5.5vw, 3rem); line-height: 1.1; letter-spacing: -0.035em; color: var(--text-primary);
+}
+.page-h2 {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary);
 }
 
 /* ─── Theme-aware utility classes ──────────────────────────── */
@@ -86,40 +77,111 @@ html, body {
 .flag-in { animation: flag-in 120ms ease-out both; }
 @keyframes flag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* ─── View transitions ────────────────────────────────────── */
 
-/* Give shared elements a stable identity across navigations */
-header.site-header {
-  view-transition-name: site-header;
-}
 
-.page-content {
-  view-transition-name: page-content;
+/* ─── Punctuality (jake.ie/punctuality) ─────────────────────
+   One big number, thin rules, grey notes. */
+.pq-intro { margin: 1rem 0 0; font-size: 0.95rem; line-height: 1.55; color: var(--text-secondary); }
+.pq-intro p + p { margin-top: 0.4rem; }
+.pq-intro a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
+.pq-good-text { color: #2da44e !important; }
+.pq-fair-text { color: #b8860b !important; }
+.pq-poor-text { color: #cf222e !important; }
+.pq-days { position: relative; }
+.pq-tip { position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; gap: 1px; padding: 0.4rem 0.6rem; border-radius: 6px; background: var(--text-primary); color: var(--background); font-size: 0.75rem; line-height: 1.35; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+.pq-tip b { font-weight: 700; }
+.pq-tip-left { transform: translateX(-12px); }
+.pq-tip-right { transform: translateX(calc(-100% + 12px)); }
+@media (max-width: 520px) { .pq-tiles { grid-template-columns: repeat(2, 1fr); } }
+.pq-rules-note { margin: 1.25rem 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+.pq-rules { display: inline-flex; margin: 0.6rem 0 0; border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+.pq-rule {
+  font: inherit; font-size: 0.875rem; font-weight: 700; padding: 0.35rem 0.9rem; border: 0; border-radius: 999px;
+  background: none; color: var(--text-muted); cursor: pointer; transition: background-color 0.1s, color 0.1s;
 }
+.pq-rule { white-space: nowrap; }
+@media (max-width: 420px) { .pq-rule { padding: 0.35rem 0.6rem; font-size: 0.8rem; } }
+.pq-rule:hover { color: var(--text-primary); }
+.pq-rule[aria-checked='true'] { background: var(--text-primary); color: var(--background); }
+.pq-rule:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.pq-page { font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-feature-settings: 'cv11', 'ss01'; }
+.pq-page { max-width: 42rem; }
+.pq-page .pq-big { font-family: inherit; font-weight: 700; letter-spacing: -0.05em; }
+.pq-headline { margin: 1.5rem 0 0; padding-bottom: 1.75rem; border-bottom: 1px solid var(--border); }
+.pq-big {
+  margin: 0; font-family: Georgia, serif; font-weight: 700; font-size: clamp(3.5rem, 12vw, 5.5rem);
+  line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text-primary);
+}
+.pq-big-label { margin: 0.5rem 0 0; font-size: 0.85rem; line-height: 1.45; color: var(--text-muted); }
+.pq-big-label strong { font-size: 1.05rem; font-weight: 600; color: var(--text-primary); }
+.pq-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 1.25rem 0 0; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.pq-tiles div { padding: 0.65rem 0.75rem; background: var(--background); }
+.pq-tiles dt { font-size: 0.72rem; color: var(--text-muted); }
+.pq-tiles dd { margin: 0.15rem 0 0; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 
-/* Header: slide smoothly in place (no cross-fade) */
-::view-transition-old(site-header),
-::view-transition-new(site-header) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-/* Page content: a quick cross-fade, short enough that a click feels instant.
-   (It was 220 ms out then 300 ms in: half a second on every click.) */
-::view-transition-old(page-content) {
-  animation: 70ms ease-in both vt-out;
-}
-::view-transition-new(page-content) {
-  animation: 120ms ease-out both vt-in;
-}
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to   { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(page-content), ::view-transition-new(page-content) { animation: none; }
-}
+.pq-table td.pq-left, .pq-table th.pq-left { text-align: left; }
+.pq-table td.pq-left { color: var(--text-secondary); }
+.pq-strips { margin-top: 1.75rem; border: 1px solid var(--border); border-radius: 6px; }
+.pq-strip { padding: 1rem 1rem 0.75rem; border-bottom: 1px solid var(--border); }
+.pq-strip-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 0.6rem; font-size: 0.95rem; }
+.pq-strip-name { font-weight: 700; color: var(--text-primary); }
+.pq-strip-pct { font-size: 0.85rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.pq-days { display: flex; gap: 2px; height: 34px; }
+.pq-day { flex: 1 1 0; min-width: 0; padding: 0; border: 0; border-radius: 2px; cursor: pointer; transition: opacity 0.1s; }
+.pq-days:hover .pq-day { opacity: 0.55; }
+.pq-days .pq-day:hover, .pq-day:focus-visible { opacity: 1; outline: none; }
+.pq-day:focus-visible { box-shadow: 0 0 0 2px var(--text-primary); }
+.pq-good { background: #2da44e; }
+.pq-fair { background: #d4a72c; }
+.pq-poor { background: #cf222e; }
+.pq-none { background: var(--border); }
+.pq-axis { display: flex; justify-content: space-between; margin: 0.45rem 0 0; min-height: 1.2em; font-size: 0.75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.pq-axis-day { width: 100%; text-align: center; color: var(--text-primary); }
+.pq-bar { height: 10px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.pq-bar span { display: block; height: 100%; }
+.pq-sub { font-weight: 400; color: var(--text-muted); }
+.pq-table td.pq-late { color: #cf222e; font-weight: 600; }
+.pq-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding: 0.7rem 1rem; font-size: 0.75rem; color: var(--text-muted); }
+.pq-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 0.3rem; border-radius: 2px; vertical-align: -1px; }
+@media (max-width: 520px) { .pq-days { gap: 1px; height: 30px; } .pq-strip { padding: 0.85rem 0.75rem 0.65rem; } }
+.pq-section { margin-top: 2.25rem; }
+.pq-section h2 { margin: 0 0 0.75rem; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); }
+.pq-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.pq-table th, .pq-table td { padding: 0.55rem 0.5rem 0.55rem 0; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.pq-table tbody th { white-space: normal; }
+.pq-table th:first-child { text-align: left; }
+.pq-table thead th { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
+.pq-table tbody th { font-weight: 700; color: var(--text-primary); }
+.pq-table thead th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
+@media (max-width: 520px) { .pq-table { font-size: 0.82rem; } .pq-table th, .pq-table td { padding-right: 0.4rem; } .pq-table thead th { font-size: 0.72rem; } }
+.pq-none-reported { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+.pq-incident-title { font-weight: 600; color: #cf222e; text-decoration: none; }
+.pq-incident-title:hover { text-decoration: underline; text-underline-offset: 2px; }
+.pq-incident p { margin: 0.2rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary); }
+.pq-incidents { border-top: 1px solid var(--border); }
+.pq-incidents .pq-incident { padding: 0.85rem 0; border-bottom: 1px solid var(--border); margin: 0; }
+p.pq-incident-meta { margin-top: 0.25rem; font-size: 0.75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.pq-pager { display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin: 0.75rem 0 0; font-size: 0.8rem; color: var(--text-muted); }
+.pq-pager button { font: inherit; padding: 0.15rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: none; color: var(--text-primary); cursor: pointer; }
+.pq-pager button:disabled { opacity: 0.35; cursor: default; }
+.pq-note { margin: 0.6rem 0 0; font-size: 0.8rem; color: var(--text-muted); }
+.pq-h2-unit { margin-left: 0.35rem; font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
+.pq-note.pq-key { margin: -0.4rem 0 0.75rem; }
+.pq-method ul { margin: 0; padding-left: 1.1rem; list-style: disc; font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
+.pq-copy { margin-top: 0.75rem; padding: 0.35rem 0.8rem; font: inherit; font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--text-primary); cursor: pointer; }
+.pq-copy:hover { border-color: var(--text-muted); }
+.pq-copy:disabled { opacity: 0.6; cursor: default; }
+.pq-about { margin-top: 2.75rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px; }
+.pq-about a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
+.pq-about h2 { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
+.pq-about .pq-updated { margin: 0.75rem 0 0; }
+.pq-about p { margin: 0 0 0.8rem; font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary); }
+@media (max-width: 520px) { .pq-about { padding: 1.1rem 1rem; } }
+.pq-method li + li { margin-top: 0.35rem; }
+.pq-method p { margin: 0 0 0.75rem; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
+.pq-method a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
+.pq-updated { margin: 1rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
+.pq-updated a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ─── Print styles (CV page) ──────────────────────────────── */
 @media print {

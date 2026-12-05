@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { inter } from "@/components/common/fonts";
 import Script from "next/script";
 
 export const metadata: Metadata = {
@@ -25,10 +26,8 @@ export const metadata: Metadata = {
 
 // themeColor belongs here, not in metadata (Next.js warns otherwise).
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#121212" },
-  ],
+  themeColor: "#121212",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -37,25 +36,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`dark ${inter.variable}`} suppressHydrationWarning>
       <head>
-        {/* Apply the theme before first paint, to prevent a flash: the visitor's saved
-            choice, else their device's own light or dark setting. */}
-        <script dangerouslySetInnerHTML={{ __html: `
-          (function() {
-            var t = null;
-            try { t = localStorage.getItem('theme'); } catch(e) {}
-            if (t !== 'dark' && t !== 'sakura') {
-              t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'sakura';
-            }
-            document.documentElement.classList.add(t);
-          })();
-        `}} />
         {/* The train map is its own app (not a Next.js page), so a click on it is a full
-            page load. Chrome and Edge start loading it in the background as soon as a
-            visitor hovers or presses on a link to it, so it opens instantly. Other
-            browsers ignore this. */}
+            page load. Chrome and Edge fetch its page as soon as a jake.ie page loads, and
+            fully load it in the background when a visitor hovers or presses on a link to
+            it, so it opens instantly. Other browsers ignore this. */}
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          prefetch: [{ where: { href_matches: "/trains*" }, eagerness: "eager" }],
           prerender: [{ where: { href_matches: "/trains*" }, eagerness: "moderate" }],
         }) }} />
       </head>

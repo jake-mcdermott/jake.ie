@@ -19,7 +19,10 @@ const messages = [
   'Ireland, Comoros, Leeds',
   'jake has trapped me in his website, send help..',
   '404 on here for a surprise',
-  'Welcome to my Web Page'
+  'Welcome to my Web Page',
+  'having fun, surfin the internet',
+  'there are no accidents',
+  'ɐıןɐɹʇsnɐ oןןǝɥ'
 ];
 
 export default function TypingText() {

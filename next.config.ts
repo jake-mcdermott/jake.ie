@@ -1,13 +1,12 @@
 import type { NextConfig } from "next";
 
-// The train tracker (jake.ie/trains) runs as its own app on Fly.io (jake-trains); Vercel
-// forwards /trains to it so visitors stay on jake.ie.
-const TRAINS_ORIGIN = process.env.TRAINS_ORIGIN ?? "https://jake-trains.fly.dev";
-
+// Runs as a Node server in a container on the Hetzner box (see Dockerfile).
+// /trains is no longer forwarded from here: Caddy sends jake.ie/trains straight
+// to the trains container, so this app never sees that traffic.
 const nextConfig: NextConfig = {
-  experimental: {
-    viewTransition: true,
-  },
+  // A self-contained server in .next/standalone: only the files `next start`
+  // needs, so the image stays small.
+  output: "standalone",
   images: {
     // Smaller, modern formats for the profile photo (and any future images).
     formats: ["image/avif", "image/webp"],
@@ -23,13 +22,11 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async rewrites() {
-    return {
-      beforeFiles: [
-        { source: "/trains", destination: `${TRAINS_ORIGIN}/trains/` },
-        { source: "/trains/:path*", destination: `${TRAINS_ORIGIN}/trains/:path*` },
-      ],
-    };
+  async redirects() {
+    return [
+      // The status page's first address.
+      { source: "/punctuality", destination: "/irish-rail-status", permanent: true },
+    ];
   },
 };
 

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FaEnvelope } from 'react-icons/fa';
 import { FaBluesky } from 'react-icons/fa6';
 
@@ -14,9 +15,9 @@ export default function Footer() {
       <a href="https://bsky.app/profile/jake.ie" target="_blank" rel="noopener noreferrer" className={linkClass}>
         <FaBluesky className="w-4 h-4" aria-hidden /> Bluesky
       </a>
-      <a href="mailto:inbound@jake.ie" className={linkClass}>
-        <FaEnvelope className="w-4 h-4" aria-hidden /> inbound@jake.ie
-      </a>
+      <Link href="/email" className={linkClass}>
+        <FaEnvelope className="w-4 h-4" aria-hidden /> Email me
+      </Link>
     </footer>
   );
 }

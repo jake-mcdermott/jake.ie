@@ -1,0 +1,98 @@
+/* Inherits your site's font and colours, so it matches whether jake.ie is light or dark. */
+
+.wrap {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.in {
+  animation: fade-in 200ms ease-out both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+.gif {
+  display: block;
+  height: 200px;
+  width: auto;
+  max-width: 85vw;
+  object-fit: contain;
+  margin: 0 0 24px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.gifIn {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .in { animation: none; }
+  .gif { transition: none; }
+}
+
+.q {
+  margin: 0 0 4px;
+  font-size: 17px;
+  opacity: 0.7;
+}
+
+.big {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(140px, 36vw, 300px);
+}
+
+.unit {
+  margin: 4px 0 0;
+  font-weight: 700;
+  font-size: clamp(26px, 6vw, 38px);
+  letter-spacing: -0.02em;
+}
+
+.work {
+  margin: 18px 0 0;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.workNum {
+  font-weight: 700;
+}
+
+.line {
+  margin: 22px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 520px;
+}
+
+.line b {
+  font-weight: 600;
+}
+
+.note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 420px;
+  opacity: 0.7;
+}
+
+/* Today is a bank holiday */
+.banker .big {
+  font-size: clamp(84px, 20vw, 180px);
+  letter-spacing: -0.04em;
+  color: #1f9d6b; /* readable as large text on both light and dark backgrounds */
+}

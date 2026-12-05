@@ -52,7 +52,7 @@ export default function FlagEmojiQuiz404() {
   const currentFlag = shuffledTrivia[currentIndex];
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
+    <div className="min-h-screen flex flex-col" style={{ color: 'var(--foreground)' }}>
       <Header />
 
       <main className="flex-1 flex flex-col justify-center items-center px-6 text-center">

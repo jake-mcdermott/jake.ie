@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'CV' };
 
 export default function JakeMcDermottCV() {
   return (
-    <div className="min-h-screen flex flex-col font-sans tracking-tight" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
+    <div className="min-h-screen flex flex-col font-sans tracking-tight" style={{ color: 'var(--foreground)' }}>
       <Header breadcrumb={{ label: 'CV' }} />
 
       <div className="page-content flex-1 max-w-4xl mx-auto w-full px-6 pt-6 pb-12 sm:px-12 space-y-10">
@@ -25,19 +25,19 @@ export default function JakeMcDermottCV() {
 
         {/* Header */}
         <header>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-2">Jake McDermott</h1>
+          <h1 className="page-title mb-3">Jake McDermott</h1>
           <div className="flex flex-wrap items-center gap-3 mb-4 text-sm" style={{ color: 'var(--text-secondary)' }}>
             <span>Dublin, Ireland</span>
             <span className="mx-1 select-none">|</span>
-            <a href="mailto:inbound@jake.ie" className="hover:underline flex items-center gap-2">
-              inbound@jake.ie
+            <a href="mailto:jake@jake.ie" className="hover:underline flex items-center gap-2">
+              jake@jake.ie
             </a>
           </div>
         </header>
 
         {/* Experience */}
         <section>
-          <h2 className="text-xl font-semibold mb-4">Professional Experience</h2>
+          <h2 className="page-h2 mb-4">Professional Experience</h2>
           <div className="space-y-10">
 
             <div className="cv-entry">
@@ -99,7 +99,7 @@ export default function JakeMcDermottCV() {
 
         {/* Education */}
         <section>
-          <h2 className="text-xl font-semibold mb-4">Education</h2>
+          <h2 className="page-h2 mb-4">Education</h2>
           <div className="space-y-10">
             <div>
               <h3 className="text-lg font-bold">
