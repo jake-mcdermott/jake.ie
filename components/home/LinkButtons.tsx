@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FaArrowRight, FaUmbrellaBeach, FaFileAlt, FaTrain, FaWrench, FaChartBar } from 'react-icons/fa';
+import { FaArrowRight, FaUmbrellaBeach, FaFileAlt, FaTrain, FaWrench, FaChartBar, FaBriefcase } from 'react-icons/fa';
 
 type HomeLink = {
   label: string;
@@ -12,6 +12,11 @@ type HomeLink = {
 const ICON = 'w-5 h-5 shrink-0';
 
 const links: HomeLink[] = [
+  {
+    label: 'Currently a Platform Engineer at Apata',
+    href: 'https://apata.io',
+    icon: <FaBriefcase className={ICON} />,
+  },
   {
     label: 'Real time Irish Rail map',
     href: '/trains',
