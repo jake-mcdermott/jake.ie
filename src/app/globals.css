@@ -171,7 +171,9 @@ p.pq-incident-meta { margin-top: 0.25rem; font-size: 0.75rem; color: var(--text-
 .pq-copy { margin-top: 0.75rem; padding: 0.35rem 0.8rem; font: inherit; font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--text-primary); cursor: pointer; }
 .pq-copy:hover { border-color: var(--text-muted); }
 .pq-copy:disabled { opacity: 0.6; cursor: default; }
-.pq-about { margin-top: 2.75rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px; }
+/* A soft tint of the site's link blue (its one colour), mixed from the theme's
+   own variables so it suits whichever background is in use. */
+.pq-about { margin-top: 2.75rem; padding: 1.5rem; border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border)); border-radius: 8px; background: color-mix(in srgb, var(--accent) 9%, var(--background)); }
 .pq-about a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
 .pq-about h2 { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
 .pq-about .pq-updated { margin: 0.75rem 0 0; }
