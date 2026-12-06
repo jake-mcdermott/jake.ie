@@ -46,7 +46,7 @@ export default function JakeMcDermottCV() {
           <h2 className="page-h2 mb-4">Professional Experience</h2>
           <div className="space-y-8 sm:space-y-10">
 
-            <Entry where="Apata, Dublin" what="Senior Platform Engineer" when="March 2026 – Present">
+            <Entry where="Apata, Dublin" what="Technical Lead" when="March 2026 – Present">
               <p>
                 Currently building a cloud platform for{' '}
                 <a href="https://apata.io" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-light)' }} className={link}>
