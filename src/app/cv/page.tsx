@@ -65,7 +65,7 @@ export default function JakeMcDermottCV() {
               </p>
             </Entry>
 
-            <Entry where="Workday Inc, Dublin" what="Senior Software Engineer (DevOps)" when="July 2017 – June 2025">
+            <Entry where="Workday Inc, Dublin" what="Senior Software Engineer (Devops)" when="July 2017 – June 2025">
               <p>
                 Original member of Workday's Public Cloud team. Progressed from graduate engineer to senior, helping transform a legacy on-prem architecture into a production-ready public cloud platform now powering Workday's customer offerings.
               </p>
