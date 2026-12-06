@@ -18,9 +18,11 @@ npm run build
 | `src/app/page.tsx` | Home page |
 | `src/app/cv/` | CV page (`/cv`); the PDF is `public/cv.pdf` |
 | `src/app/irish-rail-status/` | Irish Rail punctuality page, plus its share image (`card/`) |
+| `src/app/bank-holiday/` | Countdown to the next Irish bank holiday (`/bank-holiday`) |
+| `src/app/email/` | Contact page (`/email`), linked from the footer |
 | `src/app/not-found.tsx` | 404 page, with a flag quiz (`emoji-flags`) |
-| `components/` | Header, footer, theme toggle, home page parts |
-| `src/app/globals.css` | Themes: dark "Leitrim" (default) and light "Sakura" |
+| `components/` | Header, footer, home page parts, the status page's view and data |
+| `src/app/globals.css` | Colours (dark only) and the status page's styles |
 
 ## /trains and /irish-rail-status
 
