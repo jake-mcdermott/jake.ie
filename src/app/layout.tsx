@@ -9,7 +9,9 @@ export const metadata: Metadata = {
     default: "Jake McDermott",
     template: "%s - Jake.ie",
   },
-  description: "The personal projects of Jake McDermott",
+  description: "Jake McDermott, Technical Lead at Apata in Dublin. Projects include a live Irish Rail train map and a punctuality page built from its data.",
+  authors: [{ name: "Jake McDermott", url: "https://jake.ie" }],
+  openGraph: { siteName: "Jake.ie", locale: "en_IE", type: "website" },
   icons: {
     icon: [
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },

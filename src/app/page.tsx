@@ -5,24 +5,46 @@ import LinkButtons from '@/components/home/LinkButtons';
 import Footer from '@/components/common/Footer';
 import Header from '@/components/common/Header';
 
+const DESCRIPTION =
+  "Jake McDermott, Technical Lead at Apata in Dublin. Projects include a live Irish Rail train map and a punctuality page built from its data.";
+
 export const metadata: Metadata = {
-  title: "Jake McDermott's Homepage",
-  description: "Personal site and links for Jake.",
+  title: { absolute: "Jake McDermott, Technical Lead in Dublin" },
+  description: DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Jake.ie",
-    description: "Personal site and links for Jake.",
+    title: "Jake McDermott",
+    description: DESCRIPTION,
     url: "/",
-    type: "website",
+    type: "profile",
     siteName: "Jake.ie",
     images: ["/blueman.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jake.ie",
-    description: "Personal site and links for Jake.",
+    title: "Jake McDermott",
+    description: DESCRIPTION,
     images: ["/blueman.jpg"],
   },
+};
+
+// Tells search engines who the site is about and which profiles are the same
+// person, which helps a search for the name show the right links.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Jake McDermott",
+  url: "https://jake.ie",
+  image: "https://jake.ie/web-app-manifest-512x512.png",
+  jobTitle: "Technical Lead",
+  worksFor: { "@type": "Organization", name: "Apata", url: "https://apata.io" },
+  address: { "@type": "PostalAddress", addressLocality: "Dublin", addressCountry: "IE" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Maynooth University" },
+  sameAs: [
+    "https://github.com/jake-mcdermott",
+    "https://www.linkedin.com/in/jake-mcdermott-661107439/",
+    "https://bsky.app/profile/jake.ie",
+  ],
 };
 
 export default function HomePage() {
@@ -30,6 +52,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       {/* On the home page the header is empty (the name is in the page), so on a
           phone it's just 52px of blank space: show it from sm up only. */}
       <div className="hidden sm:block">

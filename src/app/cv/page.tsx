@@ -3,7 +3,16 @@ import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
 
 // Tab title "CV - Jake.ie" (the "%s - Jake.ie" template is in the root layout).
-export const metadata: Metadata = { title: 'CV' };
+const DESCRIPTION =
+  "Jake McDermott's CV: Technical Lead at Apata, and eight years on Workday's public cloud team (Kubernetes, GitOps, Go).";
+
+export const metadata: Metadata = {
+  title: 'CV',
+  description: DESCRIPTION,
+  alternates: { canonical: '/cv' },
+  // A page's openGraph replaces the layout's whole, so it repeats siteName and locale.
+  openGraph: { title: 'Jake McDermott, CV', description: DESCRIPTION, url: '/cv', siteName: 'Jake.ie', locale: 'en_IE', type: 'profile' },
+};
 
 /**
  * One job or qualification: where, then what, then when, each on its own line.

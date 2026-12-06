@@ -33,6 +33,14 @@ const nextConfig: NextConfig = {
         destination: "https://jake.ie/:path*",
         permanent: true,
       },
+      // Fly's own address for the app serves the same pages; send it to jake.ie so
+      // search engines only ever see one copy.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "jake-ie.fly.dev" }],
+        destination: "https://jake.ie/:path*",
+        permanent: true,
+      },
       // The status page's first address.
       { source: "/punctuality", destination: "/irish-rail-status", permanent: true },
     ];
