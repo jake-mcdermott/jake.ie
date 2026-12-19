@@ -19,6 +19,7 @@ npm run build
 | `src/app/cv/` | CV page (`/cv`); the PDF is `public/cv.pdf` |
 | `src/app/irish-rail-status/` | Irish Rail punctuality page, plus its share image (`card/`) |
 | `src/app/bank-holiday/` | Countdown to the next Irish bank holiday (`/bank-holiday`) |
+| `public/earth/index.html` | Earth Loading Screen (`/earth`): Wikipedia photos and captions with generated music; one static file, served by a rewrite in `next.config.ts` |
 | `src/app/email/` | Contact page (`/email`), linked from the footer |
 | `src/app/not-found.tsx` | 404 page, with a flag quiz (`emoji-flags`) |
 | `components/` | Header, footer, home page parts, the status page's view and data |

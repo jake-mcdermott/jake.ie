@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth Loading Screen</title>
+<meta name="description" content="A loading screen for planet Earth: odd photos and their captions from Wikipedia, one after another, with 90s pan flute music.">
+<link rel="canonical" href="https://jake.ie/earth">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:title" content="Earth Loading Screen">
+<meta property="og:description" content="Please wait, loading Earth...">
+<meta property="og:url" content="https://jake.ie/earth">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#202122;--link:#3366cc;--line:#c8ccd1;--box:#f8f9fa}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);font:16px/1.4 Arial,"Helvetica Neue",Helvetica,sans-serif;
+  background:radial-gradient(ellipse 75% 70% at 50% 45%,#fdfdfd 0%,#f1f1f1 45%,#d6d6d6 100%) #e4e4e4}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* slides: two layers that crossfade */
+.layer{position:fixed;inset:0;display:grid;place-items:center;padding:4vh 4vw 18vh;opacity:0;pointer-events:none;
+  transition:opacity 1.8s cubic-bezier(.45,0,.35,1)}
+.layer.on{opacity:1}
+/* Wikipedia-style thumbnail box */
+.thumb{background:var(--box);border:1px solid var(--line);padding:3px;box-shadow:0 1px 2px rgba(0,0,0,.04);
+  transform:scale(.985);transition:transform 2.4s cubic-bezier(.22,.8,.25,1)}
+.layer.on .thumb{transform:none}
+.layer.go .drift{animation:drift 14s linear forwards}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.03)}}
+.thumb img{display:block;border:1px solid var(--line);background:#fff;object-fit:cover}
+.cap{position:relative;padding:.35em 2.2em .3em .3em;font-size:var(--fs,18px);line-height:1.45;color:var(--ink)}
+.cap .lk{color:var(--link)}
+.mag{position:absolute;top:.45em;right:.3em;width:1.15em;height:.8em}
+
+/* loading text */
+.wait{position:fixed;left:clamp(18px,4vw,64px);bottom:clamp(18px,5vh,56px);margin:0;
+  font:400 clamp(34px,6.4vw,92px)/1 Ubuntu,"Segoe UI",Candara,sans-serif;color:#141414;letter-spacing:-.005em}
+.wait span{display:inline-block;width:1.2em;text-align:left}
+
+.credit{position:fixed;right:14px;bottom:10px;font-size:11px;color:#8a8a8a}
+.credit:hover{color:var(--link)}
+.hud{position:fixed;top:14px;right:14px;display:flex;gap:6px;opacity:.35;transition:opacity .3s}
+.hud:hover,.hud:focus-within{opacity:1}
+.hud button{all:unset;cursor:pointer;font-size:12px;color:#444;padding:7px 10px;border:1px solid #bbb;border-radius:2px;background:rgba(255,255,255,.6)}
+.hud button:focus-visible{outline:2px solid var(--link)}
+
+</style>
+</head>
+<body>
+
+<div class="layer" id="L0"><div class="drift"><div class="thumb"><img alt=""><div class="cap"></div></div></div></div>
+<div class="layer" id="L1"><div class="drift"><div class="thumb"><img alt=""><div class="cap"></div></div></div></div>
+
+<p class="wait">Please wait, loading<span id="dots">...</span></p>
+<a class="credit" id="credit" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">credit</a>
+<div class="hud">
+  <button id="mute" type="button">Sound: on</button>
+  <button id="next" type="button">Skip</button>
+</div>
+
+
+<script>
+{
+/* ---------- content sources ---------- */
+const WIKI = 'https://en.wikipedia.org';
+const SOURCES = [
+  // 1) Everything on Wikipedia's "Unusual articles" list (about half of all slides)
+  ...['Food','Places and infrastructure','Technology, inventions and products','Science','Folklore','History','Language',
+     'Mathematics and numbers','Popular culture, entertainment and the arts','Society, economy and law','Sports']
+     .map(p=>({page:'Wikipedia:Unusual articles/'+p, w:1})),
+  // 2) Very oddly basic human information (the other half): the articles that explain being a person
+  {w:7, titles:[
+    // the body and what it does
+    'Hand','Foot','Finger','Thumb','Toe','Elbow','Knee','Nose','Ear','Eyebrow','Hair','Beard','Moustache','Tooth','Tongue','Smile',
+    'Yawn','Sneeze','Hiccup','Blinking','Shivering','Laughter','Crying','Sleep','Nap','Snoring','Sitting','Standing','Squatting position',
+    'Walking','Running','Jumping','Kneeling','Lying (position)','Breathing','Sweating','Goose bumps','Facial expression','Frown','Pointing',
+    // how humans greet and behave
+    'Handshake','Hug','Wave (gesture)','Bowing','High five','Thumb signal','Clapping','Queueing','Small talk','Gossip','Applause',
+    'Selfie','Posing','Whistling','Humming','Singing','Dance','Tickling','Staring','Daydream','Boredom','Waiting','Commuting','Tourism',
+    // what humans eat and how
+    'Breakfast','Lunch','Dinner','Snack','Sandwich','Toast','Cereal','Soup','Picnic','Barbecue','Birthday cake','Tea (meal)','Coffee break',
+    'Packed lunch','Leftovers','Fork','Spoon','Knife','Chopsticks','Plate (dishware)','Mug','Lunchbox','Kitchen','Dining room',
+    // where and with what humans live
+    'House','Bedroom','Bathroom','Living room','Bed','Pillow','Blanket','Chair','Sofa','Table (furniture)','Door','Window','Stairs',
+    'Doormat','Toothbrush','Toothpaste','Shower','Bathtub','Towel','Mirror','Comb','Hairbrush','Umbrella','Key (lock)','Wallet','Handbag',
+    // what humans wear
+    'Shoe','Sock','Shoelaces','Hat','Glove','Scarf','Coat (clothing)','Shirt','T-shirt','Trousers','Pajamas','Slipper','Sunglasses','Pocket',
+    // what humans do all day
+    'Office','Meeting','Desk','Homework','Housekeeping','Laundry','Ironing','Washing-up','Vacuum cleaner','Lawn mower','Gardening',
+    'Shopping','Shopping cart','Grocery store','Bus stop','Traffic jam','Car','Bicycle','Pet','Dog walking','Birthday','Wedding',
+    'Holiday','Weekend','Sunbathing','Beach','Swimming','Hobby','Television','Remote control','Telephone','Doorbell','Alarm clock']},
+  // paused pools (set w above 0 to bring any back)
+
+  // ordinary Earth (now a smaller share)
+  {page:'Wikipedia:Vital articles/Level/4/Everyday life', w:0},
+  {page:'Wikipedia:Vital articles/Level/4/Technology', w:0},
+  {page:'Wikipedia:Vital articles/Level/4/Geography', w:0},
+  {page:'Wikipedia:Vital articles/Level/4/Biology and health sciences', w:0},
+  // Wikipedia's own "Unusual articles" lists
+  {page:'Wikipedia:Unusual articles/Food', w:0},
+  {page:'Wikipedia:Unusual articles/Places and infrastructure', w:0},
+  {page:'Wikipedia:Unusual articles/Technology, inventions and products', w:0},
+  {page:'Wikipedia:Unusual articles/Science', w:0},
+  {page:'Wikipedia:Unusual articles/Folklore', w:0},
+  {page:'Wikipedia:Unusual articles/Popular culture, entertainment and the arts', w:0},
+  {page:'Wikipedia:Unusual articles/Society, economy and law', w:0},
+  {page:'Wikipedia:Unusual articles/Sports', w:0},
+  {page:'Wikipedia:Unusual articles/History', w:0},
+  // oddities: novelty things, famous animals, giant statues, people in costumes
+  {w:2, titles:['Novelty architecture','Duck (architecture)','Muffler Men','Big things','Lawn ornament','Garden gnome','Plastic flamingo',
+    'Tube man','Mascot','Costume character','Animatronics','Scarecrow','Topiary','Dog fashion','Pet clothing','Cat café','Goat yoga',
+    'Peruvian Hairless Dog','Sphynx cat','Xoloitzcuintle','Mannequin','Crash test dummy','Bouncy castle','Ice sculpture','Butter sculpture',
+    'Sand sculpture','Snowman','Rubber duck','Teddy bear','Hamster wheel','Coin-operated kiddie ride','Photo booth','Wax museum',
+    'Fortune-telling machine','Concrete mixer truck','Llama','Capybara','Alpaca','Axolotl','Giant pumpkin','Vegetable carving',
+    'Pumpkin regatta','Cheese rolling','Bog snorkelling','Wife-carrying','Toe wrestling','Extreme ironing','Hobby horse','Lederhosen',
+    'Fursuit','Inflatable','Hot dog stand','Mobile home','Hammock','Cardboard cutout','Living statue','Ventriloquist dummy','Model railway',
+    'Bonsai','Ship in a bottle','Snow globe','Lava lamp','Pinball','Claw crane','Dancing dog','Dog show','Cat show','Pig racing','Duck herding']},
+  {w:2, cats:['Individual dogs','Individual cats','Individual goats','Novelty architecture','Hoaxes','Outsider art','Folly buildings',
+    'Fiberglass sculptures','Roadside attractions','Ice cream parlors','Mascots']},
+  // and a few completely random articles, for the truly surreal
+  {w:0, random:true},
+  // liminal: empty, in-between, fluorescent-lit places
+  {w:0, titles:['Parking lot','Multistorey car park','Shopping mall','Dead mall','Strip mall','Food court','Waiting room','Motel',
+    'Hotel','Lobby (room)','Corridor','Stairwell','Elevator','Escalator','Swimming pool','Water park','Airport terminal','Concourse',
+    'Rest area','Service station','Underpass','Skyway','Office','Cubicle','Dropped ceiling','Fluorescent lamp','Carpet','Laundromat',
+    'Bowling alley','Amusement arcade','Playground','Ball pit','Indoor playground','Show home','Showroom','Atrium (architecture)',
+    'Ghost station','Car wash','Vending machine','Convenience store','Big-box store','Office park','Business park','Cul-de-sac',
+    'Miniature golf','Roller skating rink','Trampoline park','Dark ride','Ice rink','Gas station','Drive-in theater','Megachurch',
+    'Hospital ward','School corridor','Server room','Data center','Warehouse','Supermarket','Departure lounge','Mall Walking',
+    'The Backrooms','Liminal space (aesthetic)','Kenopsia','Retail apocalypse','Ghost town','Model village','Suburb','Exurb']},
+  {w:0, cats:['Defunct shopping malls in the United States','Defunct shopping malls','Defunct hotels in the United States',
+    'Defunct amusement parks in the United States','Indoor amusement parks','Skyways','Underground cities','Bowling alleys','Pedestrian tunnels']},
+
+];
+// captions that sound empty and in-between get picked first
+// captions that plainly describe people doing ordinary things ("A man sitting on a chair")
+const BASIC = /^(a|an|two|three|four|several|some|group of|people|man|woman|men|women|person|child|children|boy|girl|family|couple|tourists?|workers?|students?)\b/i;
+// captions that sound absurd out of context get picked first too
+const ODD = /(wearing|dressed (as|in|up)|costume|giant|largest|world's|replica|statue of|sculpture|model of|miniature|novelty|inflatable|mascot|shaped like|in the shape|disguise|balloon|parade|festival|competition|contest|championship|record|unusual|bizarre|strange|eccentric|installation|toy|doll|mannequin|robot|fake|imitation|plastic|fib(re|er)glass|hat\b|sunglasses|pet |puppet|enthusiast|annual|ceremony|ritual)/i;
+const LIMINAL = /(interior|empty|vacant|deserted|abandoned|closed|closure|demolish|corridor|hallway|atrium|food court|concourse|lobby|escalator|elevator|parking|car park|fluorescent|carpet|ceiling|waiting|pool|lounge|underpass|tunnel|skyway|at night|night|fog|before (its )?(closing|closure|demolition)|former|disused|remains of)/i;
+// keep it a pleasant screensaver: skip anything that smells medical, violent or explicit
+const BLOCK = /(disease|syndrome|infection|disorder|cancer|tumou?r|surgery|surgical|wound|injur|corpse|death|dead body|autopsy|genital|penis|vagina|sexual|nude|naked|porn|torture|massacre|genocide|\bwar\b|weapon|\bguns?\b|rifle|bomb|execution|parasite|lesion|feces|faeces|vomit|blood|slaughter|abuse)/i;
+const NOT_PHOTO = /(map|diagram|chart|graph|logo|flag|coat of arms|schematic|plot of|structural formula|timeline)/i;
+
+const pools = new Map(), queue = [], seen = new Set(), history = [];
+let hIdx = -1, fillP = null;
+
+async function api(params){
+  const u = new URL(WIKI+'/w/api.php');
+  Object.entries({format:'json',formatversion:2,origin:'*',...params}).forEach(([k,v])=>u.searchParams.set(k,v));
+  const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json();
+}
+const pickSource = () => {
+  let n = Math.random()*SOURCES.reduce((a,s)=>a+s.w,0);
+  for (const s of SOURCES) if ((n-=s.w) < 0) return s;
+  return SOURCES[0];
+};
+async function titlesFor(src){
+  if (pools.has(src)) return pools.get(src);
+  let titles = [], cont = {};
+  if (src.titles){ pools.set(src, src.titles); return src.titles; }
+  if (src.random){       // fresh every time, never cached
+    // 30 random articles at once, keeping only those that have a picture
+    const d = await api({action:'query',generator:'random',grnnamespace:0,grnlimit:30,prop:'pageimages',piprop:'name'});
+    return (d.query?.pages||[]).filter(p=>p.pageimage && !/\.svg$/i.test(p.pageimage)).map(p=>p.title);
+  }
+  if (src.cats){
+    const lists = await Promise.all(src.cats.map(c=>api({action:'query',list:'categorymembers',cmtitle:'Category:'+c,cmnamespace:0,cmlimit:'max'})
+      .then(d=>(d.query?.categorymembers||[]).map(m=>m.title)).catch(()=>[])));
+    titles = [...new Set(lists.flat())];
+    pools.set(src, titles); return titles;
+  }
+  for (let i=0;i<3;i++){
+    const d = await api({action:'query',redirects:1,titles:src.page,prop:'links',plnamespace:0,pllimit:'max',...cont});
+    for (const p of d.query?.pages||[]) for (const l of p.links||[]) titles.push(l.title);
+    if (!d.continue) break; cont = d.continue;
+  }
+  titles = titles.filter(t=>!/^(List of|Outline of|Index of|History of)/.test(t));
+  pools.set(src, titles); return titles;
+}
+
+// every captioned photo inside one article
+async function mediaFor(title){
+  const r = await fetch(WIKI+'/api/rest_v1/page/media-list/'+encodeURIComponent(title.replace(/ /g,'_')));
+  if (!r.ok) return [];
+  const d = await r.json();
+  return (d.items||[]).filter(it=>{
+    const t = it.caption?.text?.trim() || '';
+    if (it.type!=='image' || !it.srcset?.length) return false;
+    if (!/\.(jpe?g|webp)$/i.test(it.title)) return false;         // photos only, no diagrams/logos
+    if (t.length < 12 || t.length > 170) return false;
+    if (NOT_PHOTO.test(t) || BLOCK.test(t+' '+title)) return false;
+    return true;
+  }).map(it=>({article:title, file:it.title, capHtml:it.caption.html, capText:it.caption.text,
+    src:'https:'+it.srcset[it.srcset.length-1].src}));
+}
+
+async function fetchBatch(){
+  const all = await titlesFor(pickSource());
+  const pick = [];
+  for (let i=0;i<30 && pick.length<6;i++){
+    const t = all[Math.floor(Math.random()*all.length)];
+    if (t && !pick.includes(t)) pick.push(t);
+  }
+  const lists = await Promise.all(pick.map(t=>mediaFor(t).catch(()=>[])));
+  // one photo per article, preferring the ones further down the page (that's where the odd ones live)
+  return lists.filter(l=>l.length).map(l=>{
+    const deep = l.length>1 ? l.slice(1) : l;
+    const strange = deep.filter(s=>BASIC.test(s.capText) || ODD.test(s.capText) || LIMINAL.test(s.capText));
+    const from = strange.length && Math.random()<.8 ? strange : deep;
+    return from[Math.floor(Math.random()*from.length)];
+  }).filter(s=>!seen.has(s.file));
+}
+
+// ask for a sharper thumbnail; fall back to the one we were given
+function loadImg(s){
+  const tryLoad = src => new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});
+  const m = s.src.match(/\/(\d+)px-/);
+  const big = m && +m[1] < 960 ? s.src.replace(/\/\d+px-/,'/960px-') : null;
+  return (big ? tryLoad(big).then(i=>(s.src=big,i)) : Promise.reject()).catch(()=>tryLoad(s.src))
+    .then(i=>{ s.ar = i.naturalWidth/i.naturalHeight; return s; });
+}
+
+function fill(){ return fillP || (fillP = doFill().finally(()=>{ fillP = null; })); }
+async function doFill(){
+  {
+    while (queue.length < 4){
+      let batch = [];
+      try { batch = await fetchBatch(); } catch(e){ await new Promise(r=>setTimeout(r,2500)); }
+      for (const s of batch){
+        if (seen.has(s.file)) continue;
+        try { await loadImg(s); if (s.ar > .55 && s.ar < 2.6){ seen.add(s.file); queue.push(s); } } catch(e){}
+      }
+    }
+  }
+}
+
+/* ---------- caption: keep only text and links from Wikipedia's HTML ---------- */
+function captionNodes(html){
+  const doc = new DOMParser().parseFromString(html,'text/html'), frag = document.createDocumentFragment();
+  (function walk(n){
+    for (const c of n.childNodes){
+      if (c.nodeType===3) frag.append(c.textContent);
+      else if (c.nodeType===1){
+        if (/^(SUP|STYLE|SCRIPT)$/.test(c.tagName)) continue;
+        if (c.tagName==='A'){ const s=document.createElement('span'); s.className='lk'; s.textContent=c.textContent; frag.append(s); }
+        else walk(c);
+      }
+    }
+  })(doc.body);
+  return frag;
+}
+const MAG = '<svg class="mag" viewBox="0 0 22 15" aria-hidden="true"><rect x="7.5" y="1" width="13" height="8" fill="#fff" stroke="#72777d" stroke-width="1.3"/><rect x="1" y="6.5" width="9" height="7" fill="#fff" stroke="#72777d" stroke-width="1.3"/></svg>';
+
+/* ---------- display ---------- */
+const $ = id => document.getElementById(id);
+const layers = [$('L0'),$('L1')];
+let front = 0, timer = null, showing = 0;
+const DWELL = 8000;
+
+function size(L, s){
+  const maxW = Math.min(innerWidth*0.64, 980), maxH = innerHeight*0.5;
+  const w = Math.round(Math.min(maxW, maxH*s.ar));
+  const img = L.querySelector('img');
+  img.style.width = w+'px'; img.style.height = Math.round(w/s.ar)+'px';
+  L.querySelector('.thumb').style.width = (w+8)+'px';
+  L.querySelector('.cap').style.setProperty('--fs', Math.max(15, Math.min(40, w*0.043)).toFixed(1)+'px');
+}
+
+async function show(s){
+  const my = ++showing, back = 1-front, L = layers[back];
+  L.classList.remove('on','go');
+  const img = L.querySelector('img'); img.src = s.src;
+  const cap = L.querySelector('.cap'); cap.innerHTML = MAG; cap.append(captionNodes(s.capHtml));
+  L.dataset.idx = history.indexOf(s);
+  size(L, s);
+  try { await img.decode(); } catch(e){}
+  if (my !== showing) return;
+  void L.offsetWidth;
+  L.classList.add('on','go');
+  layers[front].classList.remove('on');   // outgoing keeps its drift while it fades
+  front = back;
+  window.filmChime?.();
+  credit(s);
+}
+
+// one small "credit" link to the photo's Commons page (author and licence are listed there)
+function credit(s){
+  const a = $('credit');
+  a.href = 'https://commons.wikimedia.org/wiki/'+encodeURIComponent(s.file.replace(/ /g,'_'));
+  a.title = s.article;
+}
+
+async function next(){
+  clearTimeout(timer);
+  if (hIdx < history.length-1) show(history[++hIdx]);
+  else {
+    while (!queue.length) await fill();
+    const s = queue.shift();
+    if (s){ history.push(s); hIdx = history.length-1; show(s); }
+    fill();
+  }
+  timer = setTimeout(next, DWELL);
+}
+function prev(){
+  if (hIdx <= 0) return;
+  clearTimeout(timer); show(history[--hIdx]); timer = setTimeout(next, DWELL);
+}
+addEventListener('resize', ()=>{ const s = history[hIdx]; if (s) size(layers[front], s); });
+
+// the dots
+{ let n = 3; setInterval(()=>{ n = n%3+1; $('dots').textContent = '.'.repeat(n); }, 650); }
+
+/* ---------- 90s educational new-age music: pan flute, FM piano, fretless (original, generated live) ---------- */
+let ac, master, muted = false;
+const VOL = .42;
+function startMusic(){
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  ac = new AC();
+  const now = () => ac.currentTime, R = Math.random;
+  master = ac.createGain(); master.gain.value = 0;
+  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+  const air = ac.createBiquadFilter(); air.type='lowpass'; air.frequency.value = 9000;
+  master.connect(air).connect(comp).connect(ac.destination);
+  master.gain.linearRampToValueAtTime(VOL, now()+2.5);
+
+  const bus = ac.createGain(); bus.connect(master);
+  const rev = ac.createConvolver(); rev.buffer = impulse(3.4);           // big, glossy 90s hall
+  const wet = ac.createGain(); wet.gain.value = .5; rev.connect(wet).connect(master);
+  const drums = ac.createGain(); drums.gain.value = .75; drums.connect(master);
+  const gated = ac.createConvolver(); gated.buffer = impulse(.32, true);  // the classic gated snare
+  const gw = ac.createGain(); gw.gain.value = .9; gated.connect(gw).connect(drums);
+  // stereo-ish echo for the pan flute
+  const dly = ac.createDelay(1); dly.delayTime.value = 60/98*.75; const fb = ac.createGain(); fb.gain.value = .32;
+  const dlyOut = ac.createGain(); dlyOut.gain.value = .35; dly.connect(fb).connect(dly); dly.connect(dlyOut).connect(bus); dlyOut.connect(rev);
+
+  const noise = ac.createBuffer(1, ac.sampleRate*2, ac.sampleRate);
+  { const d = noise.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = R()*2-1; }
+  const mf = m => 440*Math.pow(2,(m-69)/12);
+  function out(g, r=.5){ g.connect(bus); const x = ac.createGain(); x.gain.value = r; g.connect(x).connect(rev); }
+  function osc(type, f, t, end, dest, det=0){
+    const o = ac.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = det; o.connect(dest); o.start(t); o.stop(end); return o;
+  }
+  function noiseSrc(t, end){ const s = ac.createBufferSource(); s.buffer = noise; s.loop = true; s.start(t, R()); s.stop(end); return s; }
+
+  function panflute(n, t, dur, v=1){
+    const f = mf(n), end = t + dur;
+    const g = ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.085*v,t+.07);
+    g.gain.setValueAtTime(.075*v,end-.12); g.gain.linearRampToValueAtTime(0,end);
+    out(g,.6); g.connect(dly);
+    const o = ac.createOscillator(); o.frequency.setValueAtTime(f*.985,t); o.frequency.setTargetAtTime(f,t,.03);   // little scoop up
+    const vib = ac.createOscillator(); vib.frequency.value = 5.4; const vg = ac.createGain();
+    vg.gain.setValueAtTime(0,t); vg.gain.linearRampToValueAtTime(dur>.5?13:0,t+Math.min(dur,.9)); vib.connect(vg).connect(o.detune);
+    const tri = ac.createOscillator(); tri.type='triangle'; tri.frequency.value = f*2; const tg = ac.createGain(); tg.gain.value = .06;
+    o.connect(g); tri.connect(tg).connect(g);
+    // breath: noise tuned to the note, plus a "chiff" at the start
+    const bp = ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value = f; bp.Q.value = 7;
+    const bg = ac.createGain(); bg.gain.value = .5; noiseSrc(t,end).connect(bp).connect(bg).connect(g);
+    const ch = ac.createBiquadFilter(); ch.type='highpass'; ch.frequency.value = 2500;
+    const cg = ac.createGain(); cg.gain.setValueAtTime(.05*v,t); cg.gain.exponentialRampToValueAtTime(.001,t+.07);
+    noiseSrc(t,t+.08).connect(ch).connect(cg).connect(bus);
+    for (const x of [o,vib,tri]){ x.start(t); x.stop(end+.05); }
+  }
+  function fmPiano(n, t, dur, v=1){                    // DX7-ish electric piano
+    const f = mf(n), g = ac.createGain();
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.05*v,t+.004); g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    out(g,.45);
+    for (const det of [-6,6]){
+      const car = ac.createOscillator(); car.frequency.value = f; car.detune.value = det;
+      const mod = ac.createOscillator(); mod.frequency.value = f; const mi = ac.createGain();
+      mi.gain.setValueAtTime(f*2.2,t); mi.gain.exponentialRampToValueAtTime(f*.25,t+.9);
+      mod.connect(mi).connect(car.frequency);
+      const tine = ac.createOscillator(); tine.frequency.value = f*14; const ti = ac.createGain();
+      ti.gain.setValueAtTime(f*1.6,t); ti.gain.exponentialRampToValueAtTime(1,t+.12); tine.connect(ti).connect(car.frequency);
+      car.connect(g); for (const x of [car,mod,tine]){ x.start(t); x.stop(t+dur+.05); }
+    }
+  }
+  function strings(notes, t, dur){
+    const g = ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.016,t+.8);
+    g.gain.setValueAtTime(.016,t+dur-.5); g.gain.linearRampToValueAtTime(0,t+dur+.3);
+    const lp = ac.createBiquadFilter(); lp.frequency.value = 2400; lp.connect(g); out(g,.8);
+    notes.forEach(n=>[-10,0,10].forEach(d=>osc('sawtooth', mf(n), t, t+dur+.4, lp, d)));
+  }
+  function fretless(n, t, dur){
+    const g = ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.3,t+.03);
+    g.gain.setValueAtTime(.26,t+dur-.08); g.gain.linearRampToValueAtTime(0,t+dur); out(g,.1);
+    const lp = ac.createBiquadFilter(); lp.Q.value = 3; lp.frequency.setValueAtTime(350,t); lp.frequency.linearRampToValueAtTime(900,t+.12);
+    lp.frequency.exponentialRampToValueAtTime(300,t+dur);                          // the "mwah"
+    const o = ac.createOscillator(); o.type='sawtooth'; o.frequency.setValueAtTime(mf(n)*.96,t); o.frequency.setTargetAtTime(mf(n),t,.04);
+    const s = ac.createOscillator(); s.frequency.value = mf(n);
+    const sg = ac.createGain(); sg.gain.value = 1.4; s.connect(sg).connect(g);
+    o.connect(lp).connect(g); o.start(t); s.start(t); o.stop(t+dur+.05); s.stop(t+dur+.05);
+  }
+  function hit(t, dur, v, f, type, q, dest=drums){
+    const s = ac.createBufferSource(); s.buffer = noise;
+    const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+    const g = ac.createGain(); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    s.connect(fl).connect(g).connect(dest); s.start(t, R()); s.stop(t+dur+.02);
+  }
+  function kick(t){ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(48,t+.1);
+    g.gain.setValueAtTime(.6,t); g.gain.exponentialRampToValueAtTime(.001,t+.3); o.connect(g).connect(drums); o.start(t); o.stop(t+.32); }
+  function snare(t){ hit(t,.15,.25,2000,'bandpass',.7); hit(t,.1,.4,2500,'bandpass',.6,gated);
+    const o=ac.createOscillator(),g=ac.createGain(); o.frequency.value=190; g.gain.setValueAtTime(.15,t); g.gain.exponentialRampToValueAtTime(.001,t+.1);
+    o.connect(g).connect(drums); o.start(t); o.stop(t+.12); }
+  const shaker = (t,v) => hit(t,.06,.05*v,7000,'bandpass',1.2);
+  const rim = t => { const o=ac.createOscillator(),g=ac.createGain(); o.frequency.value=1700; g.gain.setValueAtTime(.07,t); g.gain.exponentialRampToValueAtTime(.001,t+.03); o.connect(g).connect(drums); o.start(t); o.stop(t+.04); };
+  function conga(t, hi){ const o=ac.createOscillator(),g=ac.createGain(); const f = hi?330:220; o.frequency.setValueAtTime(f*1.3,t); o.frequency.exponentialRampToValueAtTime(f,t+.04);
+    g.gain.setValueAtTime(.16,t); g.gain.exponentialRampToValueAtTime(.001,t+.22); o.connect(g).connect(drums); o.start(t); o.stop(t+.25); }
+
+  // F major, bright and hopeful: Fmaj9 – Dm9 – Bbmaj9 – C9sus, then a lift: Bbmaj9 – Am7 – Gm9 – C11
+  const A = [{b:41,c:[64,67,69,72]},{b:38,c:[64,65,69,72]},{b:46,c:[65,69,72,74]},{b:48,c:[65,67,70,74]}];
+  const B = [{b:46,c:[65,69,72,74]},{b:45,c:[64,67,69,72]},{b:43,c:[65,69,70,74]},{b:48,c:[65,67,70,72]}];
+  // an original pan flute melody, 8 bars: [beat, midi, length in beats]
+  const MEL = [
+    [[0,81,1.5],[1.5,79,.5],[2,77,1],[3,76,1]],
+    [[0,77,2],[2,74,1],[3,76,1]],
+    [[0,77,1],[1,81,1],[2,84,1.5],[3.5,82,.5]],
+    [[0,81,3],[3,79,1]],
+    [[0,81,1.5],[1.5,84,.5],[2,86,1],[3,84,1]],
+    [[0,81,2],[2,79,1],[3,77,1]],
+    [[0,77,1],[1,79,1],[2,81,1],[3,84,1]],
+    [[0,79,4]],
+  ];
+  // a gentle answering phrase for the B section
+  const ANS = [[[1,77,1],[2,79,1],[3,81,1]],[[0,79,2],[2,76,2]],[[1,74,1],[2,77,1],[3,79,1]],[[0,77,3]]];
+  const BPM = 98, S16 = 60/BPM/4, BEAT = S16*4;
+  let step = 0, t0 = now() + .3;
+
+  function sched(t){
+    const bar = Math.floor(step/16), s = step % 16;
+    const intro = bar < 4, k = intro ? -1 : Math.floor((bar-4)/8) % 3;   // 0 theme, 1 theme again (fuller), 2 lift
+    const barIn = intro ? bar : (bar-4) % 8;
+    const c = (k===2 ? B : A)[bar % 4];
+    if (s===0) strings(c.c.map(n=>n-12), t, BEAT*4);
+    // FM piano: soft chord on 1, sparkly arpeggio in between
+    if (s===0) c.c.forEach((n,i)=>fmPiano(n, t+i*.01, BEAT*3, .8));
+    if (s===6 || s===10) c.c.slice(1).forEach(n=>fmPiano(n, t, BEAT*1.2, .45));
+    if (k===2 && s%2===0) fmPiano(c.c[(s/2)%4]+12, t, BEAT, .35);
+    if (!intro){
+      // fretless bass: root, fifth, a passing note
+      if (s===0) fretless(c.b, t, BEAT*1.4);
+      if (s===6) fretless(c.b+7, t, BEAT*.9);
+      if (s===10) fretless(c.b+12, t, BEAT*.8);
+      if (s===14) fretless(c.b+(R()<.5?10:7), t, BEAT*.45);
+      // drums
+      if (s===0 || s===10 || (s===7 && R()<.4)) kick(t);
+      if (s===4 || s===12) snare(t);
+      if (s===3 || s===11 || (s===14 && R()<.5)) rim(t);
+      if (s===9 || s===13) conga(t, s===13); if (s===15 && R()<.4) conga(t, true);
+    }
+    shaker(t, s%4===2 ? 1 : .55);
+    // melody
+    if (k===0 || k===1){ for (const [b,n,len] of MEL[barIn]) if (b*4===s) panflute(n, t, len*BEAT*.95, k===1 ? 1 : .85); }
+    if (k===1 && s===8 && barIn%2===1) panflute(MEL[barIn][0][1]-12, t, BEAT*1.5, .4);        // low echo underneath
+    if (k===2){ for (const [b,n,len] of ANS[barIn%4]) if (b*4===s) panflute(n + (barIn>=4?12:0), t, len*BEAT*.95, .8); }
+    step++;
+  }
+  (function tick(){ while (t0 < now() + .3){ sched(t0); t0 += S16; } setTimeout(tick, 40); })();
+
+  window.filmChime = () => { if (!ac || muted) return; const t = now()+.02; fmPiano(96, t, 1.4, .7); fmPiano(91, t+.14, 1.6, .6); };
+
+  function impulse(sec, gate){
+    const len = Math.floor(ac.sampleRate*sec), buf = ac.createBuffer(2,len,ac.sampleRate);
+    for (let c=0;c<2;c++){ const d = buf.getChannelData(c);
+      for (let i=0;i<len;i++) d[i] = (R()*2-1)*(gate ? 1 : Math.pow(1-i/len,2.6)); }
+    return buf;
+  }
+}
+function toggleMute(){
+  muted = !muted;
+  $('mute').textContent = 'Sound: '+(muted?'off':'on');
+  if (track) track.muted = muted;
+  if (master) master.gain.setTargetAtTime(muted?0:VOL, ac.currentTime, .4);
+}
+
+/* ---------- start & controls ---------- */
+// Optional: put your own audio file at public/earth/loading-music.mp3 and it plays instead of the generated music.
+const TRACK = '/earth/loading-music.mp3';
+let track = null;
+async function probeTrack(){
+  try{
+    const ctl = new AbortController(); setTimeout(()=>ctl.abort(), 1500);
+    const r = await fetch(TRACK, {method:'HEAD', signal:ctl.signal});
+    if (r.ok){ track = new Audio(TRACK); track.loop = true; track.volume = .85; }
+  }catch(e){}
+}
+const label = on => $('mute').textContent = on ? 'Sound: '+(muted?'off':'on') : 'Sound: click anywhere';
+// browsers only allow sound after the visitor interacts, so try now and retry on the first click, tap or key
+function soundOn(){
+  if (track){ track.play().then(()=>label(true)).catch(()=>label(false)); return; }
+  try{ if (!ac) startMusic(); if (ac && ac.state!=='running') ac.resume(); }catch(e){}
+  setTimeout(()=>label(ac && ac.state==='running'), 150);
+}
+probeTrack().then(soundOn);
+label(false);
+for (const ev of ['pointerdown','keydown','touchstart']) addEventListener(ev, soundOn, {once:true, capture:true});
+next();
+
+$('next').addEventListener('click', e=>{e.stopPropagation(); next();});
+$('mute').addEventListener('click', e=>{e.stopPropagation(); if (!/anywhere/.test($('mute').textContent)) toggleMute(); });
+addEventListener('keydown', e=>{
+  if (e.key==='ArrowRight' || e.key===' '){ e.preventDefault(); next(); }
+  else if (e.key==='ArrowLeft') prev();
+  else if (e.key==='m' || e.key==='M') toggleMute();
+});
+}
+</script>
+</body>
+</html>
