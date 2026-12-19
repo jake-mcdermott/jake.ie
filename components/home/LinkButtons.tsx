@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { FaArrowRight, FaUmbrellaBeach, FaFileAlt, FaTrain, FaWrench, FaChartBar, FaBriefcase } from 'react-icons/fa';
+import { FaArrowRight, FaGlobe, FaUmbrellaBeach, FaFileAlt, FaTrain, FaWrench, FaChartBar, FaBriefcase } from 'react-icons/fa';
 
 type HomeLink = {
   label: string;
   href: string;
   icon: React.ReactNode;
-  /** Served by another app behind a rewrite (not a Next.js page), so it needs a normal link. */
+  /** Not a Next.js page (another app, or a static file, behind a rewrite), so it needs a normal link. */
   separateApp?: boolean;
 };
 
@@ -32,6 +32,12 @@ const links: HomeLink[] = [
     label: 'Check the next bank holiday',
     href: '/bank-holiday',
     icon: <FaUmbrellaBeach className={ICON} />,
+  },
+  {
+    label: 'Please wait, loading Earth',
+    href: '/earth',
+    icon: <FaGlobe className={ICON} />,
+    separateApp: true,
   },
   {
     label: 'If you need a plumber in NC',

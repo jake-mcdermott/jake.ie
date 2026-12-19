@@ -49,6 +49,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/trains", destination: `${TRAINS_ORIGIN}/trains` },
       { source: "/trains/:path*", destination: `${TRAINS_ORIGIN}/trains/:path*` },
+      // Earth Loading Screen is one self-contained HTML file in public/earth/.
+      { source: "/earth", destination: "/earth/index.html" },
     ];
   },
 };

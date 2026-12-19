@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/irish-rail-status`, lastModified: now, changeFrequency: 'hourly', priority: 1 },
     { url: `${SITE}/trains`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
     { url: `${SITE}/bank-holiday`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE}/earth`, lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${SITE}/cv`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
   ];
 }
