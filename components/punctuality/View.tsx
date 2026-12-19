@@ -142,8 +142,6 @@ function Methodology({ data }: { data: PunctualityData }) {
  * all trains together, which is where delay actually builds up.
  */
 function LostTime({ stretches, perTrain, days }: { stretches: PunctualityData['stretches']; perTrain: boolean; days: number }) {
-  const value = (x: (typeof stretches)[number]) => (perTrain ? x.avgMin : x.lostMin);
-  const most = Math.max(...stretches.map(value), perTrain ? 0.1 : 1);
   return (
     <section className="pq-section">
       <h2>Where trains lose time</h2>
@@ -156,7 +154,6 @@ function LostTime({ stretches, perTrain, days }: { stretches: PunctualityData['s
         {stretches.map((x) => (
           <li key={`${x.from}|${x.to}`}>
             <span className="pq-lost-name">{x.from} → {x.to}</span>
-            <span className="pq-lost-bar" aria-hidden="true"><i style={{ width: `${(100 * value(x)) / most}%` }} /></span>
             <span className="pq-lost-min">{perTrain ? `${x.avgMin.toFixed(1)} min` : `${n(x.lostMin)} min`}</span>
             <span className="pq-lost-share">
               {x.lostSharePct != null && `${Math.round(x.lostSharePct)}% of ${n(x.trains)} trains lose time here`}
@@ -279,11 +276,11 @@ export default function PunctualityView({ data }: { data: PunctualityData }) {
         <p className={`pq-big ${toneOf(headline)}-text`}>{p1(headline)}</p>
         <p className="pq-big-label">of stops on time over the last {data.days} days ({n(data.stationArrivals)} stops)</p>
         {data.hasDaily && (
+          // One line on wide screens (dots between), one figure a line on phones.
           <p className="pq-figures">
-            Today <b className={`${toneOf(today)}-text`}>{p1(today)}</b>
-            <span aria-hidden="true"> · </span>
-            Last 7 days <b className={`${toneOf(week)}-text`}>{p1(week)}</b>
-            {data.everyStation.avgLateMin != null && <><span aria-hidden="true"> · </span>Average delay at a stop <b>{data.everyStation.avgLateMin} min</b></>}
+            <span>Today <b className={`${toneOf(today)}-text`}>{p1(today)}</b></span>
+            <span>Last 7 days <b className={`${toneOf(week)}-text`}>{p1(week)}</b></span>
+            {data.everyStation.avgLateMin != null && <span>Average delay at a stop <b>{data.everyStation.avgLateMin} min</b></span>}
           </p>
         )}
       </section>
