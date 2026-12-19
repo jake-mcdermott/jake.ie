@@ -8,7 +8,7 @@ import { inter } from '@/components/common/fonts';
 const TITLE = 'The Missing Irish Rail Status Page';
 const PATH = '/irish-rail-status';
 
-const DESCRIPTION = 'Irish Rail delays, rebuilt from its own live train data.';
+const DESCRIPTION = 'How late Irish Rail trains are, checked at every stop and updated every 15 minutes.';
 
 export function generateMetadata(): Metadata {
   const description = DESCRIPTION;
