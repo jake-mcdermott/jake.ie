@@ -10,11 +10,13 @@ export default function Hero() {
         className="w-[136px] h-[136px] sm:w-[188px] sm:h-[188px] relative rounded-full overflow-hidden"
         style={{ boxShadow: '0 0 0 1px var(--border)' }}
       >
+        {/* Already sized (376px, twice the largest it's shown) and compressed, so it's
+            served as is: no resizing on the server, which is slow just after the app wakes. */}
         <Image
-          src="/web-app-manifest-512x512.png"
+          src="/avatar.webp"
           alt="Jake McDermott"
           fill
-          sizes="(min-width: 640px) 188px, 136px"
+          unoptimized
           className="object-cover"
           priority
         />

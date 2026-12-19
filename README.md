@@ -17,10 +17,10 @@ npm run build
 | --- | --- |
 | `src/app/page.tsx` | Home page |
 | `src/app/cv/` | CV page (`/cv`); the PDF is `public/cv.pdf` |
-| `src/app/irish-rail-status/` | Irish Rail punctuality page, plus its share image (`card/`) |
+| `src/app/irish-rail-status/` | Irish Rail punctuality page |
 | `src/app/bank-holiday/` | Countdown to the next Irish bank holiday (`/bank-holiday`) |
 | `src/app/email/` | Contact page (`/email`), linked from the footer |
-| `src/app/not-found.tsx` | 404 page, with a flag quiz (`emoji-flags`) |
+| `src/app/not-found.tsx` | 404 page, with a flag quiz |
 | `components/` | Header, footer, home page parts, the status page's view and data |
 | `src/app/globals.css` | Colours (dark only) and the status page's styles |
 

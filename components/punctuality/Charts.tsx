@@ -7,8 +7,6 @@
 import { useState } from 'react';
 import type { PunctualityData } from './stats';
 
-type Tone = 'pq-good' | 'pq-fair' | 'pq-poor';
-export const tone = (v: number | null): Tone | 'pq-none' => (v == null ? 'pq-none' : v >= 90 ? 'pq-good' : v >= 75 ? 'pq-fair' : 'pq-poor');
 const n = (x: number) => x.toLocaleString('en-IE');
 const hh = (h: number) => `${String(h).padStart(2, '0')}:00`;
 type HourRow = NonNullable<PunctualityData['byHour']>[number];

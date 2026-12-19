@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { DAYS, pct, type Day, type Disruption, type PunctualityData } from './stats';
+import { DAYS, RANKED, byBest, byWorst, pct, type Day, type Disruption, type PunctualityData, type Ranked } from './stats';
 import { HourChart } from './Charts';
 
 /**
@@ -205,7 +205,6 @@ function Disruptions({ items, asOf }: { items: Disruption[]; asOf: string }) {
   );
 }
 
-type Ranked = PunctualityData['stations'][number] | PunctualityData['worstRoutes'][number];
 
 /**
  * A ranked table with a switch between the least and the most punctual. The
@@ -269,10 +268,8 @@ export default function PunctualityView({ data }: { data: PunctualityData }) {
   };
   const today = data.hasDaily ? over(allDays.slice(-1)) : null;
   const week = data.hasDaily ? over(allDays.slice(-7)) : null;
-  const byWorst = (a: Ranked, b: Ranked) => (on(a) ?? 0) - (on(b) ?? 0) || (b.medianLateMin ?? 0) - (a.medianLateMin ?? 0);
-  const byBest = (a: Ranked, b: Ranked) => (on(b) ?? 0) - (on(a) ?? 0) || (a.medianLateMin ?? 0) - (b.medianLateMin ?? 0) || b.trains - a.trains;
-  const stationRows = { worst: [...data.stations].sort(byWorst).slice(0, 10), best: [...data.stations].sort(byBest).slice(0, 10) };
-  const routeRows = { worst: [...data.worstRoutes].sort(byWorst).slice(0, 10), best: [...data.bestRoutes].sort(byBest).slice(0, 10) };
+  const stationRows = { worst: [...data.stations].sort(byWorst).slice(0, RANKED), best: [...data.stations].sort(byBest).slice(0, RANKED) };
+  const routeRows = { worst: data.worstRoutes, best: data.bestRoutes };
 
   return (
     <>
@@ -315,7 +312,7 @@ export default function PunctualityView({ data }: { data: PunctualityData }) {
 
       {data.stretches.length > 0 && <LostTime stretches={data.stretches.slice(0, 8)} perTrain={data.stretchesPerTrain} days={data.days} />}
 
-      <RankedTable title="stations" name="Station" count={(x) => ['Stops', n('stops' in x ? x.stops : 0)]} rows={stationRows} />
+      <RankedTable title="stations" name="Station" count={(x) => ['Stops', n((x as { stops?: number }).stops ?? 0)]} rows={stationRows} />
       <RankedTable title="routes" name="Route" count={(x) => ['Trains', n(x.trains)]} rows={routeRows} />
 
       <div className="pq-notes">

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { inter } from "@/components/common/fonts";
 import Script from "next/script";
 
 export const metadata: Metadata = {
@@ -38,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         {/* The train map is its own app (not a Next.js page), so a click on it is a full
             page load. Chrome and Edge fetch its page as soon as a jake.ie page loads, and

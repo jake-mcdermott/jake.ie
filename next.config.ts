@@ -9,10 +9,6 @@ const nextConfig: NextConfig = {
   // A self-contained server in .next/standalone: only the files `next start`
   // needs, so the image stays small.
   output: "standalone",
-  images: {
-    // Smaller, modern formats for the profile photo (and any future images).
-    formats: ["image/avif", "image/webp"],
-  },
   pageExtensions: ["ts", "tsx"],
   async headers() {
     return [

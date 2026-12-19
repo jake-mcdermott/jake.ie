@@ -11,7 +11,6 @@
   --text-secondary: #c7c7c7;
   --text-muted: #8f8f8f;
   --accent: #6ea8dc;       /* link blue, lifted for a dark page */
-  --accent-light: #6ea8dc;
 
   /* Header */
   --breadcrumb-slash: #5a5a5a;
@@ -77,8 +76,6 @@ html, body {
 .flag-in { animation: flag-in 120ms ease-out both; }
 @keyframes flag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-
-
 /* ─── Punctuality (jake.ie/punctuality) ─────────────────────
    One big number, thin rules, grey notes. */
 .pq-intro { margin: 1rem 0 0; font-size: 0.95rem; line-height: 1.55; color: var(--text-secondary); }
@@ -87,9 +84,7 @@ html, body {
 /* Status page text: plain paragraphs, one size. */
 .pq-lede { margin: 1rem 0 0; font-size: 1rem; line-height: 1.6; color: var(--text-secondary); }
 .pq-text { margin: 0 0 0.8rem; font-size: 0.95rem; line-height: 1.65; color: var(--text-secondary); }
-.pq-text a, .pq-list a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
-.pq-list { margin: 0.9rem 0 0; padding-left: 1.1rem; list-style: disc; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
-.pq-list li + li { margin-top: 0.3rem; }
+.pq-text a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
 .pq-figures { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .pq-figures b { font-weight: 700; color: var(--text-primary); }
 .pq-example { margin: 0.25rem 0 0.9rem; }
@@ -97,26 +92,11 @@ html, body {
 .pq-example tfoot th { text-align: left; }
 .pq-footnote { margin: 0.25rem 0 0; font-size: 0.8rem; line-height: 1.55; color: var(--text-muted); }
 .pq-caption { caption-side: top; text-align: left; padding: 0 0 0.4rem; font-size: 0.8rem; color: var(--text-muted); }
-.pq-good-text { color: #2da44e !important; }
-.pq-fair-text { color: #b8860b !important; }
-.pq-poor-text { color: #cf222e !important; }
 .pq-days { position: relative; }
 .pq-tip { position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; gap: 1px; padding: 0.4rem 0.6rem; border-radius: 6px; background: var(--text-primary); color: var(--background); font-size: 0.75rem; line-height: 1.35; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
 .pq-tip b { font-weight: 700; }
 .pq-tip-left { transform: translateX(-12px); }
 .pq-tip-right { transform: translateX(calc(-100% + 12px)); }
-@media (max-width: 520px) { .pq-tiles { grid-template-columns: repeat(2, 1fr); } }
-.pq-rules-note { margin: 1.25rem 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
-.pq-rules { display: inline-flex; margin: 0.6rem 0 0; border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
-.pq-rule {
-  font: inherit; font-size: 0.875rem; font-weight: 700; padding: 0.35rem 0.9rem; border: 0; border-radius: 999px;
-  background: none; color: var(--text-muted); cursor: pointer; transition: background-color 0.1s, color 0.1s;
-}
-.pq-rule { white-space: nowrap; }
-@media (max-width: 420px) { .pq-rule { padding: 0.35rem 0.6rem; font-size: 0.8rem; } }
-.pq-rule:hover { color: var(--text-primary); }
-.pq-rule[aria-checked='true'] { background: var(--text-primary); color: var(--background); }
-.pq-rule:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
 .pq-page { font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-feature-settings: 'cv11', 'ss01'; }
 .pq-page { max-width: 42rem; }
 .pq-page .pq-big { font-family: inherit; font-weight: 700; letter-spacing: -0.05em; }
@@ -127,13 +107,6 @@ html, body {
 }
 .pq-big-label { margin: 0.5rem 0 0; font-size: 0.85rem; line-height: 1.45; color: var(--text-muted); }
 .pq-big-label strong { font-size: 1.05rem; font-weight: 600; color: var(--text-primary); }
-.pq-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 1.25rem 0 0; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-.pq-tiles div { padding: 0.65rem 0.75rem; background: var(--background); }
-.pq-tiles dt { font-size: 0.72rem; color: var(--text-muted); }
-.pq-tiles dd { margin: 0.15rem 0 0; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
-
-.pq-table td.pq-left, .pq-table th.pq-left { text-align: left; }
-.pq-table td.pq-left { color: var(--text-secondary); }
 .pq-strips { margin-top: 0.5rem; }
 .pq-strip { padding: 1rem 0 0.75rem; border-bottom: 1px solid var(--border); }
 .pq-strip-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 0.6rem; font-size: 0.95rem; }
@@ -149,10 +122,8 @@ html, body {
 .pq-poor { background: #cf222e; }
 .pq-none { background: var(--border); }
 .pq-axis { display: flex; justify-content: space-between; margin: 0.45rem 0 0; min-height: 1.2em; font-size: 0.75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.pq-axis-day { width: 100%; text-align: center; color: var(--text-primary); }
 .pq-bar { height: 10px; border-radius: 3px; background: var(--border); overflow: hidden; }
 .pq-bar span { display: block; height: 100%; }
-.pq-sub { font-weight: 400; color: var(--text-muted); }
 .pq-table td.pq-late { color: #cf222e; font-weight: 600; }
 .pq-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0; padding: 0.7rem 0; font-size: 0.75rem; color: var(--text-muted); }
 .pq-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 0.3rem; border-radius: 2px; vertical-align: -1px; }
@@ -182,11 +153,6 @@ html, body {
 .pq-chart .pq-hour-tip-title { fill: var(--text-primary); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pq-chart .pq-hour-tip-text { fill: var(--text-muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
 .pq-chart .pq-callout { fill: var(--text-primary); font-weight: 600; }
-.pq-chart .pq-good { fill: #2da44e; }
-.pq-chart .pq-fair { fill: #d4a72c; }
-.pq-chart .pq-poor { fill: #cf222e; }
-.pq-chart rect { transition: opacity 0.1s; }
-.pq-chart rect:hover { opacity: 0.75; }
 .pq-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .pq-tabs { display: flex; align-items: baseline; gap: 0.5rem; flex-shrink: 0; font-size: 0.85rem; color: var(--text-muted); }
 .pq-tabs button { padding: 0 0 2px; font: inherit; color: var(--text-muted); background: none; border: 0; border-bottom: 1.5px solid transparent; cursor: pointer; }
@@ -201,7 +167,6 @@ html, body {
 .pq-lost-bar { grid-area: bar; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
 .pq-lost-bar i { display: block; height: 100%; border-radius: 3px; background: #cf222e; }
 .pq-lost-share { grid-area: share; font-size: 0.78rem; color: var(--text-muted); }
-.pq-none-reported { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
 .pq-incident-title { font-weight: 600; color: #cf222e; text-decoration: none; }
 .pq-incident-title:hover { text-decoration: underline; text-underline-offset: 2px; }
 .pq-incident p { margin: 0.2rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary); }
@@ -210,16 +175,6 @@ html, body {
 p.pq-incident-meta { margin-top: 0.25rem; font-size: 0.75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .pq-more { margin-top: 0.85rem; padding: 0.35rem 0.85rem; font: inherit; font-size: 0.85rem; border: 1px solid var(--border); border-radius: 6px; background: none; color: var(--text-primary); cursor: pointer; }
 .pq-more:hover { border-color: var(--text-muted); }
-.pq-pager { display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin: 0.75rem 0 0; font-size: 0.8rem; color: var(--text-muted); }
-.pq-pager button { font: inherit; padding: 0.15rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: none; color: var(--text-primary); cursor: pointer; }
-.pq-pager button:disabled { opacity: 0.35; cursor: default; }
-.pq-note { margin: 0.6rem 0 0; font-size: 0.8rem; color: var(--text-muted); }
-.pq-h2-unit { margin-left: 0.35rem; font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
-.pq-note.pq-key { margin: -0.4rem 0 0.75rem; }
-.pq-method ul { margin: 0; padding-left: 1.1rem; list-style: disc; font-size: 0.9rem; line-height: 1.55; color: var(--text-secondary); }
-.pq-copy { margin-top: 0.75rem; padding: 0.35rem 0.8rem; font: inherit; font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border); border-radius: 999px; background: none; color: var(--text-primary); cursor: pointer; }
-.pq-copy:hover { border-color: var(--text-muted); }
-.pq-copy:disabled { opacity: 0.6; cursor: default; }
 /* Methodology and About: one panel, set apart from the figures above it. */
 .pq-notes { margin-top: 2.75rem; padding: 1.5rem 1.5rem 1.25rem; border: 1px solid var(--border); border-radius: 8px; background: color-mix(in srgb, var(--text-primary) 4%, var(--background)); }
 .pq-notes h2 { margin: 0 0 0.75rem; font-size: 1rem; font-weight: 700; color: var(--text-primary); }
@@ -229,9 +184,6 @@ p.pq-incident-meta { margin-top: 0.25rem; font-size: 0.75rem; color: var(--text-
 .pq-about a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
 .pq-about .pq-updated { margin: 0.75rem 0 0; }
 .pq-about p { margin: 0 0 0.8rem; font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary); }
-.pq-method li + li { margin-top: 0.35rem; }
-.pq-method p { margin: 0 0 0.75rem; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
-.pq-method a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
 .pq-updated { margin: 1rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
 .pq-updated a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 

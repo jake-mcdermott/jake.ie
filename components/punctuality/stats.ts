@@ -34,7 +34,7 @@ export interface Disruption {
 export type Rule = 'irish' | 'eu' | 'swiss';
 
 /** euPct: only from the newer trains server (absent before). */
-interface RuleFigures { onTimePct: number | null; swissPct: number | null; euPct?: number | null }
+interface RuleFigures { onTimePct: number | null; swissPct?: number | null; euPct?: number | null }
 interface Row extends RuleFigures { trains: number; medianLateMin: number | null; p90LateMin: number | null }
 interface StationsRow extends RuleFigures { stops: number; trains: number; avgLateMin: number | null; medianLateMin: number | null; p90LateMin: number | null }
 interface RouteRow extends Row { origin: string; destination: string; stations: StationsRow }
@@ -43,25 +43,17 @@ interface Segment { from: string; to: string; fromNode: string | null; toNode: s
 /** The parts of /api/stats this page reads. */
 interface StatsResponse {
   days?: number;
-  since: string;
   recorded: number;
   counted: number;
   excluded: { total: number };
-  overall: Row;
-  byService: (Row & { service: string })[];
   byRoute: RouteRow[];
   /** Most punctual routes first; absent on an older trains server. */
   bestRoutes?: RouteRow[];
-  /** Stations left out because the feed only repeats the timetable there; absent on an older trains server. */
-  timetableOnly?: string[];
   stations: { overall: StationsRow; byService: (StationsRow & { service: string })[] };
   /** busyWorstAverage: absent on an older trains server. */
   segments?: { worst: Segment[]; busyWorstAverage?: Segment[]; busyTrains?: number };
-  recent?: { date: string; code: string; service: string; origin: string | null; destination: string | null; originTime: string; measuredAt: string | null; lateMin: number | null }[];
   /** Punctuality at each station (newer trains server). */
   byStation?: (StationsRow & { station: string })[];
-  /** Arriving in the city centre, by origin (newer trains server). */
-  intoCity?: (StationsRow & { origin: string; arrives: string })[];
   /** Day by day (newer trains server; absent before it was deployed). */
   daily?: DailyRow[];
   /** The same at every station arrival (newer still). */
@@ -74,33 +66,34 @@ type DailyRow = RuleFigures & { date: string; service: string; trains: number; s
 /** One day's bar: null where no trains were recorded that day. */
 export type Day = RuleFigures & { date: string; trains: number; stops?: number };
 
-/** On time by one rule, from a row that has all three. */
-export const pct = (r: RuleFigures, rule: Rule) => (rule === 'irish' ? r.onTimePct : rule === 'swiss' ? r.swissPct : (r.euPct ?? null));
+/** On time by one rule. The page only gets Irish Rail's (onTimePct); the other two are absent there. */
+export const pct = (r: RuleFigures, rule: Rule) => (rule === 'irish' ? r.onTimePct : rule === 'swiss' ? (r.swissPct ?? null) : (r.euPct ?? null));
+
+/** Rows the station and route tables rank. */
+export type Ranked = RuleFigures & { label: string; trains: number; medianLateMin: number | null };
+/** How many the station and route tables show. */
+export const RANKED = 10;
+/** Least punctual first (Irish Rail's rule), then the longer typical delay. */
+export const byWorst = (a: Ranked, b: Ranked) => (a.onTimePct ?? 0) - (b.onTimePct ?? 0) || (b.medianLateMin ?? 0) - (a.medianLateMin ?? 0);
+/** Most punctual first, then the shorter typical delay, then the busier. */
+export const byBest = (a: Ranked, b: Ranked) => (b.onTimePct ?? 0) - (a.onTimePct ?? 0) || (a.medianLateMin ?? 0) - (b.medianLateMin ?? 0) || b.trains - a.trains;
 
 export interface PunctualityData {
   /** Days the figures cover (as the server says). */
   days: number;
-  since: string;
   /** When this page's copy was fetched (ISO). */
   fetchedAt: string;
   recorded: number;
   counted: number;
   excluded: number;
   stationArrivals: number;
-  overall: Row;
-  everyStation: StationsRow;
-  services: (RuleFigures & { label: string; trains: number })[];
-  /** Routes into Dublin's terminals: on time along the way vs at the end. */
-  /** Arriving in Dublin city centre, by where the train started. */
-  intoDublin: (RuleFigures & { from: string; arrives: string; trains: number; medianLateMin: number | null })[];
-  /** The least punctual routes (the trains server sends its worst 15). */
-  worstRoutes: (RuleFigures & { label: string; trains: number; medianLateMin: number | null; p90LateMin: number | null })[];
-  /** Stations left out of every figure: Irish Rail's feed only repeats the timetable there. */
-  timetableOnly: string[];
-  /** Most punctual routes (that run about daily); empty on an older trains server. */
-  bestRoutes: (RuleFigures & { label: string; trains: number; medianLateMin: number | null; p90LateMin: number | null })[];
-  /** Every station with enough arrivals (the page sorts and shows the worst). */
-  stations: (RuleFigures & { label: string; stops: number; trains: number; medianLateMin: number | null; p90LateMin: number | null })[];
+  everyStation: RuleFigures & { stops: number; trains: number; avgLateMin: number | null };
+  /** The least punctual routes, as many as the table shows. */
+  worstRoutes: Ranked[];
+  /** The most punctual routes (that run about daily), as many as the table shows; empty on an older trains server. */
+  bestRoutes: Ranked[];
+  /** The least and the most punctual stations (RANKED of each), for the station table. */
+  stations: (Ranked & { stops: number })[];
   /** Stretches between neighbouring stations where the most minutes are lost (all trains together), most first. */
   stretches: { from: string; to: string; trains: number; avgMin: number; lostMin: number; lostSharePct: number | null }[];
   /** True when `stretches` is ranked by time lost per train (busy stretches only); false: by minutes lost in all (older trains server). */
@@ -113,8 +106,6 @@ export interface PunctualityData {
   disruptions: Disruption[] | null;
   /** Whether the stats have day-by-day figures (newer trains server); without them the rows are plain bars. */
   hasDaily: boolean;
-  /** The latest trains recorded. */
-  recent: { code: string; label: string; service: string; time: string; lateMin: number | null; at: string | null }[];
 }
 
 /** The last `n` Irish dates up to and including `now`'s, oldest first (YYYY-MM-DD). */
@@ -167,23 +158,19 @@ function dedupe(list: Disruption[]): Disruption[] {
 }
 
 function shape(s: StatsResponse, fetchedAt: string, notices: { list: Notice[]; tracked: boolean } | null): PunctualityData {
-  const figures = (r: RuleFigures): RuleFigures => ({ onTimePct: r.onTimePct, swissPct: r.swissPct, euPct: r.euPct ?? null });
+  // The page only shows Irish Rail's rule: the Swiss and EU figures aren't sent to it (the data goes out with the page).
+  const figures = (r: RuleFigures): RuleFigures => ({ onTimePct: r.onTimePct });
+  const route = (r: RouteRow) => ({ label: `${short(r.origin)} to ${short(r.destination)}`, trains: r.trains, medianLateMin: r.stations.medianLateMin, ...figures(r.stations) });
+  // Only the stations the tables can show: the least and the most punctual.
+  const ends = <T extends Ranked>(list: T[]) => [...new Set([...[...list].sort(byWorst).slice(0, RANKED), ...[...list].sort(byBest).slice(0, RANKED)])];
   const dates = lastDates(DAYS, new Date(fetchedAt));
   const strip = (service: string): Day[] => dates.map((date) => {
     const d = (s.dailyStops ?? s.daily)?.find((x) => x.date === date && x.service === service);
-    return d ? { date, trains: d.trains, stops: d.stops, ...figures(d) } : { date, trains: 0, onTimePct: null, swissPct: null, euPct: null };
+    return d ? { date, trains: d.trains, stops: d.stops, ...figures(d) } : { date, trains: 0, onTimePct: null };
   });
   return {
     disruptions: notices && dedupe(notices.list.map((u) => disruption(u, notices.tracked))).sort((a, b) => Date.parse(b.at) - Date.parse(a.at)),
     hasDaily: !!(s.dailyStops ?? s.daily)?.length,
-    recent: (s.recent ?? []).slice(0, 10).map((r) => ({
-      code: r.code,
-      label: `${short(r.origin ?? '?')} to ${short(r.destination ?? '?')}`,
-      service: SERVICE_LABEL[r.service] ?? r.service,
-      time: r.originTime,
-      lateMin: r.lateMin,
-      at: r.measuredAt ? short(r.measuredAt) : null,
-    })),
     strips: [
       { label: 'All trains', figures: figures(s.stations.overall), trains: s.stations.overall.trains, stops: s.stations.overall.stops, days: strip('all') },
       ...['dart', 'commuter', 'intercity'].flatMap((id) => {
@@ -192,28 +179,20 @@ function shape(s: StatsResponse, fetchedAt: string, notices: { list: Notice[]; t
       }),
     ],
     days: s.days ?? DAYS,
-    since: s.since,
     fetchedAt,
     recorded: s.recorded,
     counted: s.counted,
     excluded: s.excluded.total,
     stationArrivals: s.stations.overall.stops,
-    overall: s.overall,
-    everyStation: s.stations.overall,
-    services: ['dart', 'commuter', 'intercity'].flatMap((id) => {
-      const r = s.byService.find((x) => x.service === id);
-      return r ? [{ label: SERVICE_LABEL[id]!, trains: r.trains, ...figures(r) }] : [];
-    }),
-    intoDublin: (s.intoCity ?? []).map((r) => ({ from: short(r.origin), arrives: short(r.arrives), trains: r.trains, medianLateMin: r.medianLateMin, ...figures(r) })),
+    everyStation: { stops: s.stations.overall.stops, trains: s.stations.overall.trains, avgLateMin: s.stations.overall.avgLateMin, ...figures(s.stations.overall) },
     stretches: (s.segments?.busyWorstAverage ?? s.segments?.worst ?? []).map((r) => ({
       from: short(r.from), to: short(r.to), trains: r.trains, avgMin: r.avgGainMin, lostMin: r.lostMin, lostSharePct: r.lostSharePct ?? null,
     })),
     stretchesPerTrain: s.segments?.busyWorstAverage != null,
     byHour: s.byHour?.length ? s.byHour.map((r) => ({ hour: r.hour, stops: r.stops, ...figures(r) })) : null,
-    stations: (s.byStation ?? []).map((r) => ({ label: short(r.station), stops: r.stops, trains: r.trains, medianLateMin: r.medianLateMin, p90LateMin: r.p90LateMin, ...figures(r) })),
-    worstRoutes: s.byRoute.map((r) => ({ label: `${short(r.origin)} to ${short(r.destination)}`, trains: r.trains, medianLateMin: r.stations.medianLateMin, p90LateMin: r.stations.p90LateMin, ...figures(r.stations) })),
-    timetableOnly: s.timetableOnly ?? [],
-    bestRoutes: (s.bestRoutes ?? []).map((r) => ({ label: `${short(r.origin)} to ${short(r.destination)}`, trains: r.trains, medianLateMin: r.stations.medianLateMin, p90LateMin: r.stations.p90LateMin, ...figures(r.stations) })),
+    stations: ends((s.byStation ?? []).map((r) => ({ label: short(r.station), stops: r.stops, trains: r.trains, medianLateMin: r.medianLateMin, ...figures(r) }))),
+    worstRoutes: s.byRoute.map(route).sort(byWorst).slice(0, RANKED),
+    bestRoutes: (s.bestRoutes ?? []).map(route).sort(byBest).slice(0, RANKED),
   };
 }
 
@@ -238,8 +217,3 @@ export async function getPunctuality(): Promise<PunctualityData | null> {
 }
 
 /** Today's share of stops on time (all trains), if there's a figure for it yet. */
-export function todayPct(data: PunctualityData, rule: Rule = 'irish'): number | null {
-  const days = data.strips[0]?.days ?? [];
-  const last = days[days.length - 1];
-  return data.hasDaily && last && last.trains ? pct(last, rule) : null;
-}

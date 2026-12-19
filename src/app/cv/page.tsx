@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Header from '@/components/common/Header';
+import { inter } from '@/components/common/fonts';
 import Footer from '@/components/common/Footer';
 
 // Tab title "CV - Jake.ie" (the "%s - Jake.ie" template is in the root layout).
@@ -33,7 +34,7 @@ const link = 'underline underline-offset-2 hover:opacity-80';
 
 export default function JakeMcDermottCV() {
   return (
-    <div className="min-h-screen flex flex-col font-sans tracking-tight" style={{ color: 'var(--foreground)' }}>
+    <div className={`min-h-screen flex flex-col font-sans tracking-tight ${inter.variable}`} style={{ color: 'var(--foreground)' }}>
       <Header breadcrumb={{ label: 'CV' }} />
 
       {/* Slightly smaller body text on phones, so lines aren't three words long. */}
